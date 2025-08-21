@@ -11,6 +11,7 @@ import UserManagementTab from './SettingsModal/tabs/UserManagementTab';
 import AdminLogsTab from './SettingsModal/tabs/AdminLogsTab';
 import BackupRestoreTab from './SettingsModal/tabs/BackupRestoreTab';
 import ThemeTab from './SettingsModal/tabs/ThemeTab';
+import IpSecurityTab from './SettingsModal/tabs/IpSecurityTab';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -27,7 +28,8 @@ export type Tab =
   'backupRestore' |
   'adminStats' | 
   'userManagement' | 
-  'adminLogs';
+  'adminLogs' |
+  'ipSecurity';
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
   const { currentUser } = useAuth();
@@ -56,6 +58,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
       case 'adminStats': return isAdmin ? <AdminStatsTab /> : null;
       case 'userManagement': return isAdmin ? <UserManagementTab /> : null;
       case 'adminLogs': return isAdmin ? <AdminLogsTab /> : null;
+      case 'ipSecurity': return isAdmin ? <IpSecurityTab /> : null;
       default: return null;
     }
   };
@@ -96,6 +99,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                     {isSuperAdmin && <button onClick={() => setActiveTab('backupRestore')} className={getTabClassName('backupRestore')}>Backup & Restore</button>}
                     <button onClick={() => setActiveTab('adminStats')} className={getTabClassName('adminStats')}>System Statistics</button>
                     <button onClick={() => setActiveTab('userManagement')} className={getTabClassName('userManagement')}>User Management</button>
+                    <button onClick={() => setActiveTab('ipSecurity')} className={getTabClassName('ipSecurity')}>IP Security</button>
                     <button onClick={() => setActiveTab('adminLogs')} className={getTabClassName('adminLogs')}>Activity Log</button>
                 </nav>
               </>
