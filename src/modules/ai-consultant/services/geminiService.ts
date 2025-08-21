@@ -1,6 +1,6 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import type { AnalysisReportData } from '../types';
-import type { LoadingState } from "../App";
+import type { LoadingState } from "../AIConsultantModule";
 
 
 const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
