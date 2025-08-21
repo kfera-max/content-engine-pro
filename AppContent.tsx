@@ -63,7 +63,7 @@ const AppContent: React.FC = () => {
       case 'content-engine':
         return <ContentEngine />;
       case 'ai-consultant':
-        return <AiConsultant />;
+        return <AiConsultantEnhanced />;
       case 'youtube-analyzer':
         return <YoutubeAnalyzer />;
       case 'api-monitoring':
