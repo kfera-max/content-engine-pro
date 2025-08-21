@@ -1,12 +1,11 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect } from 'react';
+import useLocalStorage from '../hooks/useLocalStorage';
 import {
   AppSettings, PlatformAccount, Schedule, Prompt, SystemConfig, UserConfig, PromptCategory, UserTier, ActiveApp, AiConsultantFixedInfo
 } from '../types';
 import { logService } from '../services/logService';
 import { LogLevel } from '../types';
 import { useAuth } from './AuthContext';
-import { supabaseService } from '../services/supabaseService';
-// import { useSession } from '@/lib/auth-client'; // Next.js 프로젝트용, content-engine-pro에서는 사용 안함
 
 const DEFAULT_PROMPTS: Prompt[] = [
     // Blog Prompts
@@ -132,17 +131,6 @@ const DEFAULT_SYSTEM_CONFIG: SystemConfig = {
     }
 };
 
-const DEFAULT_USER_CONFIG: UserConfig = {
-    contentLanguage: 'ko',
-    seoOptimization: true,
-    contentLength: 'medium',
-    toneStyle: 'professional',
-    aiModel: 'gpt-4o-mini',
-    aiTemperature: 0.7,
-    maxTokens: 2000,
-    selectedPrompts: {}
-};
-
 interface SettingsContextType {
   settings: AppSettings;
   setSettings: React.Dispatch<React.SetStateAction<AppSettings>>;
@@ -156,226 +144,18 @@ interface SettingsContextType {
   setSystemConfig: React.Dispatch<React.SetStateAction<SystemConfig>>;
   userConfigs: Record<string, UserConfig>;
   setUserConfigs: React.Dispatch<React.SetStateAction<Record<string, UserConfig>>>;
-  isLoading: boolean;
-  error: Error | null;
-  savePrompt: (prompt: Omit<Prompt, 'id'>) => Promise<void>;
-  updatePrompt: (id: string, prompt: Partial<Prompt>) => Promise<void>;
-  deletePrompt: (id: string) => Promise<void>;
-  backupToNotion: () => Promise<void>;
 }
 
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined);
 
 export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { currentUser } = useAuth();
-  // const { data: session } = useSession(); // Next.js용
-  const session = { user: currentUser }; // content-engine-pro에서는 currentUser 사용
-  
-  // State 초기화
-  const [settings, setSettings] = useState<AppSettings>({ enableScheduling: true });
-  const [accounts, setAccounts] = useState<PlatformAccount[]>([]);
-  const [schedules, setSchedules] = useState<Schedule[]>([]);
-  const [prompts, setPrompts] = useState<Prompt[]>(DEFAULT_PROMPTS);
-  const [systemConfig, setSystemConfig] = useState<SystemConfig>(DEFAULT_SYSTEM_CONFIG);
-  const [userConfigs, setUserConfigs] = useState<Record<string, UserConfig>>({});
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
-
-  // Supabase에서 데이터 로드 및 마이그레이션
-  useEffect(() => {
-    const loadDataFromSupabase = async () => {
-      if (!session?.user?.id) {
-        setIsLoading(false);
-        return;
-      }
-
-      const userId = session.user.id;
-      setIsLoading(true);
-      setError(null);
-
-      try {
-        // 1. 마이그레이션 체크
-        const migrated = localStorage.getItem('migrated_to_supabase');
-        if (!migrated) {
-          console.log('Starting migration from localStorage to Supabase...');
-          await supabaseService.migrateFromLocalStorage(userId);
-        }
-
-        // 2. Supabase에서 데이터 로드
-        const [
-          promptsData,
-          userSettings,
-          systemSettings,
-          wpAccounts,
-          schedulesData,
-          aiSettings
-        ] = await Promise.all([
-          supabaseService.getPrompts(userId),
-          supabaseService.getUserSettings(userId),
-          supabaseService.getSystemSettings(userId),
-          supabaseService.getWordPressAccounts(userId),
-          supabaseService.getSchedules(userId),
-          supabaseService.getAIConsultantSettings(userId)
-        ]);
-
-        // 3. State 업데이트
-        setPrompts(promptsData.length > 0 ? promptsData : DEFAULT_PROMPTS);
-        setAccounts(wpAccounts);
-        setSchedules(schedulesData);
-        
-        // User Config 설정
-        if (userSettings) {
-          setUserConfigs({ [userId]: userSettings });
-        } else {
-          setUserConfigs({ [userId]: DEFAULT_USER_CONFIG });
-        }
-
-        // System Config 병합
-        setSystemConfig(prev => ({
-          ...prev,
-          ...systemSettings,
-          aiConsultantFixedInfo: aiSettings.fixed_info || DEFAULT_FIXED_INFO,
-          aiConsultantSystemPrompt: aiSettings.prompt_template || DEFAULT_AI_CONSULTANT_PROMPT
-        }));
-
-        logService.log(LogLevel.INFO, 'Settings loaded from Supabase', { userId });
-      } catch (err) {
-        console.error('Failed to load settings from Supabase:', err);
-        setError(err as Error);
-        logService.log(LogLevel.ERROR, 'Failed to load settings from Supabase', { 
-          userId, 
-          error: err instanceof Error ? err.message : 'Unknown error' 
-        });
-        
-        // 오류 시 localStorage 폴백
-        const localPrompts = localStorage.getItem('cep-prompts-v2');
-        if (localPrompts) setPrompts(JSON.parse(localPrompts));
-        
-        const localAccounts = localStorage.getItem('cep-accounts-v3');
-        if (localAccounts) setAccounts(JSON.parse(localAccounts));
-        
-        const localSchedules = localStorage.getItem('cep-schedules-v2');
-        if (localSchedules) setSchedules(JSON.parse(localSchedules));
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    loadDataFromSupabase();
-  }, [session?.user?.id]);
-
-  // 프롬프트 저장
-  const savePrompt = async (prompt: Omit<Prompt, 'id'>) => {
-    if (!session?.user?.id) throw new Error('User not authenticated');
-    
-    try {
-      const savedPrompt = await supabaseService.savePrompt(prompt, session.user.id);
-      setPrompts(prev => [...prev, savedPrompt]);
-      logService.log(LogLevel.INFO, 'Prompt saved', { promptName: prompt.name });
-    } catch (err) {
-      console.error('Failed to save prompt:', err);
-      throw err;
-    }
-  };
-
-  // 프롬프트 업데이트
-  const updatePrompt = async (id: string, prompt: Partial<Prompt>) => {
-    if (!session?.user?.id) throw new Error('User not authenticated');
-    
-    try {
-      await supabaseService.updatePrompt(id, prompt, session.user.id);
-      setPrompts(prev => prev.map(p => p.id === id ? { ...p, ...prompt } : p));
-      logService.log(LogLevel.INFO, 'Prompt updated', { promptId: id });
-    } catch (err) {
-      console.error('Failed to update prompt:', err);
-      throw err;
-    }
-  };
-
-  // 프롬프트 삭제
-  const deletePrompt = async (id: string) => {
-    if (!session?.user?.id) throw new Error('User not authenticated');
-    
-    try {
-      await supabaseService.deletePrompt(id, session.user.id);
-      setPrompts(prev => prev.filter(p => p.id !== id));
-      logService.log(LogLevel.INFO, 'Prompt deleted', { promptId: id });
-    } catch (err) {
-      console.error('Failed to delete prompt:', err);
-      throw err;
-    }
-  };
-
-  // Notion 백업
-  const backupToNotion = async () => {
-    if (!session?.user?.id) throw new Error('User not authenticated');
-    
-    const notionApiKey = systemConfig.backupNotionApiKey || systemConfig.promptsNotionApiKey;
-    const databaseId = systemConfig.backupNotionDatabaseId || systemConfig.promptsNotionDatabaseId;
-    
-    if (!notionApiKey || !databaseId) {
-      throw new Error('Notion configuration missing');
-    }
-
-    try {
-      await supabaseService.backupToNotion(session.user.id, notionApiKey, databaseId);
-      logService.log(LogLevel.INFO, 'Backup to Notion completed');
-    } catch (err) {
-      console.error('Failed to backup to Notion:', err);
-      throw err;
-    }
-  };
-
-  // 설정 변경 시 Supabase에 저장
-  useEffect(() => {
-    if (!session?.user?.id || isLoading) return;
-
-    const saveToSupabase = async () => {
-      const userId = session.user.id;
-      
-      try {
-        // User Settings 저장
-        const currentUserConfig = userConfigs[userId];
-        if (currentUserConfig) {
-          await supabaseService.saveUserSettings(currentUserConfig, userId);
-        }
-
-        // WordPress Accounts 저장
-        for (const account of accounts) {
-          await supabaseService.saveWordPressAccount(account, userId);
-        }
-
-        // Schedules 저장
-        for (const schedule of schedules) {
-          await supabaseService.saveSchedule(schedule, userId);
-        }
-
-        // System Settings 저장
-        for (const [key, value] of Object.entries(systemConfig)) {
-          if (key !== 'permissions' && key !== 'aiConsultantFixedInfo') {
-            await supabaseService.saveSystemSetting(key, value, userId);
-          }
-        }
-
-        // AI Consultant Settings 저장
-        if (systemConfig.aiConsultantFixedInfo || systemConfig.aiConsultantSystemPrompt) {
-          await supabaseService.saveAIConsultantSettings({
-            fixedInfo: systemConfig.aiConsultantFixedInfo,
-            promptTemplate: systemConfig.aiConsultantSystemPrompt
-          }, userId);
-        }
-      } catch (err) {
-        console.error('Failed to save settings to Supabase:', err);
-        logService.log(LogLevel.ERROR, 'Failed to save settings to Supabase', { 
-          error: err instanceof Error ? err.message : 'Unknown error' 
-        });
-      }
-    };
-
-    // Debounce 설정 저장 (2초)
-    const timeoutId = setTimeout(saveToSupabase, 2000);
-    return () => clearTimeout(timeoutId);
-  }, [accounts, schedules, systemConfig, userConfigs, session?.user?.id, isLoading]);
+  const [settings, setSettings] = useLocalStorage<AppSettings>('cep-settings-v2', { enableScheduling: true });
+  const [accounts, setAccounts] = useLocalStorage<PlatformAccount[]>('cep-accounts-v3', []);
+  const [schedules, setSchedules] = useLocalStorage<Schedule[]>('cep-schedules-v2', []);
+  const [prompts, setPrompts] = useLocalStorage<Prompt[]>('cep-prompts-v2', DEFAULT_PROMPTS);
+  const [systemConfig, setSystemConfig] = useLocalStorage<SystemConfig>('cep-system-config-v3', DEFAULT_SYSTEM_CONFIG);
+  const [userConfigs, setUserConfigs] = useLocalStorage<Record<string, UserConfig>>('cep-user-configs-v1', {});
 
   // Configure central logging when system config changes or upon login
   useEffect(() => {
@@ -393,13 +173,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       schedules, setSchedules,
       prompts, setPrompts,
       systemConfig, setSystemConfig,
-      userConfigs, setUserConfigs,
-      isLoading,
-      error,
-      savePrompt,
-      updatePrompt,
-      deletePrompt,
-      backupToNotion
+      userConfigs, setUserConfigs
   };
 
   return (

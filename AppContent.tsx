@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { CollapsibleSidebar } from './components/CollapsibleSidebar';
+import { Header } from './components/Header';
 import { SettingsModal } from './components/SettingsModal';
 import { LoginScreen } from './components/LoginScreen';
 import DashboardHome from './modules/DashboardHome/DashboardHome';
 import ContentEngine from './modules/ContentEngine/ContentEngine';
 import { ContentModal } from './modules/ContentEngine/ContentModal';
-import AiConsultantEnhanced from './modules/AiConsultant/AiConsultantEnhanced';
+import AiConsultant from './modules/AiConsultant/AiConsultant';
 import YoutubeAnalyzer from './modules/YoutubeAnalyzer/YoutubeAnalyzer';
 import ApiMonitoring from './modules/ApiMonitoring/ApiMonitoring';
 import ViralMarketingShorts from './modules/ViralMarketingShorts/ViralMarketingShorts';
@@ -23,7 +23,6 @@ const AppContent: React.FC = () => {
   const { selectedContent, handleCloseModal } = useContentEngine();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [activeApp, setActiveApp] = useState<ActiveApp>('home');
-  const [isSidebarExpanded, setIsSidebarExpanded] = useState(false);
   const { createBackup } = useBackup();
 
   // Login Effect: Ensure the app always starts at the home dashboard upon login.
@@ -64,7 +63,7 @@ const AppContent: React.FC = () => {
       case 'content-engine':
         return <ContentEngine />;
       case 'ai-consultant':
-        return <AiConsultantEnhanced />;
+        return <AiConsultant />;
       case 'youtube-analyzer':
         return <YoutubeAnalyzer />;
       case 'api-monitoring':
@@ -85,17 +84,14 @@ const AppContent: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 text-gray-800 relative">
-      <CollapsibleSidebar 
+    <div className="min-h-screen bg-gray-900 text-gray-100">
+      <Header 
+        onOpenSettings={() => setIsSettingsOpen(true)}
         activeApp={activeApp}
         onAppChange={setActiveApp}
-        onOpenSettings={() => setIsSettingsOpen(true)}
-        onExpandedChange={setIsSidebarExpanded}
       />
-      <main className={`transition-all duration-300 relative ${isSidebarExpanded ? 'pl-64' : 'pl-16'}`}>
-        <div className="px-4 sm:px-6 lg:px-8 py-8">
-          {renderActiveApp()}
-        </div>
+      <main className="p-4 sm:p-6 lg:p-8">
+        {renderActiveApp()}
       </main>
       {activeApp === 'content-engine' && selectedContent && (
         <ContentModal

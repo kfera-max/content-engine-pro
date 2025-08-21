@@ -11,7 +11,7 @@ const pillarContentSchema = {
   properties: {
     wpPostTitle: { type: Type.STRING, description: "A catchy, SEO-optimized H1 title for the blog post." },
     wpSlug: { type: Type.STRING, description: "A URL-friendly slug for the post (e.g., 'how-to-fix-laptop-overheating'). Should be in English." },
-    wpContentHTML: { type: Type.STRING, description: "A 2000+ word, SEO-optimized blog post in HTML format, written in Korean. Must include: Well-structured headings (<h2>, <h3>), styled boxes (<div class='info-box'>, <div class='warning-box'>), interactive elements (collapsible sections, tabs), tables with <thead> and proper styling classes, quotes with <blockquote>, lists with icons, and inline CSS for visual appeal. Include interactive JavaScript for quizzes or calculators where appropriate." },
+    wpContentHTML: { type: Type.STRING, description: "A 2000+ word, SEO-optimized blog post in HTML format, written in Korean. Must have a well-structured body with <h2> and <h3> tags, an introduction, a conclusion with a call-to-action." },
     wpCategories: { type: Type.ARRAY, items: { type: Type.STRING }, description: "An array of 2-3 relevant blog post categories." },
     wpTags: { type: Type.ARRAY, items: { type: Type.STRING }, description: "An array of 5-8 relevant blog post tags." },
     wpExcerpt: { type: Type.STRING, description: "A concise, compelling 1-2 sentence summary of the post for WordPress excerpts." },
@@ -26,41 +26,13 @@ export const generatePillarContent = async (topic: string, prompt: Prompt, userI
 
   const mainPrompt = `
     You are an AI-powered content creation engine named 'Content Engine Pro'.
-    Your goal is to generate a comprehensive, SEO-optimized, and visually appealing blog post with interactive elements.
+    Your goal is to generate a comprehensive, SEO-optimized, and engaging blog post based on the provided topic and writing style.
 
     Topic: "${topic}"
     Writing Style Instruction: "${prompt.promptText}"
 
-    --- IMPORTANT HTML/CSS REQUIREMENTS ---
-    1. Use styled div boxes with inline CSS for important information:
-       - <div style="background: #e8f4f8; border-left: 4px solid #0073aa; padding: 15px; margin: 20px 0; border-radius: 5px;">💡 <strong>핵심 포인트:</strong> 내용...</div>
-       - <div style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0; border-radius: 5px;">⚠️ <strong>주의사항:</strong> 내용...</div>
-       - <div style="background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 20px 0; border-radius: 5px;">✅ <strong>팁:</strong> 내용...</div>
-    
-    2. Create interactive quiz or checklist with JavaScript:
-       - Include a simple interactive quiz or checklist relevant to the topic
-       - Use inline <script> tags with event handlers
-       - Example: Self-assessment quiz, feature comparison checklist, etc.
-    
-    3. Use visually appealing tables with styling:
-       - <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
-       - Style headers with background colors
-       - Add hover effects where appropriate
-    
-    4. Include collapsible FAQ sections:
-       - Use <details> and <summary> tags for expandable content
-       - Style them for better visual appeal
-    
-    5. Add visual hierarchy with icons and emojis:
-       - Use relevant emojis for list items and headings
-       - Create visual breaks between sections
-    
-    6. Include a styled call-to-action box at the end:
-       - Eye-catching design with background gradient
-       - Clear action buttons with hover effects
-
     --- ACTION ---
-    Generate all WordPress and SEO fields with the HTML content following the above requirements. The content must be comprehensive (2000+ words), written in Korean, and include at least one interactive element.
+    Generate all WordPress and SEO fields (wpPostTitle, wpSlug, wpContentHTML, etc.) based on the instruction. Ensure the content is comprehensive and written in Korean.
     Return everything in a single, valid JSON object that strictly adheres to the provided schema.
   `;
   

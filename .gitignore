@@ -22,27 +22,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-.env
-.env.local
-.env.production
-.deploy-url
-watch.log
-nohup.out
-
-# Build files
-build/
-.cache/
-
-# PaaS specific
-.vercel
-.netlify
-
-# Security
-*.pem
-*.key
-*.cert
-
-# Backup files
-*.backup
-*.bak
-*~

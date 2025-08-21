@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useBackup, BackupVersion } from '../../../hooks/useBackup';
 import { Spinner } from '../../Spinner';
-import { DataMigration } from '../../settings/DataMigration';
 
 const BackupRestoreTab: React.FC = () => {
     const { isLoading, backups, status, fetchBackups, createBackup, restoreFromBackup } = useBackup();
@@ -30,11 +29,6 @@ const BackupRestoreTab: React.FC = () => {
         <section>
             <h3 className="text-lg font-semibold mb-3 text-yellow-300">Backup & Restore (Versioned)</h3>
             <div className="space-y-6">
-                
-                {/* Data Migration Section - New */}
-                <div className="bg-gray-800 rounded-lg p-4">
-                    <DataMigration />
-                </div>
                 
                 {/* Manual Backup Section */}
                 <div className="bg-gray-800 rounded-lg p-4">

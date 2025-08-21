@@ -5,7 +5,7 @@ import Step2Refine from './components/Step2Refine';
 import Step3Schedule from './components/Step3Schedule';
 
 interface NewContentFormProps {
-  onGenerate: (topic: string, keywords: string, prompt: Prompt | undefined, scheduleTime: string | undefined, userId: string, interactivePrompt?: string) => Promise<void>;
+  onGenerate: (topic: string, keywords: string, prompt: Prompt | undefined, scheduleTime: string | undefined, userId: string) => Promise<void>;
   isLoading: boolean;
   enableScheduling: boolean;
   currentUser: User;
@@ -29,7 +29,6 @@ export const NewContentForm: React.FC<NewContentFormProps> = ({ onGenerate, isLo
   const [step, setStep] = useState(1);
   const [topic, setTopic] = useState('');
   const [keywords, setKeywords] = useState('');
-  const [interactivePrompt, setInteractivePrompt] = useState('');
   const [selectedPromptId, setSelectedPromptId] = useState<string>(prompts.find(p => p.category === 'Blog Post')?.id || '');
 
   const totalSteps = enableScheduling ? 3 : 2;
@@ -40,12 +39,11 @@ export const NewContentForm: React.FC<NewContentFormProps> = ({ onGenerate, isLo
     setStep(1);
     setTopic('');
     setKeywords('');
-    setInteractivePrompt('');
     setSelectedPromptId(prompts.find(p => p.category === 'Blog Post')?.id || '');
   };
 
   const handleGenerateNow = async () => {
-    await onGenerate(topic, keywords, getSelectedPrompt(), undefined, currentUser.id, interactivePrompt);
+    await onGenerate(topic, keywords, getSelectedPrompt(), undefined, currentUser.id);
     resetForm();
   };
 
@@ -69,8 +67,6 @@ export const NewContentForm: React.FC<NewContentFormProps> = ({ onGenerate, isLo
             topic={topic}
             keywords={keywords}
             setKeywords={setKeywords}
-            interactivePrompt={interactivePrompt}
-            setInteractivePrompt={setInteractivePrompt}
             selectedPromptId={selectedPromptId}
             setSelectedPromptId={setSelectedPromptId}
             prompts={prompts}
@@ -92,7 +88,7 @@ export const NewContentForm: React.FC<NewContentFormProps> = ({ onGenerate, isLo
             isLoading={isLoading}
             onGenerateNow={handleGenerateNow}
             onSchedule={(scheduleTime) => {
-              onGenerate(topic, keywords, getSelectedPrompt(), scheduleTime, currentUser.id, interactivePrompt).then(() => resetForm());
+              onGenerate(topic, keywords, getSelectedPrompt(), scheduleTime, currentUser.id).then(() => resetForm());
             }}
             onBack={() => setStep(2)}
           />

@@ -1,48 +1,20 @@
-# Content Engine Pro
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+</div>
 
-🚀 AI-powered content creation platform with auto-deployment to cloud.
+# Run and deploy your AI Studio app
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone)
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy)
+This contains everything you need to run your app locally.
+
+View your app in AI Studio: https://ai.studio/apps/drive/1iAY0wmfLOvO9LsYTHptLVI2Q64M51CID
 
 ## Run Locally
 
 **Prerequisites:**  Node.js
 
-### Quick Start (Recommended)
 
 1. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-2. Set environment variables in `.env.local`:
-   ```env
-   VITE_GEMINI_API_KEY=your_gemini_api_key_here
-   PROXY_PORT=3001  # Proxy server port (default: 3001)
-   ```
-
-3. Run both proxy and development servers:
-   ```bash
-   npm run dev:all
-   ```
-
-   This will start:
-   - Proxy server on http://localhost:3001 (for Notion & WordPress APIs)
-   - Frontend dev server on http://localhost:5173
-
-### Manual Start (Alternative)
-
-If you prefer to run servers separately:
-
-```bash
-# Terminal 1: Start proxy server
-npm run server
-
-# Terminal 2: Start frontend dev server  
-npm run dev
-```
-
-> **Important**: The proxy server MUST be running to use Notion API and WordPress API features.
-> The proxy server handles CORS issues and acts as a bridge to external APIs.
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`

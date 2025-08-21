@@ -43,9 +43,9 @@ let aiInstance: GoogleGenAI | null = null;
 let initError: Error | null = null;
 
 try {
-  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+  const apiKey = process.env.API_KEY;
   if (!apiKey) {
-    throw new Error("Gemini API key is missing. Please ensure the VITE_GEMINI_API_KEY environment variable is set.");
+    throw new Error("Gemini API key is missing. Please ensure the API_KEY environment variable is set.");
   }
   aiInstance = new GoogleGenAI({ apiKey });
 } catch (e) {

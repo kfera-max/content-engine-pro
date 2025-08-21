@@ -25,66 +25,42 @@ const publishToWordPress = async (
     content: ContentItem,
     account: WordPressAccount
 ): Promise<string> => {
-    // Use proxy server instead of direct WordPress API call
-    const proxyUrl = 'http://192.168.0.202:3001/api/wordpress/publish';
+    const apiUrl = `${account.websiteUrl.replace(/\/$/, '')}/wp-json/wp/v2/posts`;
+    const credentials = btoa(`${account.username}:${account.appPassword}`);
     
-    // Debug logging
-    logService.log(LogLevel.INFO, `Publishing to WordPress via proxy server`);
-    logService.log(LogLevel.INFO, `WordPress site: ${account.websiteUrl}`);
-    logService.log(LogLevel.INFO, `Using username: ${account.username}`);
-    
+    const body = {
+        title: content.wpPostTitle,
+        content: content.wpContentHTML,
+        status: 'publish',
+        slug: content.wpSlug,
+        excerpt: content.wpExcerpt,
+        // Note: Categories & tags by name is not standard.
+        // It often requires a separate lookup to get IDs or a plugin.
+        // For simplicity, we are omitting them from the direct API call to prevent errors.
+    };
+
     try {
-        const response = await fetch(proxyUrl, {
+        const response = await fetch(apiUrl, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
+                'Authorization': `Basic ${credentials}`,
             },
-            body: JSON.stringify({
-                content: {
-                    wpPostTitle: content.wpPostTitle,
-                    wpContentHTML: content.wpContentHTML,
-                    wpSlug: content.wpSlug,
-                    wpExcerpt: content.wpExcerpt,
-                },
-                account: {
-                    websiteUrl: account.websiteUrl,
-                    username: account.username,
-                    appPassword: account.appPassword,
-                }
-            }),
+            body: JSON.stringify(body),
         });
 
         if (!response.ok) {
-            let errorMessage = `Status: ${response.status}`;
-            try {
-                const errorData = await response.json();
-                errorMessage = errorData.error || errorData.details || 'Failed to publish';
-            } catch (e) {
-                errorMessage = `Proxy server error (${response.status}): ${response.statusText}`;
-            }
-            throw new Error(errorMessage);
+            const errorData = await response.json();
+            throw new Error(`WordPress API Error (${response.status}): ${errorData.message || 'Failed to publish'}`);
         }
 
         const responseData = await response.json();
-        if (responseData.success) {
-            logService.log(LogLevel.INFO, `Successfully published to WordPress: ${responseData.url}`);
-            return responseData.url;
-        } else {
-            throw new Error(responseData.error || 'Unknown error');
-        }
+        return responseData.link; // The URL of the newly created post
     } catch (error) {
         const errorMessage = error instanceof Error ? error.message : 'Unknown network error';
         logService.log(LogLevel.ERROR, `Failed to publish to WordPress: ${errorMessage}`);
-        
-        // Check for common issues
-        if (errorMessage.includes('Failed to fetch') || errorMessage.includes('NetworkError')) {
-            logService.log(LogLevel.ERROR, 'Proxy server connection error: Make sure the proxy server is running on port 3001');
-        } else if (errorMessage.includes('Authentication failed')) {
-            logService.log(LogLevel.ERROR, 'WordPress authentication failed: Check Application Password');
-        }
-        
         // Re-throw to be caught by the caller UI
-        throw new Error(`Failed to publish to WordPress. ${errorMessage}`);
+        throw new Error(`Failed to publish to WordPress. Check credentials and URL. Details: ${errorMessage}`);
     }
 };
 

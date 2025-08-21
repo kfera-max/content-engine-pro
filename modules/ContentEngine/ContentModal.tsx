@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import DOMPurify from 'dompurify';
 import type { ContentItem, Platform, PlatformAccount } from '../../types';
 import { ContentStatus } from '../../types';
 import { WordpressIcon } from '../../components/icons/WordpressIcon';
@@ -131,7 +130,7 @@ export const ContentModal: React.FC<ContentModalProps> = ({ contentItem, onClose
         return (
           <div className="prose prose-invert max-w-none prose-h2:text-2xl prose-h3:text-xl prose-a:text-blue-400">
             <h1 className="text-4xl font-extrabold text-white mb-4">{contentItem.wpPostTitle}</h1>
-            <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(contentItem.wpContentHTML) }} />
+            <div dangerouslySetInnerHTML={{ __html: contentItem.wpContentHTML }} />
           </div>
         );
       case 'Publishing':

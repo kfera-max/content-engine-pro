@@ -15,7 +15,7 @@ interface ContentEngineContextType {
   selectedContent: ContentItem | null;
   isGenerating: boolean;
   error: string | null;
-  handleGenerateContent: (topic: string, keywords: string, selectedPrompt: Prompt | undefined, scheduleTime: string | undefined, userId: string, interactivePrompt?: string) => Promise<void>;
+  handleGenerateContent: (topic: string, keywords: string, selectedPrompt: Prompt | undefined, scheduleTime: string | undefined, userId: string) => Promise<void>;
   handleSelectContent: (item: ContentItem) => void;
   handleCloseModal: () => void;
   handleUpdateContentItem: (id: string, updatedFields: Partial<ContentItem>) => void;
@@ -76,7 +76,6 @@ export const ContentEngineProvider: React.FC<{ children: React.ReactNode }> = ({
     selectedPrompt: Prompt | undefined,
     scheduleTime: string | undefined,
     userId: string,
-    interactivePrompt?: string,
   ): Promise<void> => {
     setIsGenerating(true);
     setError(null);
@@ -88,13 +87,7 @@ export const ContentEngineProvider: React.FC<{ children: React.ReactNode }> = ({
     }
     
     try {
-      let coreTopic = keywords ? `${topic} (Keywords: ${keywords})` : topic;
-      
-      // Add interactive elements instruction if provided
-      if (interactivePrompt && interactivePrompt.trim()) {
-        coreTopic += `\n\n[Interactive Elements Required]: ${interactivePrompt}`;
-      }
-      
+      const coreTopic = keywords ? `${topic} (Keywords: ${keywords})` : topic;
       const pillarContent = await generatePillarContent(coreTopic, selectedPrompt, userId);
       
       if (!pillarContent.wpContentHTML || !pillarContent.wpPostTitle) {

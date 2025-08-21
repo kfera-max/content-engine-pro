@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Prompt, PromptCategory } from '../../../types';
 import { useSettings } from '../../../contexts/SettingsContext';
 import { EditIcon } from '../../icons/EditIcon';
@@ -7,7 +7,6 @@ import { queryDatabase, findOrCreatePageByTitle } from '../../../services/notion
 import { logService } from '../../../services/logService';
 import { LogLevel } from '../../../types';
 import { useAuth } from '../../../contexts/AuthContext';
-import { useDebouncedCallback } from '../../../hooks/useDebounce';
 
 const emptyPromptForm: Omit<Prompt, 'id'> = { name: '', description: '', promptText: '', category: PromptCategory.BLOG };
 
@@ -45,8 +44,6 @@ const PromptManagementTab: React.FC = () => {
     const [activePromptCategory, setActivePromptCategory] = useState<PromptCategory>(PromptCategory.BLOG);
     const [isSyncing, setIsSyncing] = useState(false);
     const [statusMessage, setStatusMessage] = useState<{type: 'success' | 'error', text: string} | null>(null);
-    const [isAutoSaving, setIsAutoSaving] = useState(false);
-    const autoSaveTimerRef = useRef<NodeJS.Timeout | null>(null);
 
     const isNotionConfigured = promptsNotionApiKey && promptsNotionDatabaseId;
 
@@ -62,50 +59,18 @@ const PromptManagementTab: React.FC = () => {
         setTimeout(() => setStatusMessage(null), 3000);
     };
 
-    // Auto-save function for edited prompts
-    const autoSavePrompt = useCallback(async (prompt: Omit<Prompt, 'id'>) => {
-        if (!isNotionConfigured || !editingPrompt) return;
-        
-        setIsAutoSaving(true);
-        try {
-            const properties = promptToNotionProperties(prompt);
-            await findOrCreatePageByTitle(promptsNotionApiKey, promptsNotionDatabaseId, prompt.name, properties, 'Name');
-            showMessage('success', 'Auto-saved to Notion');
-        } catch (error) {
-            console.error('Auto-save failed:', error);
-            // Don't show error message for auto-save failures to avoid spam
-        } finally {
-            setIsAutoSaving(false);
-        }
-    }, [isNotionConfigured, editingPrompt, promptsNotionApiKey, promptsNotionDatabaseId]);
-
-    // Debounced auto-save callback
-    const debouncedAutoSave = useDebouncedCallback(autoSavePrompt, 2000);
-
     const handleSyncFromNotion = async () => {
-        if (!isNotionConfigured) {
-            showMessage('error', 'Notion configuration is missing. Please configure in System Settings.');
-            return;
-        }
-        
+        if (!isNotionConfigured) return;
         setIsSyncing(true);
         setStatusMessage(null);
         try {
-            console.log('Starting sync from Notion...');
             const results = await queryDatabase(promptsNotionApiKey, promptsNotionDatabaseId);
             const syncedPrompts = results.map(notionPageToPrompt).filter((p): p is Prompt => p !== null);
-            
-            if (syncedPrompts.length === 0) {
-                showMessage('success', 'No prompts found in Notion database.');
-            } else {
-                setPrompts(syncedPrompts);
-                showMessage('success', `Successfully synced ${syncedPrompts.length} prompts from Notion.`);
-            }
-            
-            logService.log(LogLevel.INFO, `Prompts synced from Notion: ${syncedPrompts.length} items`, { userId: currentUser?.id });
+            setPrompts(syncedPrompts);
+            showMessage('success', `Successfully synced ${syncedPrompts.length} prompts from Notion.`);
+            logService.log(LogLevel.INFO, 'Prompts synced from Notion.', { userId: currentUser?.id });
         } catch (error) {
             const msg = error instanceof Error ? error.message : 'Unknown error';
-            console.error('Notion sync error:', error);
             showMessage('error', `Sync failed: ${msg}`);
             logService.log(LogLevel.ERROR, `Notion prompt sync failed: ${msg}`, { userId: currentUser?.id });
         } finally {
@@ -115,33 +80,17 @@ const PromptManagementTab: React.FC = () => {
   
     const handlePromptFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
-        const updatedForm = { ...promptForm, [name]: value as PromptCategory };
-        setPromptForm(updatedForm);
-        
-        // Trigger auto-save if editing an existing prompt and Notion is configured
-        if (editingPrompt && isNotionConfigured) {
-            // Update local state immediately for responsiveness
-            setPrompts(prompts.map(p => p.id === editingPrompt.id ? { ...editingPrompt, ...updatedForm } : p));
-            // Trigger debounced auto-save to Notion
-            debouncedAutoSave(updatedForm);
-        }
+        setPromptForm(prev => ({ ...prev, [name]: value as PromptCategory }));
     };
 
     const handlePromptSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         
-        // Validate form fields
-        if (!promptForm.name.trim() || !promptForm.description.trim() || !promptForm.promptText.trim()) {
-            showMessage('error', 'Please fill in all required fields.');
-            return;
-        }
-        
         // Optimistic UI update for local storage
-        let tempId: string | undefined;
         if (editingPrompt) {
             setPrompts(prompts.map(p => p.id === editingPrompt.id ? { ...editingPrompt, ...promptForm } : p));
         } else {
-            tempId = `prompt-${Date.now()}`;
+            const tempId = `prompt-${Date.now()}`;
             const newPrompt: Prompt = { id: tempId, ...promptForm };
             setPrompts([...prompts, newPrompt]);
         }
@@ -149,27 +98,15 @@ const PromptManagementTab: React.FC = () => {
         // Sync change to Notion if configured
         if (isNotionConfigured) {
             try {
-                showMessage('success', 'Saving prompt to Notion...');
                 const properties = promptToNotionProperties(promptForm);
                 await findOrCreatePageByTitle(promptsNotionApiKey, promptsNotionDatabaseId, promptForm.name, properties, 'Name');
-                showMessage('success', `Prompt '${promptForm.name}' saved to Notion successfully.`);
-                
+                showMessage('success', `Prompt '${promptForm.name}' saved to Notion.`);
                 // Re-sync from notion to get the canonical Notion ID
-                setTimeout(() => {
-                    handleSyncFromNotion();
-                }, 1000); // Small delay to ensure Notion has processed the update
+                handleSyncFromNotion();
             } catch(error) {
                 const msg = error instanceof Error ? error.message : 'Unknown error';
-                console.error('Notion save error:', error);
                 showMessage('error', `Failed to save to Notion: ${msg}`);
-                
-                // If save to Notion failed and it's a new prompt, keep it in local storage
-                if (!editingPrompt) {
-                    showMessage('error', 'Prompt saved locally only. Check your Notion configuration.');
-                }
             }
-        } else {
-            showMessage('success', 'Prompt saved locally.');
         }
         
         resetPromptForm();
@@ -204,11 +141,6 @@ const PromptManagementTab: React.FC = () => {
             {!isNotionConfigured && (
                 <div className="p-3 bg-yellow-900/50 border border-yellow-700 text-yellow-300 rounded-lg text-sm mb-4">
                   Notion integration is not configured. Prompts will only be saved in local browser storage. Configure in 'System Settings' to enable persistence.
-                </div>
-            )}
-            {isAutoSaving && (
-                <div className="text-sm text-blue-400 mb-2">
-                    Auto-saving to Notion...
                 </div>
             )}
              {statusMessage && (

@@ -109,7 +109,7 @@ const AiConsultantSettingsTab: React.FC = () => {
             <div className="bg-gray-800 rounded-lg p-4">
                 <h4 className="font-semibold text-gray-200 mb-3">3. Dynamic Knowledge Base (via Notion)</h4>
                  <p className="text-sm text-gray-400 mb-2">시술 정보, 이벤트, 가격 정책 등 자주 변경되는 정보는 Notion 데이터베이스를 통해 관리하세요. AI가 실시간으로 Notion DB를 참조하여 최신 정보로 답변합니다.</p>
-                 <p className="text-sm text-gray-400 font-bold">정보 우선순위: Notion DB &gt; Fixed Information &gt; Base Persona</p>
+                 <p className="text-sm text-gray-400 font-bold">정보 우선순위: Notion DB > Fixed Information > Base Persona</p>
             </div>
 
             <div className="pt-4">

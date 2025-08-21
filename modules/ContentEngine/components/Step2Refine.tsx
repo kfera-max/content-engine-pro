@@ -7,8 +7,6 @@ interface Step2RefineProps {
   topic: string;
   keywords: string;
   setKeywords: (keywords: string) => void;
-  interactivePrompt?: string;
-  setInteractivePrompt?: (prompt: string) => void;
   selectedPromptId: string;
   setSelectedPromptId: (id: string) => void;
   prompts: Prompt[];
@@ -19,7 +17,7 @@ interface Step2RefineProps {
 }
 
 const Step2Refine: React.FC<Step2RefineProps> = ({
-  topic, keywords, setKeywords, interactivePrompt = '', setInteractivePrompt, selectedPromptId, setSelectedPromptId, prompts,
+  topic, keywords, setKeywords, selectedPromptId, setSelectedPromptId, prompts,
   onBack, onNext, enableScheduling, isLoading
 }) => {
   const blogPrompts = prompts.filter(p => p.category === PromptCategory.BLOG);
@@ -42,21 +40,6 @@ const Step2Refine: React.FC<Step2RefineProps> = ({
             placeholder="e.g., 'LSI 키워드', '검색 의도'"
             className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 text-white placeholder-gray-500 focus:ring-2 focus:ring-blue-500"
           />
-        </div>
-        <div>
-          <label htmlFor="interactive" className="block text-sm font-medium text-gray-400 mb-1">
-            Interactive Elements (Optional)
-          </label>
-          <textarea 
-            id="interactive" 
-            value={interactivePrompt} 
-            onChange={(e) => setInteractivePrompt?.(e.target.value)}
-            placeholder="e.g., '독자가 자신의 피부 타입을 선택할 수 있는 퀴즈를 추가해줘' or '독자 참여를 유도하는 설문조사를 넣어줘'"
-            className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 text-white placeholder-gray-500 focus:ring-2 focus:ring-blue-500 min-h-[80px]"
-          />
-          <p className="text-xs text-gray-500 mt-1">
-            질문을 입력하면 AI가 적절한 인터랙티브 요소를 글에 포함시킵니다. (퀴즈, 투표, 체크리스트 등)
-          </p>
         </div>
         <div className="flex justify-between pt-4">
           <button onClick={onBack} className="px-4 py-2 bg-gray-600 rounded-md hover:bg-gray-500">Back</button>
