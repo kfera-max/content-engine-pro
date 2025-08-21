@@ -24,14 +24,14 @@ const DashboardCard: React.FC<{
 }> = ({ title, description, icon, onClick, color }) => (
   <button
     onClick={onClick}
-    className={`bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-${color}-500 hover:bg-gray-800/50 transition-all transform hover:-translate-y-1 group flex flex-col items-start text-left h-full`}
+    className={`bg-gray-800 p-7 rounded-2xl border border-gray-700/70 hover:border-${color}-500/80 hover:bg-gray-800/60 transition-all transform hover:-translate-y-0.5 group flex flex-col items-start text-left h-full shadow-sm`}
   >
-    <div className={`p-3 rounded-lg bg-${color}-500/10 border border-${color}-500/30 mb-4`}>
-      {React.isValidElement<React.SVGProps<SVGSVGElement>>(icon) && React.cloneElement(icon, { className: `h-8 w-8 text-${color}-400` })}
+    <div className={`p-3.5 rounded-lg bg-${color}-500/10 border border-${color}-500/30 mb-5`}>
+      {React.isValidElement<React.SVGProps<SVGSVGElement>>(icon) && React.cloneElement(icon, { className: `h-9 w-9 text-${color}-400` })}
     </div>
-    <h3 className="font-bold text-xl text-white mb-2">{title}</h3>
-    <p className="text-gray-400 text-sm flex-grow">{description}</p>
-    <span className={`mt-4 text-sm font-semibold text-${color}-400 group-hover:underline`}>
+    <h3 className="font-bold text-[1.25rem] text-white mb-2.5 leading-tight">{title}</h3>
+    <p className="text-gray-400 text-[0.93rem] leading-6 flex-grow">{description}</p>
+    <span className={`mt-5 text-sm font-semibold text-${color}-400 group-hover:underline`}>
       Launch Tool →
     </span>
   </button>
@@ -68,7 +68,7 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
         <h1 className="text-4xl font-extrabold text-white tracking-tight sm:text-5xl">Welcome to AI Suite Pro</h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-400">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         {permittedModules.map(module => (
           <DashboardCard
             key={module.id}
