@@ -265,7 +265,7 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </summary>
-              <div className="px-6 pb-5 text-gray-300 leading-relaxed border-t border-white/10 pt-4">
+              <div className="px-4 pb-3 text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
                 {faq.a}
               </div>
             </details>
