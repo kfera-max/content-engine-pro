@@ -1,0 +1,37 @@
+{
+  "name": "Content Engine Pro",
+  "description": "Content creation and management platform",
+  "repository": "https://github.com/yourusername/content-engine-pro",
+  "scripts": {
+    "build": "npm run build"
+  },
+  "env": {
+    "VITE_GEMINI_API_KEY": {
+      "description": "Google Gemini API Key",
+      "required": true
+    },
+    "VITE_SUPABASE_URL": {
+      "description": "Supabase Project URL",
+      "required": true
+    },
+    "VITE_SUPABASE_ANON_KEY": {
+      "description": "Supabase Anonymous Key",
+      "required": true
+    },
+    "NODE_ENV": {
+      "description": "Node environment",
+      "value": "production"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "free"
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ]
+}

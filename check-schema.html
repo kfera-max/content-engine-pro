@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Notion Schema</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #0f0;
+        }
+        button {
+            background: #333;
+            color: #0f0;
+            border: 1px solid #0f0;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        pre {
+            background: #000;
+            padding: 10px;
+            border: 1px solid #333;
+            overflow-x: auto;
+        }
+        .error { color: red; }
+        .warning { color: yellow; }
+        .success { color: #0f0; }
+    </style>
+</head>
+<body>
+    <h1>Notion Database Schema Checker</h1>
+    
+    <div>
+        <button onclick="checkSchema()">Check Database Schema</button>
+        <button onclick="testCreate()">Test Create with Different Category Format</button>
+    </div>
+    
+    <div id="output"></div>
+    
+    <script>
+        const apiKey = localStorage.getItem('systemConfig') ? 
+                      JSON.parse(localStorage.getItem('systemConfig')).promptsNotionApiKey : '';
+        const dbId = '25444b48ad1780488317e3507d700e07';
+        const host = window.location.hostname;
+        
+        function log(msg, type = '') {
+            const output = document.getElementById('output');
+            const div = document.createElement('div');
+            div.className = type;
+            div.innerHTML = `<pre>${msg}</pre>`;
+            output.appendChild(div);
+        }
+        
+        async function checkSchema() {
+            log('Checking database schema...', 'warning');
+            
+            try {
+                // Get one item to see the actual schema
+                const response = await fetch(`http://${host}:3001/api/notion/databases/${dbId}/query`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        apiKey: apiKey,
+                        page_size: 1
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.results && data.results[0]) {
+                    const properties = data.results[0].properties;
+                    log('Database Properties:', 'success');
+                    
+                    for (const [key, value] of Object.entries(properties)) {
+                        const type = value.type;
+                        let details = '';
+                        
+                        if (type === 'select' && value.select) {
+                            details = ` - Current value: "${value.select.name}"`;
+                        } else if (type === 'rich_text' && value.rich_text && value.rich_text[0]) {
+                            details = ` - Current value: "${value.rich_text[0].text.content}"`;
+                        } else if (type === 'title' && value.title && value.title[0]) {
+                            details = ` - Current value: "${value.title[0].text.content}"`;
+                        }
+                        
+                        log(`  ${key}: ${type}${details}`, type === 'select' ? 'success' : '');
+                    }
+                } else {
+                    log('No data in database or error: ' + JSON.stringify(data), 'error');
+                }
+                
+                // Also get database info directly
+                const dbResponse = await fetch(`${NOTION_API_BASE_URL}/databases/${dbId}`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${apiKey}`,
+                        'Notion-Version': '2022-06-28',
+                    }
+                });
+                
+                if (dbResponse.ok) {
+                    const dbData = await dbResponse.json();
+                    log('\nDatabase Schema Definition:', 'success');
+                    for (const [key, value] of Object.entries(dbData.properties)) {
+                        log(`  ${key}: ${value.type}`, value.type === 'select' ? 'success' : '');
+                    }
+                }
+                
+            } catch (error) {
+                log('Error: ' + error.message, 'error');
+            }
+        }
+        
+        async function testCreate() {
+            log('Testing different Category formats...', 'warning');
+            
+            const testFormats = [
+                {
+                    name: 'As Select',
+                    properties: {
+                        Description: { rich_text: [{ text: { content: 'Test 1' } }] },
+                        PromptText: { rich_text: [{ text: { content: 'Test prompt' } }] },
+                        Category: { select: { name: 'BLOG' } }
+                    }
+                },
+                {
+                    name: 'As Rich Text',
+                    properties: {
+                        Description: { rich_text: [{ text: { content: 'Test 2' } }] },
+                        PromptText: { rich_text: [{ text: { content: 'Test prompt' } }] },
+                        Category: { rich_text: [{ text: { content: 'BLOG' } }] }
+                    }
+                }
+            ];
+            
+            for (const format of testFormats) {
+                log(`\nTesting format: ${format.name}`, 'warning');
+                
+                try {
+                    const response = await fetch(`http://${host}:3001/api/notion/findOrCreateByTitle`, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({
+                            apiKey: apiKey,
+                            databaseId: dbId,
+                            title: `Test ${format.name} ${Date.now()}`,
+                            properties: format.properties,
+                            titlePropertyName: 'Name'
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (response.ok) {
+                        log(`✅ Success with ${format.name}!`, 'success');
+                    } else {
+                        log(`❌ Failed with ${format.name}: ${data.error || data.details}`, 'error');
+                    }
+                } catch (error) {
+                    log(`❌ Error with ${format.name}: ${error.message}`, 'error');
+                }
+            }
+        }
+        
+        // Define for direct API call
+        const NOTION_API_BASE_URL = 'https://api.notion.com/v1';
+    </script>
+</body>
+</html>

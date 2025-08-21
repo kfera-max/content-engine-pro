@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>백업 기능 테스트</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+        .container {
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            color: #4a9eff;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #b0b0b0;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #444;
+            border-radius: 4px;
+            background-color: #333;
+            color: #e0e0e0;
+            box-sizing: border-box;
+        }
+        textarea {
+            height: 150px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        button {
+            background-color: #4a9eff;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #3a8eef;
+        }
+        button:disabled {
+            background-color: #666;
+            cursor: not-allowed;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            display: none;
+        }
+        .status.success {
+            background-color: #2a4a2a;
+            border: 1px solid #4a7a4a;
+            color: #90ee90;
+            display: block;
+        }
+        .status.error {
+            background-color: #4a2a2a;
+            border: 1px solid #7a4a4a;
+            color: #ff9090;
+            display: block;
+        }
+        .status.info {
+            background-color: #2a3a4a;
+            border: 1px solid #4a6a7a;
+            color: #90c0ee;
+            display: block;
+        }
+        .test-data {
+            background-color: #333;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+        h3 {
+            color: #4a9eff;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Supabase → Notion 백업 테스트</h1>
+        
+        <div class="form-group">
+            <label for="apiKey">Notion API Key:</label>
+            <input type="text" id="apiKey" placeholder="secret_XXXXXXXXXX" />
+        </div>
+        
+        <div class="form-group">
+            <label for="databaseId">Notion Database ID:</label>
+            <input type="text" id="databaseId" placeholder="25444b48ad1780fb8dd4000cbfe2e0d0" />
+        </div>
+
+        <h3>테스트 데이터 준비</h3>
+        <div class="test-data">
+            <p>다음 테스트 데이터를 백업합니다:</p>
+            <ul>
+                <li>프롬프트 3개 (Blog, Social, Image)</li>
+                <li>사용자 설정 (언어: ko, AI 모델: gpt-4)</li>
+                <li>워드프레스 계정 1개 (테스트 계정)</li>
+                <li>스케줄 1개 (매일 오전 9시)</li>
+            </ul>
+        </div>
+        
+        <div class="form-group">
+            <label for="backupData">백업 데이터 미리보기:</label>
+            <textarea id="backupData" readonly></textarea>
+        </div>
+        
+        <button onclick="prepareTestData()">테스트 데이터 준비</button>
+        <button onclick="testBackup()" id="backupBtn" disabled>백업 테스트 실행</button>
+        <button onclick="checkLastBackup()">최근 백업 확인</button>
+        
+        <div id="status" class="status"></div>
+    </div>
+
+    <script>
+        let testData = null;
+
+        function prepareTestData() {
+            testData = {
+                timestamp: new Date().toISOString(),
+                prompts: [
+                    {
+                        id: 'test-1',
+                        name: 'Blog Post Generator',
+                        description: '블로그 포스트 생성용 프롬프트',
+                        promptText: 'Create an engaging blog post about the given topic...',
+                        category: 'BLOG'
+                    },
+                    {
+                        id: 'test-2',
+                        name: 'Social Media Post',
+                        description: '소셜 미디어 포스트 생성용',
+                        promptText: 'Create a viral social media post...',
+                        category: 'SOCIAL'
+                    },
+                    {
+                        id: 'test-3',
+                        name: 'Image Prompt',
+                        description: '이미지 생성 프롬프트',
+                        promptText: 'Generate a photorealistic image of...',
+                        category: 'IMAGE'
+                    }
+                ],
+                userSettings: {
+                    contentLanguage: 'ko',
+                    seoOptimization: true,
+                    contentLength: 'medium',
+                    toneStyle: 'professional',
+                    aiModel: 'gpt-4',
+                    aiTemperature: 0.7,
+                    maxTokens: 2000
+                },
+                systemSettings: {
+                    appLogoUrl: '',
+                    autoBackupEnabled: true,
+                    autoBackupInterval: 'daily'
+                },
+                wpAccounts: [
+                    {
+                        id: 'wp-1',
+                        nickname: 'Test Blog',
+                        websiteUrl: 'https://test.wordpress.com',
+                        username: 'testuser',
+                        appPassword: '***' // 마스킹됨
+                    }
+                ],
+                schedules: [
+                    {
+                        id: 'schedule-1',
+                        title: '매일 아침 포스팅',
+                        isActive: true,
+                        frequency: 'daily',
+                        timeOfDay: '09:00',
+                        platforms: ['wordpress']
+                    }
+                ],
+                aiSettings: {
+                    fixedInfo: {
+                        hospitalName: "이지동안의원 강남점",
+                        phone: "02-1234-5678"
+                    },
+                    responseStyle: 'professional',
+                    autoCrawlEnabled: false
+                }
+            };
+
+            document.getElementById('backupData').value = JSON.stringify(testData, null, 2);
+            document.getElementById('backupBtn').disabled = false;
+            showStatus('테스트 데이터가 준비되었습니다. 백업 테스트를 실행할 수 있습니다.', 'info');
+        }
+
+        async function testBackup() {
+            const apiKey = document.getElementById('apiKey').value;
+            const databaseId = document.getElementById('databaseId').value;
+
+            if (!apiKey || !databaseId) {
+                showStatus('API Key와 Database ID를 입력해주세요.', 'error');
+                return;
+            }
+
+            if (!testData) {
+                showStatus('먼저 테스트 데이터를 준비해주세요.', 'error');
+                return;
+            }
+
+            showStatus('백업 중...', 'info');
+            document.getElementById('backupBtn').disabled = true;
+
+            try {
+                const response = await fetch('http://192.168.0.202:3001/api/notion/backup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        apiKey: apiKey,
+                        databaseId: databaseId,
+                        backupData: testData
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showStatus(`✅ 백업 성공!\n\n페이지 ID: ${result.pageId}\n\nNotion에서 확인하세요.`, 'success');
+                    
+                    // Store for later retrieval
+                    localStorage.setItem('lastBackupId', result.pageId);
+                    localStorage.setItem('lastBackupTime', new Date().toISOString());
+                } else {
+                    showStatus(`❌ 백업 실패: ${result.error}\n\n${result.details || ''}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ 네트워크 오류: ${error.message}`, 'error');
+            } finally {
+                document.getElementById('backupBtn').disabled = false;
+            }
+        }
+
+        function checkLastBackup() {
+            const lastBackupId = localStorage.getItem('lastBackupId');
+            const lastBackupTime = localStorage.getItem('lastBackupTime');
+
+            if (lastBackupId) {
+                const timeAgo = getTimeAgo(new Date(lastBackupTime));
+                showStatus(`📋 최근 백업 정보:\n\n페이지 ID: ${lastBackupId}\n시간: ${timeAgo}`, 'info');
+            } else {
+                showStatus('아직 백업을 실행하지 않았습니다.', 'info');
+            }
+        }
+
+        function getTimeAgo(date) {
+            const seconds = Math.floor((new Date() - date) / 1000);
+            
+            if (seconds < 60) return `${seconds}초 전`;
+            const minutes = Math.floor(seconds / 60);
+            if (minutes < 60) return `${minutes}분 전`;
+            const hours = Math.floor(minutes / 60);
+            if (hours < 24) return `${hours}시간 전`;
+            const days = Math.floor(hours / 24);
+            return `${days}일 전`;
+        }
+
+        function showStatus(message, type) {
+            const statusEl = document.getElementById('status');
+            statusEl.textContent = message;
+            statusEl.className = `status ${type}`;
+        }
+
+        // Load saved values
+        window.onload = function() {
+            const savedApiKey = localStorage.getItem('notionApiKey');
+            const savedDbId = localStorage.getItem('notionDatabaseId');
+            
+            if (savedApiKey) document.getElementById('apiKey').value = savedApiKey;
+            if (savedDbId) document.getElementById('databaseId').value = savedDbId;
+        };
+
+        // Save values
+        document.getElementById('apiKey').addEventListener('change', function() {
+            localStorage.setItem('notionApiKey', this.value);
+        });
+        document.getElementById('databaseId').addEventListener('change', function() {
+            localStorage.setItem('notionDatabaseId', this.value);
+        });
+    </script>
+</body>
+</html>

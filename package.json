@@ -1,0 +1,36 @@
+{
+  "name": "content-engine-pro",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node server/index.js",
+    "dev:all": "concurrently \"npm run dev\" \"npm run server\"",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "npx serve dist -s -l ${PORT:-3000}",
+    "deploy": "./setup-deploy.sh",
+    "watch": "./watch-git-push.sh main"
+  },
+  "dependencies": {
+    "@google/genai": "^1.14.0",
+    "@types/dompurify": "^3.0.5",
+    "concurrently": "^9.2.0",
+    "cors": "^2.8.5",
+    "dompurify": "^3.2.6",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "node-fetch": "^3.3.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "serve": "^14.2.1",
+    "zod": "^4.0.17"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "terser": "^5.43.1",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}

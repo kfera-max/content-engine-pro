@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  content-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: content-engine-pro
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - VITE_API_URL=${VITE_API_URL:-http://localhost:3000}
+      - VITE_GEMINI_API_KEY=${VITE_GEMINI_API_KEY}
+      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+      - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
+    networks:
+      - traefik_public
+    volumes:
+      # Traefik 동적 설정을 컨테이너와 공유
+      - /home/egskin/my-project/traefik/dynamic:/etc/traefik/dynamic:ro
+    labels:
+      # Traefik 활성화
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik_public"
+      
+      # HTTP 라우터 - IP 화이트리스트 적용
+      - "traefik.http.routers.content-engine.rule=Host(`content.local`) || Host(`192.168.0.202`)"
+      - "traefik.http.routers.content-engine.entrypoints=web"
+      - "traefik.http.routers.content-engine.middlewares=ip-whitelist@file,rate-limit@file,security-headers@file"
+      
+      # HTTPS 라우터 (SSL 사용시) - IP 화이트리스트 적용
+      - "traefik.http.routers.content-engine-secure.rule=Host(`content.local`) || Host(`192.168.0.202`)"
+      - "traefik.http.routers.content-engine-secure.entrypoints=websecure"
+      - "traefik.http.routers.content-engine-secure.tls=true"
+      - "traefik.http.routers.content-engine-secure.middlewares=ip-whitelist@file,rate-limit@file,security-headers@file"
+      
+      # 서비스 설정
+      - "traefik.http.services.content-engine.loadbalancer.server.port=80"
+
+  # IP 화이트리스트 업데이트 서비스
+  ip-whitelist-updater:
+    image: node:18-alpine
+    container_name: ip-whitelist-updater
+    restart: unless-stopped
+    environment:
+      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+      - SUPABASE_SERVICE_KEY=${SUPABASE_SERVICE_KEY}
+      - TRAEFIK_CONFIG_PATH=/etc/traefik/dynamic/ip-whitelist.yml
+    volumes:
+      - ./scripts:/app
+      - /home/egskin/my-project/traefik/dynamic:/etc/traefik/dynamic
+    working_dir: /app
+    command: >
+      sh -c "
+        npm install @supabase/supabase-js js-yaml &&
+        node update-traefik-config.js --watch
+      "
+    networks:
+      - traefik_public
+
+networks:
+  traefik_public:
+    external: true

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notion 통합 테스트</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .test-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        .result.show { display: block; }
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .result.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        .status-ok { background: #38ef7d; color: white; }
+        .status-error { background: #f5576c; color: white; }
+        .status-warning { background: #feca57; color: #333; }
+        .property-list {
+            display: grid;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .property-item {
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .property-name {
+            font-weight: 600;
+            color: #667eea;
+        }
+        .property-type {
+            background: #e9ecef;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Notion 통합 최종 테스트</h1>
+        
+        <!-- 연결 테스트 -->
+        <div class="test-section">
+            <h2>1. 연결 테스트</h2>
+            <button class="btn-primary" onclick="testConnection()">프록시 서버 확인</button>
+            <button class="btn-primary" onclick="testNotionApi()">Notion API 확인</button>
+            <div id="connection-result" class="result"></div>
+        </div>
+        
+        <!-- 스키마 확인 -->
+        <div class="test-section">
+            <h2>2. 데이터베이스 스키마 확인</h2>
+            <button class="btn-primary" onclick="checkSchema()">스키마 확인</button>
+            <button class="btn-warning" onclick="setupDatabase()">자동 설정</button>
+            <div id="schema-result" class="result"></div>
+        </div>
+        
+        <!-- 프롬프트 저장 테스트 -->
+        <div class="test-section">
+            <h2>3. 프롬프트 저장 테스트</h2>
+            <button class="btn-success" onclick="testSavePrompt()">테스트 프롬프트 저장</button>
+            <button class="btn-success" onclick="testUpdatePrompt()">기존 프롬프트 업데이트</button>
+            <div id="save-result" class="result"></div>
+        </div>
+        
+        <!-- 데이터 조회 테스트 -->
+        <div class="test-section">
+            <h2>4. 데이터 조회 테스트</h2>
+            <button class="btn-primary" onclick="queryDatabase()">데이터베이스 조회</button>
+            <div id="query-result" class="result"></div>
+        </div>
+    </div>
+    
+    <script>
+        // 설정 로드
+        const config = JSON.parse(localStorage.getItem('systemConfig') || '{}');
+        const apiKey = config.promptsNotionApiKey || '';
+        const dbId = config.promptsNotionDatabaseId || '25444b48ad1780488317e3507d700e07';
+        const host = window.location.hostname;
+        
+        function showResult(elementId, message, type = 'info') {
+            const result = document.getElementById(elementId);
+            result.className = `result show ${type}`;
+            result.innerHTML = message;
+        }
+        
+        async function testConnection() {
+            try {
+                const response = await fetch(`http://${host}:3001/api/health`);
+                const data = await response.json();
+                showResult('connection-result', 
+                    `✅ 프록시 서버 정상 작동중<span class="status-badge status-ok">OK</span>`, 
+                    'success');
+            } catch (error) {
+                showResult('connection-result', 
+                    `❌ 프록시 서버 연결 실패<span class="status-badge status-error">ERROR</span><br>
+                    터미널에서 실행: <code>npm run server</code>`, 
+                    'error');
+            }
+        }
+        
+        async function testNotionApi() {
+            if (!apiKey) {
+                showResult('connection-result', '❌ Notion API Key가 설정되지 않았습니다', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`http://${host}:3001/api/notion/databases/${dbId}/query`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({apiKey, page_size: 1})
+                });
+                
+                if (response.ok) {
+                    showResult('connection-result', 
+                        `✅ Notion API 연결 성공<span class="status-badge status-ok">OK</span>`, 
+                        'success');
+                } else {
+                    const error = await response.json();
+                    showResult('connection-result', 
+                        `❌ Notion API 오류: ${error.error}`, 
+                        'error');
+                }
+            } catch (error) {
+                showResult('connection-result', 
+                    `❌ 네트워크 오류: ${error.message}`, 
+                    'error');
+            }
+        }
+        
+        async function checkSchema() {
+            if (!apiKey) {
+                showResult('schema-result', '❌ API Key를 먼저 설정하세요', 'error');
+                return;
+            }
+            
+            try {
+                // 데이터베이스 스키마 가져오기
+                const response = await fetch(`http://${host}:3001/api/notion/databases/${dbId}/query`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({apiKey, page_size: 1})
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    const required = ['Name', 'Description', 'PromptText', 'Category'];
+                    
+                    if (data.results && data.results[0]) {
+                        const properties = data.results[0].properties;
+                        const existing = Object.keys(properties);
+                        const missing = required.filter(p => !existing.includes(p));
+                        
+                        let html = '<div class="property-list">';
+                        for (const [name, prop] of Object.entries(properties)) {
+                            const status = required.includes(name) ? 'status-ok' : '';
+                            html += `
+                                <div class="property-item">
+                                    <span class="property-name">${name}</span>
+                                    <span class="property-type ${status}">${prop.type}</span>
+                                </div>
+                            `;
+                            
+                            // Category 타입 특별 체크
+                            if (name === 'Category') {
+                                const expectedType = prop.type === 'select' ? '✅ 올바른 타입' : '⚠️ rich_text → select로 변경 필요';
+                                html += `<div style="margin-left: 20px; color: #666;">→ ${expectedType}</div>`;
+                            }
+                        }
+                        html += '</div>';
+                        
+                        if (missing.length === 0) {
+                            showResult('schema-result', 
+                                `✅ 모든 필수 속성이 존재합니다${html}`, 
+                                'success');
+                        } else {
+                            showResult('schema-result', 
+                                `⚠️ 누락된 속성: ${missing.join(', ')}${html}`, 
+                                'error');
+                        }
+                    } else {
+                        showResult('schema-result', 
+                            '데이터베이스가 비어있습니다. 자동 설정을 실행하세요.', 
+                            'info');
+                    }
+                } else {
+                    showResult('schema-result', 
+                        `❌ 오류: ${data.error}`, 
+                        'error');
+                }
+            } catch (error) {
+                showResult('schema-result', 
+                    `❌ 네트워크 오류: ${error.message}`, 
+                    'error');
+            }
+        }
+        
+        async function setupDatabase() {
+            if (!apiKey) {
+                showResult('schema-result', '❌ API Key를 먼저 설정하세요', 'error');
+                return;
+            }
+            
+            showResult('schema-result', '⏳ 데이터베이스 설정 중...', 'info');
+            
+            try {
+                const response = await fetch(`http://${host}:3001/api/notion/setup-database`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({apiKey, databaseId: dbId})
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('schema-result', 
+                        `✅ ${data.message}<br>
+                        추가된 속성: ${data.addedProperties?.join(', ') || '없음'}<br>
+                        전체 속성: ${data.allProperties?.join(', ') || data.properties?.join(', ')}`, 
+                        'success');
+                } else {
+                    showResult('schema-result', 
+                        `❌ 설정 실패: ${data.error}`, 
+                        'error');
+                }
+            } catch (error) {
+                showResult('schema-result', 
+                    `❌ 네트워크 오류: ${error.message}`, 
+                    'error');
+            }
+        }
+        
+        async function testSavePrompt() {
+            if (!apiKey) {
+                showResult('save-result', '❌ API Key를 먼저 설정하세요', 'error');
+                return;
+            }
+            
+            const testTitle = `테스트 프롬프트 ${new Date().toLocaleString('ko-KR')}`;
+            
+            showResult('save-result', '⏳ 저장 중...', 'info');
+            
+            try {
+                const response = await fetch(`http://${host}:3001/api/notion/findOrCreateByTitle`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        apiKey,
+                        databaseId: dbId,
+                        title: testTitle,
+                        properties: {
+                            Description: { rich_text: [{ text: { content: '자동 테스트로 생성된 프롬프트' } }] },
+                            PromptText: { rich_text: [{ text: { content: '이것은 테스트 프롬프트입니다.' } }] },
+                            Category: { select: { name: 'BLOG' } }
+                        },
+                        titlePropertyName: 'Name'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('save-result', 
+                        `✅ 성공적으로 저장됨!<br>
+                        제목: "${testTitle}"<br>
+                        ID: ${data.id}<br>
+                        <small>Notion에서 확인해보세요!</small>`, 
+                        'success');
+                } else {
+                    showResult('save-result', 
+                        `❌ 저장 실패: ${data.error || data.details}`, 
+                        'error');
+                }
+            } catch (error) {
+                showResult('save-result', 
+                    `❌ 네트워크 오류: ${error.message}`, 
+                    'error');
+            }
+        }
+        
+        async function testUpdatePrompt() {
+            if (!apiKey) {
+                showResult('save-result', '❌ API Key를 먼저 설정하세요', 'error');
+                return;
+            }
+            
+            const testTitle = '업데이트 테스트 프롬프트';
+            const updateTime = new Date().toLocaleString('ko-KR');
+            
+            showResult('save-result', '⏳ 업데이트 중...', 'info');
+            
+            try {
+                const response = await fetch(`http://${host}:3001/api/notion/findOrCreateByTitle`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        apiKey,
+                        databaseId: dbId,
+                        title: testTitle,
+                        properties: {
+                            Description: { rich_text: [{ text: { content: `마지막 업데이트: ${updateTime}` } }] },
+                            PromptText: { rich_text: [{ text: { content: `업데이트된 내용입니다. (${updateTime})` } }] },
+                            Category: { select: { name: 'EMAIL' } }
+                        },
+                        titlePropertyName: 'Name'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('save-result', 
+                        `✅ 성공적으로 업데이트됨!<br>
+                        제목: "${testTitle}"<br>
+                        업데이트 시간: ${updateTime}`, 
+                        'success');
+                } else {
+                    showResult('save-result', 
+                        `❌ 업데이트 실패: ${data.error || data.details}`, 
+                        'error');
+                }
+            } catch (error) {
+                showResult('save-result', 
+                    `❌ 네트워크 오류: ${error.message}`, 
+                    'error');
+            }
+        }
+        
+        async function queryDatabase() {
+            if (!apiKey) {
+                showResult('query-result', '❌ API Key를 먼저 설정하세요', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`http://${host}:3001/api/notion/databases/${dbId}/query`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({apiKey, page_size: 10})
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    if (data.results && data.results.length > 0) {
+                        let html = `<strong>총 ${data.results.length}개 항목:</strong><ul>`;
+                        data.results.forEach(item => {
+                            const name = item.properties.Name?.title?.[0]?.text?.content || '제목 없음';
+                            const category = item.properties.Category?.select?.name || 
+                                           item.properties.Category?.rich_text?.[0]?.text?.content || 
+                                           '카테고리 없음';
+                            html += `<li><strong>${name}</strong> - ${category}</li>`;
+                        });
+                        html += '</ul>';
+                        showResult('query-result', html, 'success');
+                    } else {
+                        showResult('query-result', '데이터베이스가 비어있습니다.', 'info');
+                    }
+                } else {
+                    showResult('query-result', 
+                        `❌ 조회 실패: ${data.error}`, 
+                        'error');
+                }
+            } catch (error) {
+                showResult('query-result', 
+                    `❌ 네트워크 오류: ${error.message}`, 
+                    'error');
+            }
+        }
+        
+        // 페이지 로드 시 자동으로 연결 테스트
+        window.onload = () => {
+            if (apiKey) {
+                testConnection();
+            } else {
+                showResult('connection-result', 
+                    '⚠️ Notion API Key가 설정되지 않았습니다. Settings > System Settings에서 설정하세요.', 
+                    'error');
+            }
+        };
+    </script>
+</body>
+</html>

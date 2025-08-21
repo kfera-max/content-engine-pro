@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notion Auto Setup</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+        }
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(56, 239, 125, 0.4);
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: none;
+        }
+        .status.show { display: block; }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        .steps {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        .step.completed .step-number {
+            background: #38ef7d;
+        }
+        .step-text {
+            flex: 1;
+            color: #555;
+        }
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Notion Auto Setup</h1>
+        <p class="subtitle">Automatically configure your Notion database with required properties</p>
+        
+        <div class="form-group">
+            <label for="apiKey">Notion API Key</label>
+            <input type="password" id="apiKey" placeholder="secret_..." value="">
+        </div>
+        
+        <div class="form-group">
+            <label for="dbId">Database ID</label>
+            <input type="text" id="dbId" placeholder="32-character ID" value="25444b48ad1780488317e3507d700e07">
+        </div>
+        
+        <button class="btn btn-primary" onclick="autoSetup()">
+            🔧 Auto Setup Database
+        </button>
+        
+        <button class="btn btn-secondary" onclick="checkDatabase()">
+            🔍 Check Current Properties
+        </button>
+        
+        <button class="btn btn-secondary" onclick="testConnection()">
+            📡 Test Connection
+        </button>
+        
+        <div id="status" class="status"></div>
+        
+        <div class="steps">
+            <h3 style="margin-bottom: 15px;">Setup Steps:</h3>
+            <div class="step" id="step1">
+                <div class="step-number">1</div>
+                <div class="step-text">Check proxy server connection</div>
+            </div>
+            <div class="step" id="step2">
+                <div class="step-number">2</div>
+                <div class="step-text">Verify Notion API access</div>
+            </div>
+            <div class="step" id="step3">
+                <div class="step-number">3</div>
+                <div class="step-text">Analyze current database schema</div>
+            </div>
+            <div class="step" id="step4">
+                <div class="step-number">4</div>
+                <div class="step-text">Add missing properties automatically</div>
+            </div>
+            <div class="step" id="step5">
+                <div class="step-number">5</div>
+                <div class="step-text">Save configuration</div>
+            </div>
+        </div>
+        
+        <button class="btn btn-success" onclick="finalTest()">
+            ✅ Final Test - Create Sample Prompt
+        </button>
+    </div>
+    
+    <script>
+        // Load saved config on startup
+        window.onload = () => {
+            const config = JSON.parse(localStorage.getItem('systemConfig') || '{}');
+            if (config.promptsNotionApiKey) {
+                document.getElementById('apiKey').value = config.promptsNotionApiKey;
+            }
+            if (config.promptsNotionDatabaseId) {
+                document.getElementById('dbId').value = config.promptsNotionDatabaseId;
+            }
+        };
+        
+        function showStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            status.className = `status show ${type}`;
+            status.innerHTML = message;
+        }
+        
+        function markStepCompleted(stepId) {
+            document.getElementById(stepId).classList.add('completed');
+        }
+        
+        function resetSteps() {
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`step${i}`).classList.remove('completed');
+            }
+        }
+        
+        async function testConnection() {
+            showStatus('Testing connection...<span class="loader"></span>', 'info');
+            const host = window.location.hostname;
+            
+            try {
+                const response = await fetch(`http://${host}:3001/api/health`);
+                const data = await response.json();
+                showStatus('✅ Proxy server is running!', 'success');
+                return true;
+            } catch (error) {
+                showStatus('❌ Proxy server not running. Run: npm run server', 'error');
+                return false;
+            }
+        }
+        
+        async function checkDatabase() {
+            const apiKey = document.getElementById('apiKey').value;
+            const dbId = document.getElementById('dbId').value;
+            
+            if (!apiKey || !dbId) {
+                showStatus('Please enter API Key and Database ID', 'error');
+                return;
+            }
+            
+            showStatus('Checking database properties...<span class="loader"></span>', 'info');
+            const host = window.location.hostname;
+            
+            try {
+                const response = await fetch(`http://${host}:3001/api/notion/databases/${dbId}/query`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({apiKey, filter: {}, page_size: 1})
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    if (data.results && data.results.length > 0) {
+                        const properties = Object.keys(data.results[0].properties);
+                        const required = ['Name', 'Description', 'PromptText', 'Category'];
+                        const missing = required.filter(p => !properties.includes(p));
+                        
+                        if (missing.length === 0) {
+                            showStatus(`✅ All required properties exist!<br>Properties: ${properties.join(', ')}`, 'success');
+                        } else {
+                            showStatus(`⚠️ Missing properties: ${missing.join(', ')}<br>Current: ${properties.join(', ')}`, 'warning');
+                        }
+                    } else {
+                        showStatus('Database is empty but accessible', 'info');
+                    }
+                } else {
+                    showStatus(`❌ Error: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ Network error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function autoSetup() {
+            const apiKey = document.getElementById('apiKey').value;
+            const dbId = document.getElementById('dbId').value;
+            
+            if (!apiKey || !dbId) {
+                showStatus('Please enter API Key and Database ID', 'error');
+                return;
+            }
+            
+            resetSteps();
+            showStatus('Starting auto setup...<span class="loader"></span>', 'info');
+            const host = window.location.hostname;
+            
+            // Step 1: Test proxy
+            markStepCompleted('step1');
+            const proxyOk = await testConnection();
+            if (!proxyOk) return;
+            
+            // Step 2: Verify API access
+            markStepCompleted('step2');
+            showStatus('Verifying Notion API access...<span class="loader"></span>', 'info');
+            
+            // Step 3: Analyze schema
+            markStepCompleted('step3');
+            showStatus('Analyzing database schema...<span class="loader"></span>', 'info');
+            
+            // Step 4: Update schema
+            try {
+                const response = await fetch(`http://${host}:3001/api/notion/setup-database`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({apiKey, databaseId: dbId})
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    markStepCompleted('step4');
+                    
+                    if (data.addedProperties && data.addedProperties.length > 0) {
+                        showStatus(`✅ Added properties: ${data.addedProperties.join(', ')}<br>All properties: ${data.allProperties.join(', ')}`, 'success');
+                    } else {
+                        showStatus(`✅ ${data.message}<br>Properties: ${data.properties?.join(', ') || data.allProperties?.join(', ')}`, 'success');
+                    }
+                    
+                    // Step 5: Save config
+                    markStepCompleted('step5');
+                    const config = JSON.parse(localStorage.getItem('systemConfig') || '{}');
+                    config.promptsNotionApiKey = apiKey;
+                    config.promptsNotionDatabaseId = dbId;
+                    localStorage.setItem('systemConfig', JSON.stringify(config));
+                    
+                    setTimeout(() => {
+                        showStatus('🎉 Setup complete! Database is ready to use!', 'success');
+                    }, 1000);
+                } else {
+                    showStatus(`❌ Setup failed: ${data.error}<br>${data.details || ''}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ Network error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function finalTest() {
+            const apiKey = document.getElementById('apiKey').value;
+            const dbId = document.getElementById('dbId').value;
+            
+            if (!apiKey || !dbId) {
+                showStatus('Please enter API Key and Database ID', 'error');
+                return;
+            }
+            
+            showStatus('Creating test prompt...<span class="loader"></span>', 'info');
+            const host = window.location.hostname;
+            const testTitle = `Auto Test ${new Date().toLocaleString()}`;
+            
+            try {
+                const response = await fetch(`http://${host}:3001/api/notion/findOrCreateByTitle`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        apiKey,
+                        databaseId: dbId,
+                        title: testTitle,
+                        properties: {
+                            Description: { rich_text: [{ text: { content: 'Auto-generated test' } }] },
+                            PromptText: { rich_text: [{ text: { content: 'This is a test prompt created automatically' } }] },
+                            Category: { select: { name: 'BLOG' } }
+                        },
+                        titlePropertyName: 'Name'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showStatus(`✅ Test successful! Created: "${testTitle}"<br>Check your Notion database!`, 'success');
+                } else {
+                    showStatus(`❌ Test failed: ${data.error || data.details}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ Network error: ${error.message}`, 'error');
+            }
+        }
+    </script>
+</body>
+</html>

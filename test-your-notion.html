@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Your Notion Setup</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; }
+        h2 { color: #666; font-size: 18px; }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: #007bff; }
+        .warning { color: orange; }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+        .step-number {
+            background: #007bff;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .result {
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #ddd;
+            background: #f9f9f9;
+        }
+        .result.success { border-left-color: green; }
+        .result.error { border-left-color: red; }
+    </style>
+</head>
+<body>
+    <h1>🚀 Notion API 설정 테스트</h1>
+    
+    <div class="card">
+        <h2>📝 Step 1: 설정 입력</h2>
+        <input id="apiKey" type="password" placeholder="Notion API Key (secret_로 시작)" value="">
+        <input id="dbId" type="text" placeholder="Database ID" value="25444b48ad1780488317e3507d700e07">
+        <button onclick="saveAndTest()">저장하고 테스트</button>
+        <button onclick="loadFromStorage()">저장된 설정 불러오기</button>
+    </div>
+    
+    <div class="card">
+        <h2>🔍 Step 2: 연결 테스트</h2>
+        <button onclick="testConnection()">1. 프록시 서버 확인</button>
+        <button onclick="testNotionAPI()">2. Notion API 테스트</button>
+        <button onclick="createTestPrompt()">3. 테스트 프롬프트 생성</button>
+    </div>
+    
+    <div class="card">
+        <h2>📊 테스트 결과</h2>
+        <div id="results"></div>
+    </div>
+    
+    <div class="card">
+        <h2>❓ 문제 해결 가이드</h2>
+        <div class="step">
+            <div class="step-number">1</div>
+            <div>
+                <strong>Integration 생성했나요?</strong><br>
+                <a href="https://www.notion.so/my-integrations" target="_blank">→ Integration 생성하기</a>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <div>
+                <strong>Database와 Integration 공유했나요?</strong><br>
+                Database → Share → Integration 이름 검색 → Invite
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <div>
+                <strong>프록시 서버 실행 중인가요?</strong><br>
+                터미널에서: <code>npm run server</code>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function addResult(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `result ${type}`;
+            div.innerHTML = `<span class="${type}">${message}</span>`;
+            document.getElementById('results').appendChild(div);
+        }
+        
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+        }
+        
+        async function saveAndTest() {
+            clearResults();
+            
+            const apiKey = document.getElementById('apiKey').value;
+            const dbId = document.getElementById('dbId').value;
+            
+            if (!apiKey) {
+                addResult('❌ API Key를 입력하세요!', 'error');
+                return;
+            }
+            
+            if (!dbId) {
+                addResult('❌ Database ID를 입력하세요!', 'error');
+                return;
+            }
+            
+            // Save to localStorage
+            const config = JSON.parse(localStorage.getItem('systemConfig') || '{}');
+            config.promptsNotionApiKey = apiKey;
+            config.promptsNotionDatabaseId = dbId;
+            localStorage.setItem('systemConfig', JSON.stringify(config));
+            
+            addResult('✅ 설정이 저장되었습니다!', 'success');
+            
+            // Auto test
+            await testConnection();
+            await testNotionAPI();
+        }
+        
+        function loadFromStorage() {
+            const config = JSON.parse(localStorage.getItem('systemConfig') || '{}');
+            if (config.promptsNotionApiKey) {
+                document.getElementById('apiKey').value = config.promptsNotionApiKey;
+                addResult('API Key 불러옴', 'success');
+            }
+            if (config.promptsNotionDatabaseId) {
+                document.getElementById('dbId').value = config.promptsNotionDatabaseId;
+                addResult('Database ID 불러옴', 'success');
+            }
+        }
+        
+        async function testConnection() {
+            clearResults();
+            addResult('프록시 서버 확인 중...', 'info');
+            
+            const host = window.location.hostname;
+            try {
+                const response = await fetch(`http://${host}:3001/api/health`);
+                const data = await response.json();
+                addResult('✅ 프록시 서버 정상 작동!', 'success');
+            } catch (error) {
+                addResult('❌ 프록시 서버가 실행되지 않음! npm run server 실행 필요', 'error');
+            }
+        }
+        
+        async function testNotionAPI() {
+            const apiKey = document.getElementById('apiKey').value;
+            const dbId = document.getElementById('dbId').value;
+            
+            if (!apiKey || !dbId) {
+                addResult('❌ API Key와 Database ID를 입력하세요!', 'error');
+                return;
+            }
+            
+            clearResults();
+            addResult('Notion API 테스트 중...', 'info');
+            
+            const host = window.location.hostname;
+            try {
+                const response = await fetch(`http://${host}:3001/api/notion/databases/${dbId}/query`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({apiKey: apiKey})
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    addResult(`✅ 성공! ${data.results?.length || 0}개의 항목을 찾았습니다!`, 'success');
+                    if (data.results && data.results.length > 0) {
+                        const firstItem = data.results[0];
+                        const name = firstItem.properties?.Name?.title?.[0]?.text?.content || 
+                                    firstItem.properties?.name?.title?.[0]?.text?.content || 
+                                    'No name';
+                        addResult(`첫 번째 항목: ${name}`, 'info');
+                    }
+                } else {
+                    addResult(`❌ 오류: ${data.error}`, 'error');
+                    
+                    if (data.error?.includes('not found')) {
+                        addResult('→ Database를 Integration과 공유하세요!', 'error');
+                        addResult('Notion에서: Database → Share → Integration 이름 입력 → Invite', 'warning');
+                    } else if (data.error?.includes('unauthorized')) {
+                        addResult('→ API Key가 잘못되었습니다!', 'error');
+                    } else if (data.error?.includes('validation')) {
+                        addResult('→ Database ID가 잘못되었습니다!', 'error');
+                    }
+                }
+            } catch (error) {
+                addResult(`❌ 네트워크 오류: ${error.message}`, 'error');
+                addResult('프록시 서버가 실행 중인지 확인하세요: npm run server', 'warning');
+            }
+        }
+        
+        async function createTestPrompt() {
+            const apiKey = document.getElementById('apiKey').value;
+            const dbId = document.getElementById('dbId').value;
+            
+            if (!apiKey || !dbId) {
+                addResult('❌ API Key와 Database ID를 입력하세요!', 'error');
+                return;
+            }
+            
+            clearResults();
+            addResult('테스트 프롬프트 생성 중...', 'info');
+            
+            const host = window.location.hostname;
+            const testTitle = 'Test Prompt ' + new Date().toLocaleString();
+            
+            try {
+                const response = await fetch(`http://${host}:3001/api/notion/findOrCreateByTitle`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        apiKey: apiKey,
+                        databaseId: dbId,
+                        title: testTitle,
+                        properties: {
+                            Description: { rich_text: [{ text: { content: '테스트 설명' } }] },
+                            PromptText: { rich_text: [{ text: { content: '테스트 프롬프트 내용' } }] },
+                            Category: { select: { name: 'BLOG' } }
+                        },
+                        titlePropertyName: 'Name'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    addResult(`✅ 프롬프트 생성 성공!`, 'success');
+                    addResult(`제목: ${testTitle}`, 'info');
+                    addResult('Notion에서 확인해보세요!', 'success');
+                } else {
+                    addResult(`❌ 오류: ${data.error || data.details}`, 'error');
+                }
+            } catch (error) {
+                addResult(`❌ 네트워크 오류: ${error.message}`, 'error');
+            }
+        }
+        
+        // Load on startup
+        window.onload = () => {
+            loadFromStorage();
+            testConnection();
+        };
+    </script>
+</body>
+</html>

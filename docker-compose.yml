@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  content-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: content-engine-pro
+    restart: unless-stopped
+    ports:
+      - "3005:80"  # 임시 외부 포트
+    environment:
+      - NODE_ENV=production
+      - VITE_API_URL=${VITE_API_URL:-http://localhost:3000}
+      - VITE_GEMINI_API_KEY=${VITE_GEMINI_API_KEY}
+    networks:
+      - traefik_public
+    labels:
+      # Traefik 활성화
+      - "traefik.enable=true"
+      
+      # HTTP 라우터 설정 - content.local 도메인 또는 IP 직접 접속
+      - "traefik.http.routers.content-engine.rule=Host(`content.local`) || Host(`192.168.0.202`)"
+      - "traefik.http.routers.content-engine.entrypoints=web"
+      
+      # HTTPS 라우터 설정 (SSL 사용시)
+      - "traefik.http.routers.content-engine-secure.rule=Host(`content.local`) || Host(`192.168.0.202`)"
+      - "traefik.http.routers.content-engine-secure.entrypoints=websecure"
+      - "traefik.http.routers.content-engine-secure.tls=true"
+      
+      # 서비스 설정
+      - "traefik.http.services.content-engine.loadbalancer.server.port=80"
+      
+      # 미들웨어 설정 (선택사항)
+      - "traefik.http.middlewares.content-engine-compress.compress=true"
+      - "traefik.http.routers.content-engine.middlewares=content-engine-compress"
+      - "traefik.http.routers.content-engine-secure.middlewares=content-engine-compress"
+
+networks:
+  traefik_public:
+    external: true

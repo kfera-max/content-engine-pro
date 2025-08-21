@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>설정 복원</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .btn-check {
+            background: #2196F3;
+        }
+        .btn-check:hover {
+            background: #1976D2;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .status.show { display: block; }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 설정 복원 도구</h1>
+        
+        <div class="form-group">
+            <label>Notion API Key (secret_로 시작)</label>
+            <input type="password" id="apiKey" placeholder="secret_..." />
+        </div>
+        
+        <div class="form-group">
+            <label>Notion Database ID (프롬프트 관리용)</label>
+            <input type="text" id="dbId" placeholder="32자리 ID" value="25444b48ad1780488317e3507d700e07" />
+        </div>
+        
+        <button onclick="checkCurrent()">현재 설정 확인</button>
+        <button class="btn-check" onclick="saveConfig()">설정 저장</button>
+        <button class="btn-check" onclick="testConfig()">연결 테스트</button>
+        
+        <div id="status" class="status"></div>
+    </div>
+    
+    <script>
+        function showStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            status.className = `status show ${type}`;
+            status.innerHTML = message;
+        }
+        
+        function checkCurrent() {
+            const config = localStorage.getItem('systemConfig');
+            if (config) {
+                const parsed = JSON.parse(config);
+                showStatus(`<strong>현재 설정:</strong><pre>${JSON.stringify(parsed, null, 2)}</pre>`, 'info');
+                
+                // 입력 필드에 현재 값 표시
+                if (parsed.promptsNotionApiKey) {
+                    document.getElementById('apiKey').value = parsed.promptsNotionApiKey;
+                }
+                if (parsed.promptsNotionDatabaseId) {
+                    document.getElementById('dbId').value = parsed.promptsNotionDatabaseId;
+                }
+            } else {
+                showStatus('❌ 저장된 설정이 없습니다.', 'error');
+            }
+        }
+        
+        function saveConfig() {
+            const apiKey = document.getElementById('apiKey').value;
+            const dbId = document.getElementById('dbId').value;
+            
+            if (!apiKey || !dbId) {
+                showStatus('❌ API Key와 Database ID를 모두 입력하세요.', 'error');
+                return;
+            }
+            
+            // 기존 설정 로드 또는 새로 생성
+            let config = {};
+            const existing = localStorage.getItem('systemConfig');
+            if (existing) {
+                config = JSON.parse(existing);
+            }
+            
+            // Notion 설정 업데이트
+            config.promptsNotionApiKey = apiKey;
+            config.promptsNotionDatabaseId = dbId;
+            
+            // 저장
+            localStorage.setItem('systemConfig', JSON.stringify(config));
+            
+            showStatus('✅ 설정이 저장되었습니다!', 'success');
+        }
+        
+        async function testConfig() {
+            const apiKey = document.getElementById('apiKey').value;
+            const dbId = document.getElementById('dbId').value;
+            
+            if (!apiKey || !dbId) {
+                showStatus('❌ API Key와 Database ID를 먼저 입력하세요.', 'error');
+                return;
+            }
+            
+            showStatus('⏳ 연결 테스트 중...', 'info');
+            
+            try {
+                const host = window.location.hostname;
+                const response = await fetch(`http://${host}:3001/api/notion/databases/${dbId}/query`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        apiKey: apiKey,
+                        page_size: 1
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    showStatus(`✅ 연결 성공! 데이터베이스에 ${data.results?.length || 0}개 항목이 있습니다.`, 'success');
+                } else {
+                    const error = await response.json();
+                    showStatus(`❌ 연결 실패: ${error.error}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ 네트워크 오류: ${error.message}`, 'error');
+            }
+        }
+        
+        // 페이지 로드 시 현재 설정 확인
+        window.onload = () => {
+            checkCurrent();
+        };
+    </script>
+</body>
+</html>

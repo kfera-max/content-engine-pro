@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notion Debug</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #0f0;
+        }
+        button {
+            background: #333;
+            color: #0f0;
+            border: 1px solid #0f0;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        pre {
+            background: #000;
+            padding: 10px;
+            border: 1px solid #333;
+            overflow-x: auto;
+        }
+        .error { color: red; }
+        .success { color: #0f0; }
+    </style>
+</head>
+<body>
+    <h1>Notion API Debug</h1>
+    
+    <div>
+        <h2>1. Test Proxy Server</h2>
+        <button onclick="testProxy()">Test Proxy Connection</button>
+        <div id="proxy-result"></div>
+    </div>
+    
+    <div>
+        <h2>2. Check Configuration</h2>
+        <button onclick="checkConfig()">Check Stored Config</button>
+        <div id="config-result"></div>
+    </div>
+    
+    <div>
+        <h2>3. Test Notion via Proxy</h2>
+        <button onclick="testNotionProxy()">Test Notion Query via Proxy</button>
+        <div id="notion-proxy-result"></div>
+    </div>
+    
+    <script>
+        const config = localStorage.getItem('systemConfig') ? 
+                      JSON.parse(localStorage.getItem('systemConfig')) : {};
+        const apiKey = config.promptsNotionApiKey || '';
+        const dbId = config.promptsNotionDatabaseId || '25444b48ad1780488317e3507d700e07';
+        const host = window.location.hostname;
+        
+        function log(elementId, msg, type = '') {
+            const el = document.getElementById(elementId);
+            el.innerHTML = `<pre class="${type}">${msg}</pre>`;
+        }
+        
+        async function testProxy() {
+            try {
+                const response = await fetch(`http://${host}:3001/api/health`);
+                const data = await response.json();
+                log('proxy-result', `✅ Proxy Server OK: ${JSON.stringify(data, null, 2)}`, 'success');
+            } catch (error) {
+                log('proxy-result', `❌ Proxy Server Error: ${error.message}`, 'error');
+            }
+        }
+        
+        function checkConfig() {
+            log('config-result', 
+                `Configuration:\n` +
+                `API Key: ${apiKey ? apiKey.substring(0, 20) + '...' : 'NOT SET'}\n` +
+                `Database ID: ${dbId}\n` +
+                `Full Config Keys: ${Object.keys(config).join(', ')}`, 
+                apiKey ? 'success' : 'error');
+        }
+        
+        async function testNotionProxy() {
+            if (!apiKey) {
+                log('notion-proxy-result', '❌ No API Key found in localStorage', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`http://${host}:3001/api/notion/databases/${dbId}/query`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        apiKey: apiKey,
+                        page_size: 1
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    log('notion-proxy-result', 
+                        `✅ Notion Proxy Works!\nResults: ${data.results?.length || 0} items`, 
+                        'success');
+                } else {
+                    const error = await response.json();
+                    log('notion-proxy-result', 
+                        `❌ Notion Error: ${error.error}`, 
+                        'error');
+                }
+            } catch (error) {
+                log('notion-proxy-result', 
+                    `❌ Network Error: ${error.message}`, 
+                    'error');
+            }
+        }
+        
+        // Auto-run tests
+        window.onload = () => {
+            testProxy();
+        };
+    </script>
+</body>
+</html>
