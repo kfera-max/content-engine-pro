@@ -10,8 +10,11 @@
   },
   "dependencies": {
     "@google/genai": "^1.14.0",
+    "mammoth": "^1.10.0",
+    "pdfjs-dist": "^5.4.54",
     "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "react-dom": "^19.1.1",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
