@@ -62,6 +62,13 @@ const extractTextFromFile = async (file: File): Promise<string> => {
             return fullText;
         }
 
+        case 'hwp':
+        case 'hwpx': {
+            // HWP files are complex binary format. For now, we'll inform the user
+            // that HWP files should be converted to DOCX or PDF for processing
+            throw new Error('HWP files are not directly supported. Please convert to DOCX or PDF format.');
+        }
+
         default:
             throw new Error(`Unsupported file type: ${extension}`);
     }
@@ -74,8 +81,8 @@ interface ConsultationInputProps {
 }
 
 const initialText = "상담 내용인 통화내용 전사, 요약, 분석 등을 통해 대화내용에서 아쉬웠던 부분을 정리하고 개선점을 확인하는 프로그램을 원합니다. 저는 피부미용 파트에서 상당한 실력을 갖춘 상담실장입니다.";
-const allowedExtensions = ['.txt', '.md', '.csv', '.pdf', '.docx', '.xls', '.xlsx'];
-const acceptString = "audio/*,.txt,.md,.csv,.pdf,.docx,.xls,.xlsx";
+const allowedExtensions = ['.txt', '.md', '.csv', '.pdf', '.docx', '.xls', '.xlsx', '.hwp', '.hwpx'];
+const acceptString = "audio/*,.txt,.md,.csv,.pdf,.docx,.xls,.xlsx,.hwp,.hwpx";
 
 export const ConsultationInput: React.FC<ConsultationInputProps> = ({ onAnalyze, isLoading }) => {
     const [activeTab, setActiveTab] = useState<'text' | 'file'>('text');
@@ -188,7 +195,8 @@ export const ConsultationInput: React.FC<ConsultationInputProps> = ({ onAnalyze,
                             <input type="file" id="file-upload" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={(e) => handleFileChange(e.target.files ? e.target.files[0] : null)} accept={acceptString} />
                             <FileUploadIcon className="w-12 h-12 text-slate-400 mb-3" />
                             <p className="text-slate-700 font-semibold">파일을 드래그 앤 드롭하거나 클릭하여 업로드하세요</p>
-                            <p className="text-sm text-slate-500">지원 파일: 오디오, 텍스트, PDF, Word, Excel, CSV</p>
+                            <p className="text-sm text-slate-500">지원 파일: 오디오, 텍스트, PDF, Word, Excel, CSV, HWP*</p>
+                            <p className="text-xs text-slate-400 mt-1">* HWP 파일은 DOCX 또는 PDF로 변환 후 업로드해주세요</p>
                         </div>
                         {error && <p className="text-sm text-red-600">{error}</p>}
                         {file && (
