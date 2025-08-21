@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "server": "node server/index.js",
+    "start": "node server/index.js",
+    "dev:all": "concurrently -k -n server,web -c yellow,cyan \"npm:server\" \"npm:dev\""
   },
   "dependencies": {
     "@google/genai": "^1.14.0",
@@ -22,6 +25,7 @@
     "zod": "^4.0.17"
   },
   "devDependencies": {
+    "concurrently": "^9.0.0",
     "@tailwindcss/postcss": "^4.1.12",
     "@types/node": "^22.14.0",
     "autoprefixer": "^10.4.21",
