@@ -4,6 +4,7 @@ import { User, UserTier } from '../types';
 import { logService } from '../services/logService';
 import { LogLevel } from '../types';
 import { emailService } from '../services/emailService';
+import { checkIpAccess, logIpAccess } from '../services/ipSecurityService';
 
 const MOCK_USERS: User[] = [
   { id: 'admin-001', email: 'admin@wizu.kr', name: 'Super Admin', tier: UserTier.SUPER_ADMIN, joinDate: '2023-08-15T09:00:00Z', password: 'password123' },
