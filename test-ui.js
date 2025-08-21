@@ -61,7 +61,7 @@ async function testUI(port) {
 async function main() {
   console.log('🧪 Testing StrictMode Fix - UI Loading Status');
   
-  const ports = [3200, 3300]; // Test development and production
+  const ports = [3200]; // Use only 3200, keep 3300 free
   const results = [];
   
   for (const port of ports) {
