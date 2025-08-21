@@ -64,7 +64,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
     return `text-left p-2 rounded-md transition text-sm w-full ${
       activeTab === tabName 
         ? 'bg-primary text-primary-foreground font-semibold shadow-md' 
-        : 'text-secondary-foreground/80 hover:bg-white/10 hover:text-secondary-foreground'
+        : 'text-secondary-foreground/80 hover:bg-secondary/50 hover:text-secondary-foreground'
     }`;
   };
 
