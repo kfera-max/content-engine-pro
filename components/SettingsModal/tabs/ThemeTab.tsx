@@ -41,7 +41,7 @@ const ThemeTab: React.FC = () => {
     {
       name: 'Dark',
       class: 'theme-dark' as Theme,
-      colors: { bg: '#0f172a', card: '#1e293b', primary: '#3b82f6', text: '#94a3b8' },
+      colors: { bg: '#0a0f1b', card: '#1a2332', primary: '#3b82f6', text: '#9ca3af' },
     },
     {
       name: 'Light',
