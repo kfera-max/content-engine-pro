@@ -64,10 +64,27 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
 
   return (
     <div>
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-extrabold text-white tracking-tight sm:text-5xl">Welcome to AI Suite Pro</h1>
-        <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-400">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
-      </div>
+      {/* Hero Section */}
+      <section className="relative overflow-hidden rounded-2xl border border-gray-700/60 bg-gradient-to-br from-brand.card to-brand.surface px-8 py-14 mb-12">
+        <div className="max-w-4xl">
+          <h1 className="text-[40px] sm:text-[52px] font-extrabold text-white leading-[1.1] tracking-tight font-heading">
+            Ship smarter with AI.
+          </h1>
+          <p className="mt-5 text-[18px] text-brand.text.secondary max-w-2xl">
+            Generate content, analyze media, and launch faster with a unified, opinionated toolkit.
+          </p>
+          <div className="mt-7 flex gap-3">
+            <a href="#" className="inline-flex items-center px-5 py-3 rounded-lg bg-brand.primary text-white font-semibold hover:bg-blue-600 transition-colors">Get Started</a>
+            <a href="#" className="inline-flex items-center px-5 py-3 rounded-lg border border-gray-600 text-brand.text.secondary hover:bg-gray-800/60 transition-colors">View Demo</a>
+          </div>
+          <div className="mt-8 flex items-center gap-8 text-sm text-brand.text.muted">
+            <div>Trusted by teams</div>
+            <div className="h-4 w-px bg-gray-700"/>
+            <div>Faster setup, fewer clicks</div>
+          </div>
+        </div>
+        <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl"/>
+      </section>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         {permittedModules.map(module => (
           <DashboardCard
