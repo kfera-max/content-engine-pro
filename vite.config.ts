@@ -117,8 +117,10 @@ export default defineConfig(({ mode }) => {
         assetsInlineLimit: 4096,
         // 타겟 브라우저 설정
         target: 'es2020',
-        // 폴리필 자동 주입 비활성화
-        polyfillModulePreload: false
+        // 모듈 프리로드 설정
+        modulePreload: {
+          polyfill: false
+        }
       },
       optimizeDeps: {
         include: [
