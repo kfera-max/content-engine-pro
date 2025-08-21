@@ -367,8 +367,9 @@ export class SupabaseService {
 
       return data || {};
     } catch (error) {
-      console.error('Failed to fetch AI consultant settings:', error);
-      return {};
+      console.error('Failed to fetch AI consultant settings, using defaults:', error);
+      // 오류 발생 시 기본 AI 컨설턴트 설정 반환
+      return DEFAULT_AI_CONSULTANT_SETTINGS;
     }
   }
 
