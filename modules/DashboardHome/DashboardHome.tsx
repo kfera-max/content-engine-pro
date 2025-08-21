@@ -236,8 +236,8 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
       {/* FAQ Section */}
       <section className="mb-20">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-white mb-4">Frequently Asked Questions</h2>
-          <p className="text-gray-300 text-lg">Everything you need to know</p>
+          <h2 className="text-2xl font-bold text-gray-900 mb-3">Frequently Asked Questions</h2>
+          <p className="text-gray-600">Everything you need to know</p>
         </div>
         <div className="max-w-4xl mx-auto space-y-4">
           {[
