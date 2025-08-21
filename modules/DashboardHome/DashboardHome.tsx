@@ -241,12 +241,12 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
       </section>
 
       {/* FAQ Section */}
-      <section className="mb-10">
-        <div className="text-center mb-6">
-          <h2 className="text-xl font-bold text-white mb-2">Frequently Asked Questions</h2>
-          <p className="text-gray-400 text-sm">Everything you need to know</p>
+      <section className="mb-20">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+          <p className="text-gray-300 text-lg">Everything you need to know</p>
         </div>
-        <div className="max-w-3xl mx-auto space-y-3">
+        <div className="max-w-4xl mx-auto space-y-4">
           {[
             {
               q: "How does the AI content generation work?",
@@ -265,11 +265,14 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
               a: "Absolutely. We use enterprise-grade security and your content is never shared or used to train other models."
             }
           ].map((faq, i) => (
-            <details key={i} className="group border border-gray-700 rounded-lg bg-gray-800">
-              <summary className="px-4 py-3 cursor-pointer font-medium text-white hover:bg-gray-700 transition-colors text-sm">
-                {faq.q}
+            <details key={i} className="group border border-white/10 rounded-2xl bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all duration-300">
+              <summary className="px-6 py-5 cursor-pointer font-medium text-white hover:text-blue-400 transition-colors flex items-center justify-between">
+                <span>{faq.q}</span>
+                <svg className="w-5 h-5 transform group-open:rotate-180 transition-transform text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
               </summary>
-              <div className="px-4 pb-3 text-gray-300 text-sm leading-relaxed">
+              <div className="px-6 pb-5 text-gray-300 leading-relaxed border-t border-white/10 pt-4">
                 {faq.a}
               </div>
             </details>
