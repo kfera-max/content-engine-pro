@@ -3,10 +3,10 @@ import type { AnalysisReportData } from '../types';
 import type { LoadingState } from "../App";
 
 
-const API_KEY = process.env.API_KEY;
+const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
 
 if (!API_KEY) {
-  throw new Error("API_KEY environment variable not set");
+  throw new Error("Gemini API key is missing. Please ensure VITE_GEMINI_API_KEY environment variable is set");
 }
 
 const ai = new GoogleGenAI({ apiKey: API_KEY });
