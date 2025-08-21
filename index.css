@@ -1,3 +1,29 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-bg: #0B1220;
+    --brand-surface: #111827;
+    --brand-primary: #3B82F6;
+    --brand-accent: #A3E635;
+  }
+  body { @apply font-body bg-[color:var(--brand-bg)] text-white; }
+  h1,h2,h3,h4,h5,h6 { @apply font-heading; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 font-semibold transition-colors;
+  }
+  .btn-primary { @apply bg-brand-primary text-white hover:bg-blue-600; }
+  .btn-outline { @apply border border-brand-primary text-brand-primary hover:bg-slate-800/60; }
+  .btn-ghost { @apply text-gray-300 hover:bg-slate-800/60; }
+
+  .field {
+    @apply w-full rounded-xl bg-slate-800/60 border border-slate-700/80 px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400;
+  }
+  .field-label { @apply block text-sm text-gray-300 mb-1; }
+  .field-help { @apply mt-1 text-xs text-gray-400; }
+}
