@@ -62,8 +62,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // Ensure the session user data is fresh from the main user list
         const freshUser = users.find(u => u.id === userFromStorage!.id);
         if (freshUser) {
-          setCurrentUser(freshUser);
-          logService.log(LogLevel.INFO, 'User session restored.', { userId: freshUser.id });
+          // Check IP access for restored session
+          checkIpAccess(freshUser.tier).then(ipCheck => {
+            if (!ipCheck.allowed) {
+              logIpAccess(freshUser.email, ipCheck.ip, false, freshUser.tier);
+              logService.log(LogLevel.WARN, `Session restoration denied due to IP restriction for ${freshUser.email} from ${ipCheck.ip}`, { userId: freshUser.id });
+              logout();
+              alert(`Access denied from your IP address (${ipCheck.ip}). Please login from an authorized location.`);
+            } else {
+              logIpAccess(freshUser.email, ipCheck.ip, true, freshUser.tier);
+              setCurrentUser(freshUser);
+              logService.log(LogLevel.INFO, `User session restored from IP ${ipCheck.ip}.`, { userId: freshUser.id });
+            }
+          });
         } else {
           // The user in storage no longer exists, so log them out.
           logout();
