@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { transcribeAudio, generateAnalysisFromText, type AnalysisInput } from '../../src/modules/ai-consultant/services/geminiService';
-import { ConsultationInput } from '../../src/modules/ai-consultant/components/ConsultationInput';
-import { AnalysisReport } from '../../src/modules/ai-consultant/components/AnalysisReport';
-import { LoadingSpinner } from '../../src/modules/ai-consultant/components/LoadingSpinner';
-import { ErrorMessage } from '../../src/modules/ai-consultant/components/ErrorMessage';
-import { HistoryPanel } from '../../src/modules/ai-consultant/components/HistoryPanel';
-import { TranscriptionReview } from '../../src/modules/ai-consultant/components/TranscriptionReview';
-import type { AnalysisReportData, HistoryItem } from '../../src/modules/ai-consultant/types';
+import { transcribeAudio, generateAnalysisFromText, type AnalysisInput } from './services/geminiService';
+import { ConsultationInput } from './business-components/ConsultationInput';
+import { AnalysisReport } from './business-components/AnalysisReport';
+import { LoadingSpinner } from './business-components/LoadingSpinner';
+import { ErrorMessage } from './business-components/ErrorMessage';
+import { HistoryPanel } from './business-components/HistoryPanel';
+import { TranscriptionReview } from './business-components/TranscriptionReview';
+import type { AnalysisReportData, HistoryItem } from './types';
 
 export type LoadingState = 'transcribing' | 'analyzing' | null;
 
