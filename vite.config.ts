@@ -17,10 +17,7 @@ export default defineConfig(({ mode }) => {
         fs: {
           strict: false
         },
-        headers: {
-          'Content-Type': 'text/html; charset=utf-8'
-        },
-        port: 3000,
+        // headers 설정 제거 - Vite가 자동으로 올바른 MIME type 설정
         host: true
       },
       build: {
