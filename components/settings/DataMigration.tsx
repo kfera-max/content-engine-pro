@@ -96,7 +96,7 @@ export const DataMigration: React.FC = () => {
       <h3 className="text-lg font-semibold mb-3">데이터 관리</h3>
 
       {error && (
-        <div className="bg-red-900/20 border border-red-500 text-red-400 px-4 py-2 rounded-md mb-3">
+        <div className="bg-red-900/20 border border-red-500 text-destructive px-4 py-2 rounded-md mb-3">
           {error}
           <button onClick={() => setError(null)} className="float-right text-red-300 hover:text-red-100">×</button>
         </div>
@@ -104,20 +104,20 @@ export const DataMigration: React.FC = () => {
 
       <div className="space-y-4">
         {/* Migration Card */}
-        <div className="bg-gray-800 rounded-lg p-4">
+        <div className="bg-card rounded-lg p-4">
           <div className="flex items-center justify-between mb-2">
-            <h4 className="font-semibold text-gray-200">Supabase 마이그레이션</h4>
+            <h4 className="font-semibold text-foreground">Supabase 마이그레이션</h4>
             {isMigrated && (
               <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-green-800 text-green-300">✓ 완료</span>
             )}
           </div>
           
-          <p className="text-sm text-gray-400 mb-3">
+          <p className="text-sm text-muted-foreground mb-3">
             브라우저의 로컬 스토리지에 저장된 모든 데이터를 안전한 클라우드 데이터베이스(Supabase)로 이전합니다.
           </p>
 
           {migrationStatus && (
-            <div className={`px-4 py-2 rounded-md mb-3 ${migrationStatus.includes('완료') ? 'bg-green-900/20 border border-green-500 text-green-400' : 'bg-blue-900/20 border border-blue-500 text-blue-400'}`}>
+            <div className={`px-4 py-2 rounded-md mb-3 ${migrationStatus.includes('완료') ? 'bg-green-900/20 border border-green-500 text-success' : 'bg-blue-900/20 border border-blue-500 text-primary'}`}>
               {migrationStatus}
             </div>
           )}
@@ -125,19 +125,19 @@ export const DataMigration: React.FC = () => {
           <button
             onClick={handleMigration}
             disabled={isMigrating || isMigrated}
-            className="w-full px-6 py-2 bg-blue-600 hover:bg-blue-700 rounded-md font-semibold disabled:bg-gray-500 disabled:cursor-not-allowed"
+            className="w-full px-6 py-2 bg-primary hover:bg-primary/90 rounded-md font-semibold disabled:bg-muted disabled:cursor-not-allowed"
           >
             {isMigrating ? '마이그레이션 중...' : isMigrated ? '마이그레이션 완료됨' : '마이그레이션 시작'}
           </button>
         </div>
 
-        <hr className="border-gray-700" />
+        <hr className="border-border" />
 
         {/* Backup Card */}
-        <div className="bg-gray-800 rounded-lg p-4">
-          <h4 className="font-semibold text-gray-200 mb-2">Notion 백업</h4>
+        <div className="bg-card rounded-lg p-4">
+          <h4 className="font-semibold text-foreground mb-2">Notion 백업</h4>
           
-          <p className="text-sm text-gray-400 mb-3">
+          <p className="text-sm text-muted-foreground mb-3">
             Supabase에 저장된 모든 데이터를 Notion 데이터베이스로 백업합니다.
           </p>
 
@@ -148,7 +148,7 @@ export const DataMigration: React.FC = () => {
           )}
 
           {backupStatus && (
-            <div className={`px-4 py-2 rounded-md mb-3 ${backupStatus.includes('완료') ? 'bg-green-900/20 border border-green-500 text-green-400' : 'bg-blue-900/20 border border-blue-500 text-blue-400'}`}>
+            <div className={`px-4 py-2 rounded-md mb-3 ${backupStatus.includes('완료') ? 'bg-green-900/20 border border-green-500 text-success' : 'bg-blue-900/20 border border-blue-500 text-primary'}`}>
               {backupStatus}
             </div>
           )}
@@ -157,32 +157,32 @@ export const DataMigration: React.FC = () => {
             <button
               onClick={handleBackup}
               disabled={isBackingUp || !hasNotionConfig || !isMigrated}
-              className="w-full px-6 py-2 bg-blue-600 hover:bg-blue-700 rounded-md font-semibold disabled:bg-gray-500 disabled:cursor-not-allowed"
+              className="w-full px-6 py-2 bg-primary hover:bg-primary/90 rounded-md font-semibold disabled:bg-muted disabled:cursor-not-allowed"
             >
               {isBackingUp ? '백업 중...' : '지금 백업'}
             </button>
 
             <div>
-              <p className="text-sm font-semibold text-gray-300 mb-2">자동 백업 설정:</p>
+              <p className="text-sm font-semibold text-muted-foreground mb-2">자동 백업 설정:</p>
               <div className="flex gap-2">
                 <button
                   onClick={() => handleAutoBackup('daily')}
                   disabled={!hasNotionConfig || !isMigrated}
-                  className="px-4 py-1.5 text-sm border border-gray-600 hover:bg-gray-700 rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-1.5 text-sm border border-border hover:bg-secondary rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   매일
                 </button>
                 <button
                   onClick={() => handleAutoBackup('weekly')}
                   disabled={!hasNotionConfig || !isMigrated}
-                  className="px-4 py-1.5 text-sm border border-gray-600 hover:bg-gray-700 rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-1.5 text-sm border border-border hover:bg-secondary rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   매주
                 </button>
                 <button
                   onClick={() => handleAutoBackup('monthly')}
                   disabled={!hasNotionConfig || !isMigrated}
-                  className="px-4 py-1.5 text-sm border border-gray-600 hover:bg-gray-700 rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-1.5 text-sm border border-border hover:bg-secondary rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   매월
                 </button>
@@ -192,24 +192,24 @@ export const DataMigration: React.FC = () => {
         </div>
 
         {/* Status Information */}
-        <div className="bg-gray-900/50 border border-gray-700 rounded-lg p-4">
-          <h4 className="text-sm font-semibold text-gray-300 mb-2">현재 상태</h4>
+        <div className="bg-card/50 border border-border rounded-lg p-4">
+          <h4 className="text-sm font-semibold text-muted-foreground mb-2">현재 상태</h4>
           <div className="space-y-2">
             <div className="flex justify-between">
-              <span className="text-sm text-gray-400">데이터 저장 위치:</span>
-              <span className="text-sm font-semibold text-gray-200">
+              <span className="text-sm text-muted-foreground">데이터 저장 위치:</span>
+              <span className="text-sm font-semibold text-foreground">
                 {isMigrated ? 'Supabase (클라우드)' : 'LocalStorage (브라우저)'}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-sm text-gray-400">Notion 백업 설정:</span>
-              <span className="text-sm font-semibold text-gray-200">
+              <span className="text-sm text-muted-foreground">Notion 백업 설정:</span>
+              <span className="text-sm font-semibold text-foreground">
                 {hasNotionConfig ? '구성됨' : '미구성'}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-sm text-gray-400">사용자 ID:</span>
-              <span className="text-sm font-semibold text-gray-200">
+              <span className="text-sm text-muted-foreground">사용자 ID:</span>
+              <span className="text-sm font-semibold text-foreground">
                 {session?.user?.id ? session.user.id.substring(0, 8) + '...' : '로그인 필요'}
               </span>
             </div>

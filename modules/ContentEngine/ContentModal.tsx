@@ -366,7 +366,7 @@ export const ContentModal: React.FC<ContentModalProps> = ({ contentItem, onClose
   };
 
   return (
-    <div className="fixed inset-0 bg-black/70 z-30 flex items-center justify-center p-4" onClick={onClose}>
+    <div className="fixed inset-0 bg-background/70 z-30 flex items-center justify-center p-4" onClick={onClose}>
       <div className="bg-card border border-border rounded-xl shadow-2xl w-full max-w-5xl h-[90vh] flex flex-col" onClick={e => e.stopPropagation()}>
         <header className="flex items-center justify-between p-4 border-b border-border">
           <h2 className="text-xl font-bold truncate pr-4" title={contentItem.topic}>{contentItem.topic}</h2>

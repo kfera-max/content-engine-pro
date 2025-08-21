@@ -16,10 +16,10 @@ const StepIndicator: React.FC<{ current: number; total: number; }> = ({ current,
     <div className="flex justify-center items-center space-x-2 mb-4">
         {Array.from({ length: total }).map((_, i) => (
             <React.Fragment key={i}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${i + 1 <= current ? 'bg-blue-600 text-white' : 'bg-gray-700 text-gray-400'}`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${i + 1 <= current ? 'bg-primary text-foreground' : 'bg-secondary text-muted-foreground'}`}>
                     {i + 1}
                 </div>
-                {i < total - 1 && <div className="w-12 h-1 bg-gray-700"></div>}
+                {i < total - 1 && <div className="w-12 h-1 bg-secondary"></div>}
             </React.Fragment>
         ))}
     </div>
@@ -99,9 +99,9 @@ export const NewContentForm: React.FC<NewContentFormProps> = ({ onGenerate, isLo
   };
 
   return (
-    <div className="mb-8 p-6 bg-gray-800 border border-gray-700 rounded-xl shadow-lg">
+    <div className="mb-8 p-6 bg-card border border-border rounded-xl shadow-lg">
       <h2 className="text-2xl font-bold mb-2 text-center">Create New Content Package</h2>
-      <p className="text-center text-gray-400 mb-6">Follow the steps to generate your multi-platform content.</p>
+      <p className="text-center text-muted-foreground mb-6">Follow the steps to generate your multi-platform content.</p>
       <StepIndicator current={step} total={totalSteps} />
       <div className="mt-6">
         {renderStep()}

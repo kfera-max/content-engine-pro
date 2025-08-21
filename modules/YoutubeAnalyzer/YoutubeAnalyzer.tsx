@@ -65,23 +65,23 @@ const YoutubeAnalyzer: React.FC = () => {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
-      <div className="p-6 bg-gray-800 border border-gray-700 rounded-xl shadow-lg">
-        <h1 className="text-2xl font-bold text-center text-white mb-2">유튜브 분석 전문가</h1>
-        <p className="text-sm text-center text-gray-400 mb-4">분석하고 싶은 YouTube 영상의 URL을 입력해주세요.</p>
+      <div className="p-6 bg-card border border-border rounded-xl shadow-lg">
+        <h1 className="text-2xl font-bold text-center text-foreground mb-2">유튜브 분석 전문가</h1>
+        <p className="text-sm text-center text-muted-foreground mb-4">분석하고 싶은 YouTube 영상의 URL을 입력해주세요.</p>
         <form onSubmit={handleAnalyze} className="flex gap-2">
           <input
             type="url"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://www.youtube.com/watch?v=..."
-            className="flex-grow bg-gray-700 border border-gray-600 rounded-md px-4 py-2 text-white placeholder-gray-500 focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
+            className="flex-grow bg-secondary border border-border rounded-md px-4 py-2 text-foreground placeholder-gray-500 focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
             disabled={isLoading}
             required
           />
           <button
             type="submit"
             disabled={isLoading || !url.trim()}
-            className="px-6 py-2 bg-blue-600 rounded-md text-white font-semibold hover:bg-blue-700 disabled:bg-gray-500 disabled:cursor-not-allowed"
+            className="px-6 py-2 bg-primary rounded-md text-foreground font-semibold hover:bg-primary/90 disabled:bg-muted disabled:cursor-not-allowed"
           >
             {isLoading ? '분석 중...' : '분석 시작'}
           </button>
@@ -89,9 +89,9 @@ const YoutubeAnalyzer: React.FC = () => {
       </div>
 
       {isLoading && (
-        <div className="flex flex-col items-center justify-center my-8 p-6 bg-gray-800/50 rounded-lg">
+        <div className="flex flex-col items-center justify-center my-8 p-6 bg-card/50 rounded-lg">
           <Spinner />
-          <p className="mt-4 text-lg text-gray-300 animate-pulse">AI가 영상을 분석하고 있습니다...</p>
+          <p className="mt-4 text-lg text-muted-foreground animate-pulse">AI가 영상을 분석하고 있습니다...</p>
         </div>
       )}
       
@@ -103,20 +103,20 @@ const YoutubeAnalyzer: React.FC = () => {
       )}
 
       {report && (
-        <div className="p-6 bg-gray-800 border border-gray-700 rounded-xl shadow-lg">
-            <div className="prose prose-invert max-w-none prose-h3:text-xl prose-h3:text-blue-300 prose-strong:text-white">
+        <div className="p-6 bg-card border border-border rounded-xl shadow-lg">
+            <div className="prose prose-invert max-w-none prose-h3:text-xl prose-h3:text-blue-300 prose-strong:text-foreground">
                 <pre className="whitespace-pre-wrap font-sans bg-transparent p-0">{report.split('**[추가 질문 목록]**')[0]}</pre>
             </div>
             
-            <div className="mt-6 border-t border-gray-700 pt-6">
-                <h3 className="text-xl font-bold text-green-400 mb-3">추가 작업 제안</h3>
+            <div className="mt-6 border-t border-border pt-6">
+                <h3 className="text-xl font-bold text-success mb-3">추가 작업 제안</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {followUpActions?.map((action, index) => (
                         <button
                             key={index}
                             onClick={() => handleFollowUp(action, index + 1)}
                             disabled={!!isFollowUpLoading}
-                            className="w-full text-left p-3 bg-gray-700 hover:bg-gray-600 rounded-md transition-colors disabled:bg-gray-500 disabled:cursor-not-allowed text-sm flex items-center"
+                            className="w-full text-left p-3 bg-secondary hover:bg-secondary rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed text-sm flex items-center"
                         >
                             {isFollowUpLoading === index + 1 && <Spinner />}
                             <span className="ml-2">{action}</span>
@@ -128,9 +128,9 @@ const YoutubeAnalyzer: React.FC = () => {
       )}
 
       {followUpResult && (
-        <div className="p-6 bg-gray-800 border border-gray-700 rounded-xl shadow-lg">
-            <h3 className="text-xl font-bold text-purple-400 mb-3">추가 작업 결과</h3>
-            <pre className="whitespace-pre-wrap font-sans bg-gray-900 p-4 rounded-md text-gray-200 text-sm">{followUpResult}</pre>
+        <div className="p-6 bg-card border border-border rounded-xl shadow-lg">
+            <h3 className="text-xl font-bold text-accent mb-3">추가 작업 결과</h3>
+            <pre className="whitespace-pre-wrap font-sans bg-card p-4 rounded-md text-foreground text-sm">{followUpResult}</pre>
         </div>
       )}
 

@@ -67,7 +67,7 @@ const ViralShortsGenerator: React.FC = () => {
       return (
         <div className="flex flex-col items-center justify-center my-8 p-6">
           <Spinner />
-          <p className="mt-4 text-lg text-gray-300 animate-pulse">AI가 작업 중입니다...</p>
+          <p className="mt-4 text-lg text-muted-foreground animate-pulse">AI가 작업 중입니다...</p>
         </div>
       );
     }
@@ -77,7 +77,7 @@ const ViralShortsGenerator: React.FC = () => {
         <div className="my-4 p-4 bg-red-900/50 border border-red-700 text-red-300 rounded-lg">
           <p className="font-bold">오류 발생</p>
           <p>{error}</p>
-          <button onClick={resetAll} className="mt-4 px-4 py-2 bg-gray-600 rounded-md hover:bg-gray-500">
+          <button onClick={resetAll} className="mt-4 px-4 py-2 bg-secondary rounded-md hover:bg-muted">
             처음부터 다시 시작
           </button>
         </div>
@@ -86,7 +86,7 @@ const ViralShortsGenerator: React.FC = () => {
 
     switch(step) {
       case 'idle':
-        return <button onClick={() => setStep('category_select')} className="px-6 py-3 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700">시작</button>;
+        return <button onClick={() => setStep('category_select')} className="px-6 py-3 bg-primary text-foreground font-semibold rounded-md hover:bg-primary/90">시작</button>;
       case 'category_select':
         return (
           <CategorySelectStep
@@ -140,18 +140,18 @@ const ViralShortsGenerator: React.FC = () => {
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
-      <div className="p-6 bg-gray-800 border border-gray-700 rounded-xl shadow-lg">
+      <div className="p-6 bg-card border border-border rounded-xl shadow-lg">
         <div className="text-center">
-          <FilmIcon className="mx-auto h-12 w-12 text-green-400" />
-          <h1 className="text-2xl font-bold text-white mt-2">바이럴 썰 유튜브 쇼츠 생성기</h1>
-          <p className="text-sm text-gray-400 mt-2 mb-4">
+          <FilmIcon className="mx-auto h-12 w-12 text-success" />
+          <h1 className="text-2xl font-bold text-foreground mt-2">바이럴 썰 유튜브 쇼츠 생성기</h1>
+          <p className="text-sm text-muted-foreground mt-2 mb-4">
             AI와의 대화를 통해 단계별로 바이럴 '썰' 쇼츠를 완성합니다.
           </p>
         </div>
         <div className="text-center">
             {renderContent()}
              {step !== 'idle' && (
-                <button onClick={resetAll} className="mt-6 text-sm text-gray-400 hover:text-white">처음부터 다시 시작</button>
+                <button onClick={resetAll} className="mt-6 text-sm text-muted-foreground hover:text-foreground">처음부터 다시 시작</button>
             )}
         </div>
       </div>

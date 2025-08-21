@@ -29,11 +29,11 @@ const ProductManager: React.FC = () => {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
-      <div className="p-6 bg-gray-800 border border-gray-700 rounded-xl shadow-lg">
+      <div className="p-6 bg-card border border-border rounded-xl shadow-lg">
         <div className="text-center">
           <ClipboardListIcon className="mx-auto h-12 w-12 text-indigo-400" />
-          <h1 className="text-2xl font-bold text-white mt-2">수석 프로덕트 매니저 (PM)</h1>
-          <p className="text-sm text-gray-400 mt-2 mb-4">
+          <h1 className="text-2xl font-bold text-foreground mt-2">수석 프로덕트 매니저 (PM)</h1>
+          <p className="text-sm text-muted-foreground mt-2 mb-4">
             앱의 핵심 기능 목록을 입력하시면, AI가 전문적인 '신규 앱 개발 기획서 및 기술 전략'을 생성해 드립니다.
           </p>
         </div>
@@ -42,14 +42,14 @@ const ProductManager: React.FC = () => {
             value={featureList}
             onChange={(e) => setFeatureList(e.target.value)}
             placeholder="[여기에 만들고 싶은 앱의 핵심 기능 목록을 자유롭게 작성해주세요]"
-            className="w-full h-48 bg-gray-900/50 border border-gray-600 rounded-md p-4 text-sm text-gray-200 focus:ring-2 focus:ring-indigo-500 disabled:opacity-50"
+            className="w-full h-48 bg-card/50 border border-border rounded-md p-4 text-sm text-foreground focus:ring-2 focus:ring-indigo-500 disabled:opacity-50"
             disabled={isLoading}
             required
           />
           <button
             type="submit"
             disabled={isLoading || !featureList.trim()}
-            className="mt-4 w-full px-6 py-3 bg-indigo-600 rounded-md text-white font-semibold hover:bg-indigo-700 disabled:bg-gray-500 disabled:cursor-not-allowed flex items-center justify-center"
+            className="mt-4 w-full px-6 py-3 bg-indigo-600 rounded-md text-foreground font-semibold hover:bg-indigo-700 disabled:bg-muted disabled:cursor-not-allowed flex items-center justify-center"
           >
             {isLoading ? '분석 중...' : '개발 기획서 생성'}
           </button>
@@ -57,9 +57,9 @@ const ProductManager: React.FC = () => {
       </div>
 
       {isLoading && (
-        <div className="flex flex-col items-center justify-center my-8 p-6 bg-gray-800/50 rounded-lg">
+        <div className="flex flex-col items-center justify-center my-8 p-6 bg-card/50 rounded-lg">
           <Spinner />
-          <p className="mt-4 text-lg text-gray-300 animate-pulse">수석 PM이 기획서를 작성하고 있습니다...</p>
+          <p className="mt-4 text-lg text-muted-foreground animate-pulse">수석 PM이 기획서를 작성하고 있습니다...</p>
         </div>
       )}
       
@@ -71,9 +71,9 @@ const ProductManager: React.FC = () => {
       )}
 
       {report && (
-        <div className="p-6 bg-gray-800 border border-gray-700 rounded-xl shadow-lg">
+        <div className="p-6 bg-card border border-border rounded-xl shadow-lg">
             <h2 className="text-xl font-bold text-indigo-300 mb-4">앱 개발 기획서 및 기술 전략</h2>
-            <div className="prose prose-invert max-w-none prose-h3:text-xl prose-h3:text-indigo-300 prose-strong:text-white prose-code:bg-gray-700 prose-code:p-1 prose-code:rounded">
+            <div className="prose prose-invert max-w-none prose-h3:text-xl prose-h3:text-indigo-300 prose-strong:text-foreground prose-code:bg-secondary prose-code:p-1 prose-code:rounded">
                  <pre className="whitespace-pre-wrap font-sans bg-transparent p-0">{report}</pre>
             </div>
         </div>
