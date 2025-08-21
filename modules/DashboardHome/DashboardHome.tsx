@@ -259,7 +259,7 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
             }
           ].map((faq, i) => (
             <details key={i} className="group border border-gray-200 rounded-lg bg-white hover:shadow-sm transition-shadow">
-              <summary className="px-6 py-5 cursor-pointer font-medium text-white hover:text-blue-400 transition-colors flex items-center justify-between">
+              <summary className="px-4 py-3 cursor-pointer font-medium text-gray-900 hover:text-blue-600 transition-colors flex items-center justify-between">
                 <span>{faq.q}</span>
                 <svg className="w-5 h-5 transform group-open:rotate-180 transition-transform text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
