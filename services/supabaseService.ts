@@ -23,6 +23,7 @@ import type {
 } from '../types';
 import { logService } from './logService';
 import { LogLevel } from '../types';
+import { DEFAULT_PROMPTS, DEFAULT_USER_CONFIG, DEFAULT_SYSTEM_CONFIG, DEFAULT_AI_CONSULTANT_SETTINGS } from './fallbackData';
 
 export class SupabaseService {
   private static instance: SupabaseService;
