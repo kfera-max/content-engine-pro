@@ -88,6 +88,7 @@ export const LoginScreen: React.FC = () => {
                   className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 pr-10 text-white placeholder-gray-500 focus:ring-2 focus:ring-blue-500"
                   required
                   minLength={8}
+                  autoComplete={isSignUp ? "new-password" : "current-password"}
                 />
                 <button
                   type="button"
