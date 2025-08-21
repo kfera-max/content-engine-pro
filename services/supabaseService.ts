@@ -78,8 +78,9 @@ export class SupabaseService {
 
       return Array.from(promptMap.values());
     } catch (error) {
-      console.error('Failed to fetch prompts:', error);
-      return [];
+      console.error('Failed to fetch prompts, using defaults:', error);
+      // 오류 발생 시 기본 프롬프트 반환
+      return DEFAULT_PROMPTS;
     }
   }
 
