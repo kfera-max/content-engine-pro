@@ -87,36 +87,36 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
       </section>
       
       {/* Trust Indicators */}
-      <section className="mb-12">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-white mb-2">Trusted by teams worldwide</h2>
-          <p className="text-gray-300">Join thousands of creators and marketers</p>
+      <section className="mb-10">
+        <div className="text-center mb-6">
+          <h2 className="text-xl font-bold text-white mb-2">Trusted by teams worldwide</h2>
+          <p className="text-gray-400 text-sm">Join thousands of creators and marketers</p>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="text-center">
-            <div className="text-3xl font-bold text-blue-600 mb-1">10K+</div>
-            <div className="text-sm text-gray-300">Active users</div>
+            <div className="text-2xl font-bold text-blue-600 mb-1">10K+</div>
+            <div className="text-xs text-gray-400">Active users</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-bold text-blue-600 mb-1">50K+</div>
-            <div className="text-sm text-gray-300">Content pieces</div>
+            <div className="text-2xl font-bold text-blue-600 mb-1">50K+</div>
+            <div className="text-xs text-gray-400">Content pieces</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-bold text-blue-600 mb-1">99.9%</div>
-            <div className="text-sm text-gray-300">Uptime</div>
+            <div className="text-2xl font-bold text-blue-600 mb-1">99.9%</div>
+            <div className="text-xs text-gray-400">Uptime</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-bold text-blue-600 mb-1">24/7</div>
-            <div className="text-sm text-gray-300">Support</div>
+            <div className="text-2xl font-bold text-blue-600 mb-1">24/7</div>
+            <div className="text-xs text-gray-400">Support</div>
           </div>
         </div>
       </section>
 
-      <div className="text-center mb-12">
-        <h2 className="text-4xl font-extrabold text-white tracking-tight sm:text-5xl">Welcome to AI Suite Pro</h2>
-        <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-400">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
+      <div className="text-center mb-8">
+        <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">Welcome to AI Suite Pro</h2>
+        <p className="text-gray-400 text-sm max-w-2xl mx-auto">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {permittedModules.map(module => (
           <DashboardCard
             key={module.id}
@@ -130,55 +130,55 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
       </div>
       
       {/* Pricing Section */}
-      <section className="mt-16 mb-12">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-white mb-2">Simple, transparent pricing</h2>
-          <p className="text-gray-300">Start free, scale as you grow</p>
+      <section className="mt-12 mb-10">
+        <div className="text-center mb-6">
+          <h2 className="text-xl font-bold text-white mb-2">Simple, transparent pricing</h2>
+          <p className="text-gray-400 text-sm">Start free, scale as you grow</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-          <div className="p-6 border border-gray-700 rounded-xl bg-gray-800">
-            <h3 className="text-lg font-semibold text-white mb-2">Starter</h3>
-            <div className="text-3xl font-bold text-white mb-4">$0<span className="text-sm font-normal text-gray-400">/month</span></div>
-            <ul className="space-y-2 text-sm text-gray-300 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+          <div className="p-5 border border-gray-700 rounded-lg bg-gray-800">
+            <h3 className="text-base font-semibold text-white mb-2">Starter</h3>
+            <div className="text-2xl font-bold text-white mb-3">$0<span className="text-sm font-normal text-gray-400">/month</span></div>
+            <ul className="space-y-1.5 text-xs text-gray-300 mb-4">
               <li>✓ 10 content pieces/month</li>
               <li>✓ Basic AI models</li>
               <li>✓ Community support</li>
             </ul>
-            <button className="w-full btn btn-outline">Get Started</button>
+            <button className="w-full btn btn-outline text-sm">Get Started</button>
           </div>
-          <div className="p-6 border border-blue-600 rounded-xl bg-gray-800 relative">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-blue-600 text-white text-xs rounded-full">Most Popular</div>
-            <h3 className="text-lg font-semibold text-white mb-2">Pro</h3>
-            <div className="text-3xl font-bold text-white mb-4">$29<span className="text-sm font-normal text-gray-400">/month</span></div>
-            <ul className="space-y-2 text-sm text-gray-300 mb-6">
+          <div className="p-5 border border-blue-600 rounded-lg bg-gray-800 relative">
+            <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-1 bg-blue-600 text-white text-xs rounded-full">Most Popular</div>
+            <h3 className="text-base font-semibold text-white mb-2">Pro</h3>
+            <div className="text-2xl font-bold text-white mb-3">$29<span className="text-sm font-normal text-gray-400">/month</span></div>
+            <ul className="space-y-1.5 text-xs text-gray-300 mb-4">
               <li>✓ Unlimited content</li>
               <li>✓ Advanced AI models</li>
               <li>✓ Priority support</li>
               <li>✓ Custom prompts</li>
             </ul>
-            <button className="w-full btn btn-primary">Start Free Trial</button>
+            <button className="w-full btn btn-primary text-sm">Start Free Trial</button>
           </div>
-          <div className="p-6 border border-gray-700 rounded-xl bg-gray-800">
-            <h3 className="text-lg font-semibold text-white mb-2">Enterprise</h3>
-            <div className="text-3xl font-bold text-white mb-4">Custom</div>
-            <ul className="space-y-2 text-sm text-gray-300 mb-6">
+          <div className="p-5 border border-gray-700 rounded-lg bg-gray-800">
+            <h3 className="text-base font-semibold text-white mb-2">Enterprise</h3>
+            <div className="text-2xl font-bold text-white mb-3">Custom</div>
+            <ul className="space-y-1.5 text-xs text-gray-300 mb-4">
               <li>✓ Everything in Pro</li>
               <li>✓ Dedicated support</li>
               <li>✓ Custom integrations</li>
               <li>✓ SLA guarantee</li>
             </ul>
-            <button className="w-full btn btn-outline">Contact Sales</button>
+            <button className="w-full btn btn-outline text-sm">Contact Sales</button>
           </div>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section className="mb-12">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-white mb-2">Frequently Asked Questions</h2>
-          <p className="text-gray-300">Everything you need to know</p>
+      <section className="mb-10">
+        <div className="text-center mb-6">
+          <h2 className="text-xl font-bold text-white mb-2">Frequently Asked Questions</h2>
+          <p className="text-gray-400 text-sm">Everything you need to know</p>
         </div>
-        <div className="max-w-3xl mx-auto space-y-4">
+        <div className="max-w-3xl mx-auto space-y-3">
           {[
             {
               q: "How does the AI content generation work?",
@@ -198,10 +198,10 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
             }
           ].map((faq, i) => (
             <details key={i} className="group border border-gray-700 rounded-lg bg-gray-800">
-              <summary className="px-6 py-4 cursor-pointer font-medium text-white hover:bg-gray-700 transition-colors">
+              <summary className="px-4 py-3 cursor-pointer font-medium text-white hover:bg-gray-700 transition-colors text-sm">
                 {faq.q}
               </summary>
-              <div className="px-6 pb-4 text-gray-300">
+              <div className="px-4 pb-3 text-gray-300 text-sm leading-relaxed">
                 {faq.a}
               </div>
             </details>
