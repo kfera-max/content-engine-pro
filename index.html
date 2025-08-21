@@ -16,27 +16,44 @@
       }
       /* Theme Definitions using CSS Variables */
       :root, .theme-dark {
-        --background: #0f172a; /* slate-900 */
-        --foreground: #f8fafc; /* slate-50 */
-        --card: #1e293b; /* slate-800 */
-        --card-foreground: #f8fafc; /* slate-50 */
-        --popover: #020817; /* slate-950 */
-        --popover-foreground: #f8fafc; /* slate-50 */
-        --primary: #3b82f6; /* blue-500 */
-        --primary-foreground: #f8fafc; /* slate-50 */
-        --secondary: #334155; /* slate-700 */
-        --secondary-foreground: #f8fafc; /* slate-50 */
-        --muted: #334155; /* slate-700 */
-        --muted-foreground: #94a3b8; /* slate-400 */
-        --accent: #64748b; /* slate-500 */
-        --accent-foreground: #f8fafc; /* slate-50 */
-        --destructive: #ef4444; /* red-500 */
-        --destructive-foreground: #f8fafc; /* slate-50 */
-        --success: #22c55e; /* green-500 */
-        --success-foreground: #f8fafc; /* slate-50 */
-        --border: #334155; /* slate-700 */
-        --input: #475569; /* slate-600 */
-        --ring: #3b82f6; /* blue-500 */
+        /* 배경 계층 - 명확한 깊이감 */
+        --background: #0a0f1b; /* 더 깊은 네이비 블랙 */
+        --foreground: #e2e8f0; /* 메인 텍스트 - 부드러운 흰색 */
+        
+        /* 카드/블록 - 배경과 명확한 구분 */
+        --card: #1a2332; /* 배경보다 밝은 네이비 */
+        --card-foreground: #f1f5f9; /* 카드 텍스트 - 밝은 흰색 */
+        
+        /* 팝오버 - 최상위 레이어 */
+        --popover: #1e293b; /* 카드보다 살짝 밝음 */
+        --popover-foreground: #f8fafc; /* 팝오버 텍스트 */
+        
+        /* 주요 액션 색상 - 생동감 있는 블루 */
+        --primary: #3b82f6; /* 밝은 블루 */
+        --primary-foreground: #ffffff; /* 순수 흰색 */
+        
+        /* 보조 요소 - 은은한 강조 */
+        --secondary: #2d3748; /* 다크 그레이 블루 */
+        --secondary-foreground: #cbd5e1; /* 연한 회색 */
+        
+        /* 비활성/보조 텍스트 */
+        --muted: #374151; /* 중간 회색 */
+        --muted-foreground: #9ca3af; /* 읽기 편한 회색 텍스트 */
+        
+        /* 강조 색상 - 보라빛 블루 */
+        --accent: #6366f1; /* 인디고 */
+        --accent-foreground: #ffffff; /* 흰색 */
+        
+        /* 상태 색상 */
+        --destructive: #ef4444; /* 빨강 */
+        --destructive-foreground: #ffffff; /* 흰색 */
+        --success: #10b981; /* 에메랄드 그린 */
+        --success-foreground: #ffffff; /* 흰색 */
+        
+        /* 경계선과 입력 */
+        --border: #2d3748; /* 은은한 경계선 */
+        --input: #1f2937; /* 입력 필드 배경 */
+        --ring: #60a5fa; /* 포커스 링 - 밝은 블루 */
       }
       .theme-light {
         --background: #ffffff; /* white */
