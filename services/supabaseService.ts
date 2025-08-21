@@ -170,8 +170,9 @@ export class SupabaseService {
         ...data.preferences
       } as UserConfig;
     } catch (error) {
-      console.error('Failed to fetch user settings:', error);
-      return null;
+      console.error('Failed to fetch user settings, using defaults:', error);
+      // 오류 발생 시 기본 설정 반환
+      return DEFAULT_USER_CONFIG;
     }
   }
 
