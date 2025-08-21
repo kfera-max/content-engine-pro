@@ -2,11 +2,17 @@ import express from 'express';
 import cors from 'cors';
 import fetch from 'node-fetch';
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PROXY_PORT || 3001;
+const PORT = Number(process.env.PORT || process.env.PROXY_PORT || 3200);
+
+// Resolve __dirname in ESM
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // CORS 설정 - 프론트엔드 도메인 허용
 app.use(cors({
@@ -816,7 +822,16 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Proxy server is running' });
 });
 
+// Serve built SPA assets
+const distPath = path.join(__dirname, '..', 'dist');
+app.use(express.static(distPath));
+
+// SPA fallback for client-side routing
+app.get('*', (req, res) => {
+  res.sendFile(path.join(distPath, 'index.html'));
+});
+
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`[Proxy] Server running on http://0.0.0.0:${PORT}`);
-  console.log(`[Proxy] Accepting requests from frontend`);
+  console.log(`[Server] Running on http://0.0.0.0:${PORT}`);
+  console.log(`[Server] Serving SPA from ${distPath}`);
 });
