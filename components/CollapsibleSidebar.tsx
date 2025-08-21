@@ -157,7 +157,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
             } ${isExpanded ? 'px-4 py-3' : 'px-3 py-3 justify-center'}`}
             title={!isExpanded ? app.name : undefined}
           >
-            <span className="text-xl">{app.icon}</span>
+            <span className="text-xl emoji">{app.icon}</span>
             {isExpanded ? (
               <span className="font-medium">{app.name}</span>
             ) : (
