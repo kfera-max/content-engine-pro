@@ -73,13 +73,13 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
   if (!currentUser) return null;
 
   return (
-    <div className={`fixed left-0 top-0 h-full bg-gray-900 border-r border-gray-700 transition-all duration-300 z-50 flex flex-col ${
+    <div className={`fixed left-0 top-0 h-full bg-white border-r border-gray-200 transition-all duration-300 z-50 flex flex-col ${
       isExpanded ? 'w-64' : 'w-16'
     }`}>
       {/* Toggle Button */}
       <button
         onClick={handleToggle}
-        className="absolute -right-3 top-20 bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white rounded-full p-1.5 shadow-lg transition-all duration-200 z-50"
+        className="absolute -right-3 top-20 bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-900 rounded-full p-1.5 shadow-lg transition-all duration-200 z-50"
         aria-label="Toggle sidebar"
       >
         <svg className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -88,7 +88,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
       </button>
 
       {/* Header */}
-      <div className="h-16 flex items-center justify-center border-b border-gray-700">
+      <div className="h-16 flex items-center justify-center border-b border-gray-200">
         {isExpanded ? (
           <div className="flex items-center gap-2 px-4">
             <div className="w-8 h-8 bg-gradient-to-tr from-blue-500 to-purple-600 rounded-lg flex items-center justify-center shadow-lg">
@@ -96,7 +96,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
               </svg>
             </div>
-            <span className="text-lg font-bold text-gray-100">AI Suite Pro</span>
+            <span className="text-lg font-bold text-gray-800">AI Suite Pro</span>
           </div>
         ) : (
           <div className="w-10 h-10 bg-gradient-to-tr from-blue-500 to-purple-600 rounded-lg flex items-center justify-center shadow-lg">
@@ -108,7 +108,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
       </div>
 
       {/* User Info */}
-      <div className={`border-b border-gray-700 ${isExpanded ? 'p-4' : 'p-2'}`}>
+      <div className={`border-b border-gray-200 ${isExpanded ? 'p-4' : 'p-2'}`}>
         {isExpanded ? (
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-gradient-to-tr from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
@@ -119,7 +119,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
                 {isAdmin && <CrownIcon className="h-4 w-4 text-yellow-400" />}
-                <span className="text-sm font-semibold text-white truncate">
+                <span className="text-sm font-semibold text-gray-800 truncate">
                   {currentUser.name || currentUser.email}
                 </span>
               </div>
@@ -153,7 +153,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
             className={`w-full flex items-center gap-3 transition-colors relative group ${
               activeApp === app.id
                 ? 'bg-blue-600 text-white'
-                : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+                : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
             } ${isExpanded ? 'px-4 py-3' : 'px-3 py-3 justify-center'}`}
             title={!isExpanded ? app.name : undefined}
           >
@@ -173,10 +173,10 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
       </nav>
 
       {/* Bottom Actions */}
-      <div className="border-t border-gray-700 p-2">
+      <div className="border-t border-gray-200 p-2">
         <button
           onClick={onOpenSettings}
-          className={`w-full flex items-center gap-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors group ${
+          className={`w-full flex items-center gap-3 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg transition-colors group ${
             isExpanded ? 'px-3 py-2' : 'p-2 justify-center'
           }`}
           title={!isExpanded ? 'Settings' : undefined}
@@ -194,7 +194,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
         </button>
         <button
           onClick={logout}
-          className={`w-full flex items-center gap-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors group ${
+          className={`w-full flex items-center gap-3 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg transition-colors group ${
             isExpanded ? 'px-3 py-2' : 'p-2 justify-center'
           }`}
           title={!isExpanded ? 'Logout' : undefined}
