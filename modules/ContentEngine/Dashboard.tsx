@@ -68,7 +68,7 @@ const DashboardColumn: React.FC<{
 };
 
 
-export const Dashboard: React.FC<DashboardProps> = ({ contentItems, onSelectContent, onStatusChange, onApprovePost, onDeleteContent }) => {
+export const ContentBoard: React.FC<DashboardProps> = ({ contentItems, onSelectContent, onStatusChange, onApprovePost, onDeleteContent }) => {
   const columns = Object.values(ContentStatus).map(status => ({
     status,
     items: contentItems.filter(item => item.status === status),
