@@ -2,41 +2,49 @@
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-    "./components/**/*.{js,ts,jsx,tsx}",
-    "./modules/**/*.{js,ts,jsx,tsx}",
-    "./contexts/**/*.{js,ts,jsx,tsx}",
-    "./*.tsx"
-  ],
-  safelist: [
-    {
-      pattern: /^(bg|text|border)-(blue|fuchsia|indigo|red|green|pink|amber)-(400|500|500\/10|500\/30)$/,
-    },
-    {
-      pattern: /^hover:border-(blue|fuchsia|indigo|red|green|pink|amber)-500$/,
-    },
+    "./**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
       colors: {
-        brand: {
-          bg: '#0B1220',
-          surface: '#111827',
-          primary: '#3B82F6',
-          accent: '#A3E635',
-          text: {
-            primary: '#FFFFFF',
-            secondary: '#D1D5DB',
-            muted: '#9CA3AF'
-          },
-          line: '#1F2937',
-          card: '#0F172A'
-        }
+        border: 'var(--border)',
+        input: 'var(--input)',
+        ring: 'var(--ring)',
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
+        primary: {
+          DEFAULT: 'var(--primary)',
+          foreground: 'var(--primary-foreground)',
+        },
+        secondary: {
+          DEFAULT: 'var(--secondary)',
+          foreground: 'var(--secondary-foreground)',
+        },
+        destructive: {
+          DEFAULT: 'var(--destructive)',
+          foreground: 'var(--destructive-foreground)',
+        },
+        success: {
+          DEFAULT: 'var(--success)',
+          foreground: 'var(--success-foreground)',
+        },
+        muted: {
+          DEFAULT: 'var(--muted)',
+          foreground: 'var(--muted-foreground)',
+        },
+        accent: {
+          DEFAULT: 'var(--accent)',
+          foreground: 'var(--accent-foreground)',
+        },
+        popover: {
+          DEFAULT: 'var(--popover)',
+          foreground: 'var(--popover-foreground)',
+        },
+        card: {
+          DEFAULT: 'var(--card)',
+          foreground: 'var(--card-foreground)',
+        },
       },
-      fontFamily: {
-        heading: ['Inter', 'Pretendard', 'system-ui', 'sans-serif'],
-        body: ['SUIT', 'Noto Sans KR', 'system-ui', 'sans-serif']
-      }
     },
   },
   plugins: [],
