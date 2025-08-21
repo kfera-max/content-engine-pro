@@ -100,27 +100,27 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
       </section>
       
       {/* Trust Indicators */}
-      <section className="mb-10">
-        <div className="text-center mb-6">
-          <h2 className="text-xl font-bold text-white mb-2">Trusted by teams worldwide</h2>
-          <p className="text-gray-400 text-sm">Join thousands of creators and marketers</p>
+      <section className="mb-16">
+        <div className="text-center mb-10">
+          <h2 className="text-2xl font-bold text-white mb-3">Trusted by teams worldwide</h2>
+          <p className="text-gray-300">Join thousands of creators and marketers</p>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="text-center">
-            <div className="text-2xl font-bold text-blue-600 mb-1">10K+</div>
-            <div className="text-xs text-gray-400">Active users</div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="text-center p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+            <div className="text-3xl font-bold text-blue-400 mb-2">10K+</div>
+            <div className="text-sm text-gray-300">Active users</div>
           </div>
-          <div className="text-center">
-            <div className="text-2xl font-bold text-blue-600 mb-1">50K+</div>
-            <div className="text-xs text-gray-400">Content pieces</div>
+          <div className="text-center p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+            <div className="text-3xl font-bold text-blue-400 mb-2">50K+</div>
+            <div className="text-sm text-gray-300">Content pieces</div>
           </div>
-          <div className="text-center">
-            <div className="text-2xl font-bold text-blue-600 mb-1">99.9%</div>
-            <div className="text-xs text-gray-400">Uptime</div>
+          <div className="text-center p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+            <div className="text-3xl font-bold text-blue-400 mb-2">99.9%</div>
+            <div className="text-sm text-gray-300">Uptime</div>
           </div>
-          <div className="text-center">
-            <div className="text-2xl font-bold text-blue-600 mb-1">24/7</div>
-            <div className="text-xs text-gray-400">Support</div>
+          <div className="text-center p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+            <div className="text-3xl font-bold text-blue-400 mb-2">24/7</div>
+            <div className="text-sm text-gray-300">Support</div>
           </div>
         </div>
       </section>
