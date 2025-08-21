@@ -85,7 +85,7 @@ const AppContent: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-900 text-gray-100 relative">
+    <div className="min-h-screen bg-gray-100 text-gray-800 relative">
       <CollapsibleSidebar 
         activeApp={activeApp}
         onAppChange={setActiveApp}
