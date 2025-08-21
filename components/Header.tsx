@@ -83,8 +83,16 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSettings, activeApp, onApp
     </>
   );
 
+  const [isTop, setIsTop] = useState(true);
+  React.useEffect(() => {
+    const onScroll = () => setIsTop(window.scrollY < 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <header className="bg-gray-900/80 backdrop-blur-sm border-b border-gray-700 sticky top-0 z-20">
+    <header className={`${isTop ? 'bg-transparent' : 'bg-brand-bg/85'} backdrop-blur-sm border-b border-gray-700/60 sticky top-0 z-20 transition-colors`}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <button onClick={() => onAppChange('home')} className="flex items-center space-x-3 group">
