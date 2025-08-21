@@ -17,7 +17,27 @@ export default {
     },
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        brand: {
+          bg: '#0B1220',
+          surface: '#111827',
+          primary: '#3B82F6',
+          accent: '#A3E635',
+          text: {
+            primary: '#FFFFFF',
+            secondary: '#D1D5DB',
+            muted: '#9CA3AF'
+          },
+          line: '#1F2937',
+          card: '#0F172A'
+        }
+      },
+      fontFamily: {
+        heading: ['Inter', 'Pretendard', 'system-ui', 'sans-serif'],
+        body: ['SUIT', 'Noto Sans KR', 'system-ui', 'sans-serif']
+      }
+    },
   },
   plugins: [],
 }
