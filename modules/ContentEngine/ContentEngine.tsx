@@ -81,14 +81,14 @@ const ContentEngine: React.FC = () => {
       />
 
       {isGenerating && (
-        <div className="flex flex-col items-center justify-center my-8 p-6 bg-gray-800/50 rounded-lg">
+        <div className="flex flex-col items-center justify-center my-8 p-6 bg-card/50 rounded-lg">
           <Spinner />
-          <p className="mt-4 text-lg text-gray-300 animate-pulse">AI is crafting your content package...</p>
-          <p className="text-sm text-gray-500">This might take a moment. First, the pillar post is created, then derivative content.</p>
+          <p className="mt-4 text-lg text-muted-foreground animate-pulse">AI is crafting your content package...</p>
+          <p className="text-sm text-muted-foreground/70">This might take a moment. First, the pillar post is created, then derivative content.</p>
         </div>
       )}
       {error && (
-        <div className="my-4 p-4 bg-red-900/50 border border-red-700 text-red-300 rounded-lg">
+        <div className="my-4 p-4 bg-destructive/20 border border-destructive text-destructive-foreground rounded-lg">
           <p className="font-bold">Generation Failed</p>
           <p>{error}</p>
         </div>
