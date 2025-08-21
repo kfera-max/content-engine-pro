@@ -65,19 +65,19 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-2xl border border-gray-700/60 bg-gradient-to-br from-brand.card to-brand.surface px-8 py-14 mb-12">
+      <section className="relative overflow-hidden rounded-2xl border border-gray-700 bg-gradient-to-br from-gray-800 to-gray-900 px-8 py-14 mb-12">
         <div className="max-w-4xl">
           <h1 className="text-[40px] sm:text-[52px] font-extrabold text-white leading-[1.1] tracking-tight" style={{fontFamily: "'Inter', 'Pretendard', system-ui, sans-serif"}}>
             Ship smarter with AI.
           </h1>
-          <p className="mt-5 text-[18px] text-brand.text.secondary max-w-2xl">
+          <p className="mt-5 text-[18px] text-gray-300 max-w-2xl">
             Generate content, analyze media, and launch faster with a unified, opinionated toolkit.
           </p>
           <div className="mt-7 flex gap-3">
-            <a href="#" className="inline-flex items-center px-5 py-3 rounded-lg bg-brand.primary text-white font-semibold hover:bg-blue-600 transition-colors">Get Started</a>
-            <a href="#" className="inline-flex items-center px-5 py-3 rounded-lg border border-gray-600 text-brand.text.secondary hover:bg-gray-800/60 transition-colors">View Demo</a>
+            <a href="#" className="inline-flex items-center px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors">Get Started</a>
+            <a href="#" className="inline-flex items-center px-5 py-3 rounded-lg border border-gray-600 text-gray-300 hover:bg-gray-800 transition-colors">View Demo</a>
           </div>
-          <div className="mt-8 flex items-center gap-8 text-sm text-brand.text.muted">
+          <div className="mt-8 flex items-center gap-8 text-sm text-gray-500">
             <div>Trusted by teams</div>
             <div className="h-4 w-px bg-gray-700"/>
             <div>Faster setup, fewer clicks</div>
@@ -90,24 +90,24 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
       <section className="mb-12">
         <div className="text-center mb-8">
           <h2 className="text-2xl font-bold text-white mb-2">Trusted by teams worldwide</h2>
-          <p className="text-brand-text-secondary">Join thousands of creators and marketers</p>
+          <p className="text-gray-300">Join thousands of creators and marketers</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           <div className="text-center">
-            <div className="text-3xl font-bold text-brand-primary mb-1">10K+</div>
-            <div className="text-sm text-brand-text-secondary">Active users</div>
+            <div className="text-3xl font-bold text-blue-600 mb-1">10K+</div>
+            <div className="text-sm text-gray-300">Active users</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-bold text-brand-primary mb-1">50K+</div>
-            <div className="text-sm text-brand-text-secondary">Content pieces</div>
+            <div className="text-3xl font-bold text-blue-600 mb-1">50K+</div>
+            <div className="text-sm text-gray-300">Content pieces</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-bold text-brand-primary mb-1">99.9%</div>
-            <div className="text-sm text-brand-text-secondary">Uptime</div>
+            <div className="text-3xl font-bold text-blue-600 mb-1">99.9%</div>
+            <div className="text-sm text-gray-300">Uptime</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-bold text-brand-primary mb-1">24/7</div>
-            <div className="text-sm text-brand-text-secondary">Support</div>
+            <div className="text-3xl font-bold text-blue-600 mb-1">24/7</div>
+            <div className="text-sm text-gray-300">Support</div>
           </div>
         </div>
       </section>
@@ -133,24 +133,24 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
       <section className="mt-16 mb-12">
         <div className="text-center mb-8">
           <h2 className="text-2xl font-bold text-white mb-2">Simple, transparent pricing</h2>
-          <p className="text-brand-text-secondary">Start free, scale as you grow</p>
+          <p className="text-gray-300">Start free, scale as you grow</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-          <div className="p-6 border border-gray-700/60 rounded-xl bg-slate-800/40">
+          <div className="p-6 border border-gray-700 rounded-xl bg-gray-800">
             <h3 className="text-lg font-semibold text-white mb-2">Starter</h3>
             <div className="text-3xl font-bold text-white mb-4">$0<span className="text-sm font-normal text-gray-400">/month</span></div>
-            <ul className="space-y-2 text-sm text-brand-text-secondary mb-6">
+            <ul className="space-y-2 text-sm text-gray-300 mb-6">
               <li>✓ 10 content pieces/month</li>
               <li>✓ Basic AI models</li>
               <li>✓ Community support</li>
             </ul>
             <button className="w-full btn btn-outline">Get Started</button>
           </div>
-          <div className="p-6 border border-brand-primary/60 rounded-xl bg-slate-800/40 relative">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-brand-primary text-white text-xs rounded-full">Most Popular</div>
+          <div className="p-6 border border-blue-600 rounded-xl bg-gray-800 relative">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-blue-600 text-white text-xs rounded-full">Most Popular</div>
             <h3 className="text-lg font-semibold text-white mb-2">Pro</h3>
             <div className="text-3xl font-bold text-white mb-4">$29<span className="text-sm font-normal text-gray-400">/month</span></div>
-            <ul className="space-y-2 text-sm text-brand-text-secondary mb-6">
+            <ul className="space-y-2 text-sm text-gray-300 mb-6">
               <li>✓ Unlimited content</li>
               <li>✓ Advanced AI models</li>
               <li>✓ Priority support</li>
@@ -158,10 +158,10 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
             </ul>
             <button className="w-full btn btn-primary">Start Free Trial</button>
           </div>
-          <div className="p-6 border border-gray-700/60 rounded-xl bg-slate-800/40">
+          <div className="p-6 border border-gray-700 rounded-xl bg-gray-800">
             <h3 className="text-lg font-semibold text-white mb-2">Enterprise</h3>
             <div className="text-3xl font-bold text-white mb-4">Custom</div>
-            <ul className="space-y-2 text-sm text-brand-text-secondary mb-6">
+            <ul className="space-y-2 text-sm text-gray-300 mb-6">
               <li>✓ Everything in Pro</li>
               <li>✓ Dedicated support</li>
               <li>✓ Custom integrations</li>
@@ -176,7 +176,7 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
       <section className="mb-12">
         <div className="text-center mb-8">
           <h2 className="text-2xl font-bold text-white mb-2">Frequently Asked Questions</h2>
-          <p className="text-brand-text-secondary">Everything you need to know</p>
+          <p className="text-gray-300">Everything you need to know</p>
         </div>
         <div className="max-w-3xl mx-auto space-y-4">
           {[
@@ -197,11 +197,11 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
               a: "Absolutely. We use enterprise-grade security and your content is never shared or used to train other models."
             }
           ].map((faq, i) => (
-            <details key={i} className="group border border-gray-700/60 rounded-lg bg-slate-800/40">
-              <summary className="px-6 py-4 cursor-pointer font-medium text-white hover:bg-slate-700/40 transition-colors">
+            <details key={i} className="group border border-gray-700 rounded-lg bg-gray-800">
+              <summary className="px-6 py-4 cursor-pointer font-medium text-white hover:bg-gray-700 transition-colors">
                 {faq.q}
               </summary>
-              <div className="px-6 pb-4 text-brand-text-secondary">
+              <div className="px-6 pb-4 text-gray-300">
                 {faq.a}
               </div>
             </details>
