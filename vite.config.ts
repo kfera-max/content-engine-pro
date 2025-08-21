@@ -42,8 +42,7 @@ export default defineConfig(({ mode }) => {
           output: {
             manualChunks: {
               'react-vendor': ['react', 'react-dom'],
-              'utils': ['zod', 'dompurify'],
-              'supabase': ['@supabase/supabase-js']
+              'utils': ['zod', 'dompurify']
             }
           }
         },
