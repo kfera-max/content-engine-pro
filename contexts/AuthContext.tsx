@@ -246,7 +246,38 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     logService.log(LogLevel.WARN, `Admin deleted user account: ${userId}.`, { userId: currentUser?.id });
   };
 
-  const value = { currentUser, users, setUsers, login, signUp, logout, changePassword, handleUserTierChange, deleteUser, checkUserExists, requestPasswordReset, resetPassword };
+  const registerUser = async (email: string, name: string, password: string, tier: UserTier): Promise<void> => {
+    // Check if user is Super Admin
+    if (currentUser?.tier !== UserTier.SUPER_ADMIN) {
+      throw new Error("Only Super Admin can register new users.");
+    }
+
+    // Check if email already exists
+    const existingUser = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+    if (existingUser) {
+      throw new Error("A user with this email already exists.");
+    }
+
+    // Generate new user ID
+    const newUserId = `user-${Date.now()}`;
+    
+    // Create new user
+    const newUser: User = {
+      id: newUserId,
+      email,
+      name,
+      password,
+      tier,
+      joinDate: new Date().toISOString()
+    };
+
+    // Add to users list
+    setUsers(prevUsers => [...prevUsers, newUser]);
+    
+    logService.log(LogLevel.INFO, `Super Admin registered new user: ${email} with tier ${tier}.`, { userId: currentUser.id });
+  };
+
+  const value = { currentUser, users, setUsers, login, signUp, logout, changePassword, handleUserTierChange, deleteUser, checkUserExists, requestPasswordReset, resetPassword, registerUser };
 
   return (
     <AuthContext.Provider value={value}>
