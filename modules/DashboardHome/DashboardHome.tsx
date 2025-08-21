@@ -239,7 +239,7 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
           <h2 className="text-2xl font-bold text-gray-900 mb-3">Frequently Asked Questions</h2>
           <p className="text-gray-600">Everything you need to know</p>
         </div>
-        <div className="max-w-4xl mx-auto space-y-4">
+        <div className="max-w-3xl mx-auto space-y-3">
           {[
             {
               q: "How does the AI content generation work?",
