@@ -85,6 +85,37 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
         </div>
         <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl"/>
       </section>
+      
+      {/* Trust Indicators */}
+      <section className="mb-12">
+        <div className="text-center mb-8">
+          <h2 className="text-2xl font-bold text-white mb-2">Trusted by teams worldwide</h2>
+          <p className="text-brand-text-secondary">Join thousands of creators and marketers</p>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="text-center">
+            <div className="text-3xl font-bold text-brand-primary mb-1">10K+</div>
+            <div className="text-sm text-brand-text-secondary">Active users</div>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl font-bold text-brand-primary mb-1">50K+</div>
+            <div className="text-sm text-brand-text-secondary">Content pieces</div>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl font-bold text-brand-primary mb-1">99.9%</div>
+            <div className="text-sm text-brand-text-secondary">Uptime</div>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl font-bold text-brand-primary mb-1">24/7</div>
+            <div className="text-sm text-brand-text-secondary">Support</div>
+          </div>
+        </div>
+      </section>
+
+      <div className="text-center mb-12">
+        <h2 className="text-4xl font-extrabold text-white tracking-tight sm:text-5xl">Welcome to AI Suite Pro</h2>
+        <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-400">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         {permittedModules.map(module => (
           <DashboardCard
@@ -97,6 +128,86 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
           />
         ))}
       </div>
+      
+      {/* Pricing Section */}
+      <section className="mt-16 mb-12">
+        <div className="text-center mb-8">
+          <h2 className="text-2xl font-bold text-white mb-2">Simple, transparent pricing</h2>
+          <p className="text-brand-text-secondary">Start free, scale as you grow</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <div className="p-6 border border-gray-700/60 rounded-xl bg-slate-800/40">
+            <h3 className="text-lg font-semibold text-white mb-2">Starter</h3>
+            <div className="text-3xl font-bold text-white mb-4">$0<span className="text-sm font-normal text-gray-400">/month</span></div>
+            <ul className="space-y-2 text-sm text-brand-text-secondary mb-6">
+              <li>✓ 10 content pieces/month</li>
+              <li>✓ Basic AI models</li>
+              <li>✓ Community support</li>
+            </ul>
+            <button className="w-full btn btn-outline">Get Started</button>
+          </div>
+          <div className="p-6 border border-brand-primary/60 rounded-xl bg-slate-800/40 relative">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-brand-primary text-white text-xs rounded-full">Most Popular</div>
+            <h3 className="text-lg font-semibold text-white mb-2">Pro</h3>
+            <div className="text-3xl font-bold text-white mb-4">$29<span className="text-sm font-normal text-gray-400">/month</span></div>
+            <ul className="space-y-2 text-sm text-brand-text-secondary mb-6">
+              <li>✓ Unlimited content</li>
+              <li>✓ Advanced AI models</li>
+              <li>✓ Priority support</li>
+              <li>✓ Custom prompts</li>
+            </ul>
+            <button className="w-full btn btn-primary">Start Free Trial</button>
+          </div>
+          <div className="p-6 border border-gray-700/60 rounded-xl bg-slate-800/40">
+            <h3 className="text-lg font-semibold text-white mb-2">Enterprise</h3>
+            <div className="text-3xl font-bold text-white mb-4">Custom</div>
+            <ul className="space-y-2 text-sm text-brand-text-secondary mb-6">
+              <li>✓ Everything in Pro</li>
+              <li>✓ Dedicated support</li>
+              <li>✓ Custom integrations</li>
+              <li>✓ SLA guarantee</li>
+            </ul>
+            <button className="w-full btn btn-outline">Contact Sales</button>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="mb-12">
+        <div className="text-center mb-8">
+          <h2 className="text-2xl font-bold text-white mb-2">Frequently Asked Questions</h2>
+          <p className="text-brand-text-secondary">Everything you need to know</p>
+        </div>
+        <div className="max-w-3xl mx-auto space-y-4">
+          {[
+            {
+              q: "How does the AI content generation work?",
+              a: "Our AI analyzes your topic and creates comprehensive content packages including blog posts, social media content, and video scripts tailored to your brand voice."
+            },
+            {
+              q: "Can I customize the AI's writing style?",
+              a: "Yes, you can select from predefined styles or create custom prompts to match your brand's tone and voice perfectly."
+            },
+            {
+              q: "What platforms do you support for publishing?",
+              a: "We support WordPress, Notion, and direct API integrations. More platforms are being added regularly."
+            },
+            {
+              q: "Is my content safe and private?",
+              a: "Absolutely. We use enterprise-grade security and your content is never shared or used to train other models."
+            }
+          ].map((faq, i) => (
+            <details key={i} className="group border border-gray-700/60 rounded-lg bg-slate-800/40">
+              <summary className="px-6 py-4 cursor-pointer font-medium text-white hover:bg-slate-700/40 transition-colors">
+                {faq.q}
+              </summary>
+              <div className="px-6 pb-4 text-brand-text-secondary">
+                {faq.a}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };
