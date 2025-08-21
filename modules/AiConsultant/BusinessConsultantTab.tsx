@@ -7,19 +7,32 @@ import { getBusinessAnalysis } from '../../services/geminiService';
 import { logService } from '../../services/logService';
 import { LogLevel } from '../../types';
 
+type AnalysisInput = string | { data: string; mimeType: string };
+
 const BusinessConsultantTab: React.FC = () => {
     const { currentUser } = useAuth();
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [report, setReport] = useState<string | null>(null);
 
-    const handleAnalysisRequest = async (inputText: string) => {
+    const handleAnalysisRequest = async (input: AnalysisInput) => {
         setIsLoading(true);
         setError(null);
         setReport(null);
 
         try {
-            const result = await getBusinessAnalysis(inputText, currentUser?.id);
+            let analysisText: string;
+            
+            if (typeof input === 'string') {
+                // Direct text input
+                analysisText = input;
+            } else {
+                // Audio file input - transcribe first
+                // For now, we'll show an error since audio transcription needs additional setup
+                throw new Error('음성 파일 변환 기능은 준비 중입니다. 텍스트나 문서 파일을 사용해주세요.');
+            }
+            
+            const result = await getBusinessAnalysis(analysisText, currentUser?.id);
             setReport(result);
         } catch (err) {
             const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred';
