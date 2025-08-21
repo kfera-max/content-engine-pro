@@ -24,14 +24,14 @@ const DashboardCard: React.FC<{
 }> = ({ title, description, icon, onClick, color }) => (
   <button
     onClick={onClick}
-    className={`bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-${color}-500 hover:bg-gray-800/50 transition-all transform hover:-translate-y-1 group flex flex-col items-start text-left h-full`}
+    className={`bg-white p-6 rounded-xl border border-gray-200 hover:border-${color}-500 hover:bg-gray-50 transition-all transform hover:-translate-y-1 group flex flex-col items-start text-left h-full`}
   >
     <div className={`p-3 rounded-lg bg-${color}-500/10 border border-${color}-500/30 mb-4`}>
-      {React.isValidElement<React.SVGProps<SVGSVGElement>>(icon) && React.cloneElement(icon, { className: `h-8 w-8 text-${color}-400` })}
+      {React.isValidElement<React.SVGProps<SVGSVGElement>>(icon) && React.cloneElement(icon, { className: `h-8 w-8 text-${color}-500` })}
     </div>
-    <h3 className="font-bold text-xl text-white mb-2">{title}</h3>
-    <p className="text-gray-400 text-sm flex-grow">{description}</p>
-    <span className={`mt-4 text-sm font-semibold text-${color}-400 group-hover:underline`}>
+    <h3 className="font-bold text-xl text-gray-900 mb-2">{title}</h3>
+    <p className="text-gray-600 text-sm flex-grow">{description}</p>
+    <span className={`mt-4 text-sm font-semibold text-${color}-500 group-hover:underline`}>
       Launch Tool →
     </span>
   </button>
@@ -65,8 +65,8 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
   return (
     <div>
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-extrabold text-white tracking-tight sm:text-5xl">Welcome to AI Suite Pro</h1>
-        <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-400">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
+        <h1 className="text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl">Welcome to AI Suite Pro</h1>
+        <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-600">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {permittedModules.map(module => (
