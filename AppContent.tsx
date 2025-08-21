@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Header } from './components/Header';
+import { CollapsibleSidebar } from './components/CollapsibleSidebar';
 import { SettingsModal } from './components/SettingsModal';
 import { LoginScreen } from './components/LoginScreen';
 import DashboardHome from './modules/DashboardHome/DashboardHome';
