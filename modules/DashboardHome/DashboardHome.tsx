@@ -67,7 +67,7 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
       {/* Hero Section */}
       <section className="relative overflow-hidden rounded-2xl border border-gray-700/60 bg-gradient-to-br from-brand.card to-brand.surface px-8 py-14 mb-12">
         <div className="max-w-4xl">
-          <h1 className="text-[40px] sm:text-[52px] font-extrabold text-white leading-[1.1] tracking-tight font-heading">
+          <h1 className="text-[40px] sm:text-[52px] font-extrabold text-white leading-[1.1] tracking-tight" style={{fontFamily: "'Inter', 'Pretendard', system-ui, sans-serif"}}>
             Ship smarter with AI.
           </h1>
           <p className="mt-5 text-[18px] text-brand.text.secondary max-w-2xl">
