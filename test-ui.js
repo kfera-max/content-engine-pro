@@ -18,7 +18,7 @@ async function testUI(port) {
     });
     
     // Wait for app to load
-    await page.waitForTimeout(3000);
+    await new Promise(resolve => setTimeout(resolve, 3000));
     
     // Check if login form exists (successful load)
     const hasLoginForm = await page.$eval('body', el => 
