@@ -5,7 +5,7 @@ import { LoginScreen } from './components/LoginScreen';
 import DashboardHome from './modules/DashboardHome/DashboardHome';
 import ContentEngine from './modules/ContentEngine/ContentEngine';
 import { ContentModal } from './modules/ContentEngine/ContentModal';
-import AiConsultant from './modules/AiConsultant/AiConsultant';
+import AiConsultantEnhanced from './modules/AiConsultant/AiConsultantEnhanced';
 import YoutubeAnalyzer from './modules/YoutubeAnalyzer/YoutubeAnalyzer';
 import ApiMonitoring from './modules/ApiMonitoring/ApiMonitoring';
 import ViralMarketingShorts from './modules/ViralMarketingShorts/ViralMarketingShorts';
