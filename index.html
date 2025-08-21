@@ -261,6 +261,60 @@
       }
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom utility classes using CSS variables */
+      .bg-background { background-color: var(--background) !important; }
+      .bg-card { background-color: var(--card) !important; }
+      .bg-popover { background-color: var(--popover) !important; }
+      .bg-primary { background-color: var(--primary) !important; }
+      .bg-secondary { background-color: var(--secondary) !important; }
+      .bg-muted { background-color: var(--muted) !important; }
+      .bg-accent { background-color: var(--accent) !important; }
+      .bg-destructive { background-color: var(--destructive) !important; }
+      .bg-success { background-color: var(--success) !important; }
+      
+      .text-foreground { color: var(--foreground) !important; }
+      .text-card-foreground { color: var(--card-foreground) !important; }
+      .text-popover-foreground { color: var(--popover-foreground) !important; }
+      .text-primary { color: var(--primary) !important; }
+      .text-primary-foreground { color: var(--primary-foreground) !important; }
+      .text-secondary-foreground { color: var(--secondary-foreground) !important; }
+      .text-muted-foreground { color: var(--muted-foreground) !important; }
+      .text-accent-foreground { color: var(--accent-foreground) !important; }
+      .text-destructive { color: var(--destructive) !important; }
+      .text-destructive-foreground { color: var(--destructive-foreground) !important; }
+      .text-success { color: var(--success) !important; }
+      .text-success-foreground { color: var(--success-foreground) !important; }
+      
+      .border-border { border-color: var(--border) !important; }
+      .border-input { border-color: var(--input) !important; }
+      .border-ring { border-color: var(--ring) !important; }
+      .border-primary { border-color: var(--primary) !important; }
+      
+      .ring-ring { --tw-ring-color: var(--ring) !important; }
+      .ring-primary { --tw-ring-color: var(--primary) !important; }
+      
+      /* Hover states */
+      .hover\:bg-muted:hover { background-color: var(--muted) !important; }
+      .hover\:bg-accent:hover { background-color: var(--accent) !important; }
+      .hover\:bg-primary:hover { background-color: var(--primary) !important; }
+      .hover\:bg-secondary:hover { background-color: var(--secondary) !important; }
+      .hover\:text-card-foreground:hover { color: var(--card-foreground) !important; }
+      .hover\:text-accent-foreground:hover { color: var(--accent-foreground) !important; }
+      
+      /* Focus states */
+      .focus\:ring-ring:focus { --tw-ring-color: var(--ring) !important; }
+      .focus\:ring-primary:focus { --tw-ring-color: var(--primary) !important; }
+      
+      /* Opacity modifiers */
+      .bg-muted\/40 { background-color: color-mix(in srgb, var(--muted) 40%, transparent) !important; }
+      .bg-card\/80 { background-color: color-mix(in srgb, var(--card) 80%, transparent) !important; }
+      .text-card-foreground\/80 { color: color-mix(in srgb, var(--card-foreground) 80%, transparent) !important; }
+      
+      /* Shadow with theme colors */
+      .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important; }
+      .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important; }
+    </style>
     <script>
       // Force Tailwind to re-scan when theme changes
       if (window.tailwind) {
