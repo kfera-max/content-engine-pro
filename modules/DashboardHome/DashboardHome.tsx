@@ -65,19 +65,19 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-2xl border border-gray-700 bg-gradient-to-br from-gray-800 to-gray-900 px-8 py-14 mb-12">
+      <section className="relative overflow-hidden rounded-2xl border border-gray-700 bg-gradient-to-br from-gray-800 to-gray-900 px-8 py-12 mb-10">
         <div className="max-w-4xl">
-          <h1 className="text-[40px] sm:text-[52px] font-extrabold text-white leading-[1.1] tracking-tight" style={{fontFamily: "'Inter', 'Pretendard', system-ui, sans-serif"}}>
+          <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight tracking-tight mb-4" style={{fontFamily: "'Inter', 'Pretendard', system-ui, sans-serif"}}>
             Ship smarter with AI.
           </h1>
-          <p className="mt-5 text-[18px] text-gray-300 max-w-2xl">
+          <p className="text-base sm:text-lg text-gray-300 max-w-2xl mb-6 leading-relaxed">
             Generate content, analyze media, and launch faster with a unified, opinionated toolkit.
           </p>
-          <div className="mt-7 flex gap-3">
-            <a href="#" className="inline-flex items-center px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors">Get Started</a>
-            <a href="#" className="inline-flex items-center px-5 py-3 rounded-lg border border-gray-600 text-gray-300 hover:bg-gray-800 transition-colors">View Demo</a>
+          <div className="flex flex-col sm:flex-row gap-3 mb-6">
+            <a href="#" className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors">Get Started</a>
+            <a href="#" className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-gray-600 text-gray-300 hover:bg-gray-800 transition-colors">View Demo</a>
           </div>
-          <div className="mt-8 flex items-center gap-8 text-sm text-gray-500">
+          <div className="flex items-center gap-6 text-sm text-gray-500">
             <div>Trusted by teams</div>
             <div className="h-4 w-px bg-gray-700"/>
             <div>Faster setup, fewer clicks</div>
