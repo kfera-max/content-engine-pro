@@ -1,4 +1,4 @@
-import { GoogleGenAI, Type } from "@google/genai";
+import { GoogleGenerativeAI, SchemaType } from "@google/generative-ai";
 import type { AnalysisReportData } from '../types';
 import type { LoadingState } from "../AIConsultantModule";
 
