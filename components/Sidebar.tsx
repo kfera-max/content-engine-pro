@@ -160,7 +160,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="mt-2 space-y-1">
             <button
               onClick={onOpenSettings}
-              className={`flex items-center w-full p-3 rounded-lg text-sm font-semibold transition-colors duration-200 text-card-foreground/80 hover:bg-muted hover:text-card-foreground ${isCollapsed ? 'justify-center' : ''}`}
+              className={`flex items-center w-full p-3 rounded-lg text-sm font-semibold transition-colors duration-200 text-card-foreground/80 hover:bg-muted hover:text-card-foreground`}
               aria-label="Settings"
             >
               <span className="shrink-0"><SettingsIcon className="h-6 w-6"/></span>
@@ -168,7 +168,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </button>
             <button
               onClick={onLogout}
-              className={`flex items-center w-full p-3 rounded-lg text-sm font-semibold transition-colors duration-200 text-card-foreground/80 hover:bg-muted hover:text-card-foreground ${isCollapsed ? 'justify-center' : ''}`}
+              className={`flex items-center w-full p-3 rounded-lg text-sm font-semibold transition-colors duration-200 text-card-foreground/80 hover:bg-muted hover:text-card-foreground`}
               aria-label="Logout"
             >
               <span className="shrink-0"><LogoutIcon className="h-6 w-6"/></span>
