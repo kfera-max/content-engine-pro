@@ -22,10 +22,10 @@ const AdminStatsTab: React.FC = () => {
         <section>
             <h3 className="text-lg font-semibold mb-3 text-purple-300">System Statistics</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="bg-gray-800 p-4 rounded-lg text-center"><p className="text-2xl font-bold">{systemStats.totalUsers}</p><p className="text-sm text-gray-400">Total Users</p></div>
-                <div className="bg-gray-800 p-4 rounded-lg text-center"><p className="text-2xl font-bold">{systemStats.totalContent}</p><p className="text-sm text-gray-400">Total Content</p></div>
-                <div className="bg-gray-800 p-4 rounded-lg text-center"><p className="text-2xl font-bold">{systemStats.published}</p><p className="text-sm text-gray-400">Published</p></div>
-                <div className="bg-gray-800 p-4 rounded-lg text-center"><p className="text-2xl font-bold text-red-400">{systemStats.errorLogs}</p><p className="text-sm text-gray-400">Errors</p></div>
+                <div className="bg-card p-4 rounded-lg text-center"><p className="text-2xl font-bold">{systemStats.totalUsers}</p><p className="text-sm text-muted-foreground">Total Users</p></div>
+                <div className="bg-card p-4 rounded-lg text-center"><p className="text-2xl font-bold">{systemStats.totalContent}</p><p className="text-sm text-muted-foreground">Total Content</p></div>
+                <div className="bg-card p-4 rounded-lg text-center"><p className="text-2xl font-bold">{systemStats.published}</p><p className="text-sm text-muted-foreground">Published</p></div>
+                <div className="bg-card p-4 rounded-lg text-center"><p className="text-2xl font-bold text-destructive">{systemStats.errorLogs}</p><p className="text-sm text-muted-foreground">Errors</p></div>
             </div>
         </section>
     );

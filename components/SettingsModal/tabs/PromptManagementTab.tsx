@@ -132,57 +132,57 @@ const PromptManagementTab: React.FC = () => {
                <button 
                   onClick={handleSyncFromNotion} 
                   disabled={!isNotionConfigured || isSyncing}
-                  className="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-700 rounded-md font-semibold disabled:bg-gray-500 disabled:cursor-not-allowed flex items-center"
+                  className="px-4 py-2 text-sm bg-primary hover:bg-primary/90 rounded-md font-semibold disabled:bg-muted disabled:cursor-not-allowed flex items-center"
                 >
                   {isSyncing ? 'Syncing...' : 'Sync with Notion'}
                </button>
             </div>
-            <p className="text-sm text-gray-400 mb-4">Manage the core AI writing style prompts. Prompts can be persisted and versioned in a Notion database.</p>
+            <p className="text-sm text-muted-foreground mb-4">Manage the core AI writing style prompts. Prompts can be persisted and versioned in a Notion database.</p>
             {!isNotionConfigured && (
                 <div className="p-3 bg-yellow-900/50 border border-yellow-700 text-yellow-300 rounded-lg text-sm mb-4">
                   Notion integration is not configured. Prompts will only be saved in local browser storage. Configure in 'System Settings' to enable persistence.
                 </div>
             )}
              {statusMessage && (
-                <p className={`text-sm mb-4 ${statusMessage.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>{statusMessage.text}</p>
+                <p className={`text-sm mb-4 ${statusMessage.type === 'success' ? 'text-success' : 'text-destructive'}`}>{statusMessage.text}</p>
             )}
             <div className="lg:flex lg:space-x-6">
-                <div className="lg:w-1/3 bg-gray-800 rounded-lg p-4 mb-6 lg:mb-0">
+                <div className="lg:w-1/3 bg-card rounded-lg p-4 mb-6 lg:mb-0">
                     <h4 className="font-semibold mb-3">{editingPrompt ? 'Edit Prompt' : 'Create New Prompt'}</h4>
                     <form onSubmit={handlePromptSubmit} className="space-y-3">
                         <div>
-                            <label className="text-sm font-medium text-gray-400 block mb-1">Category</label>
-                            <select name="category" value={promptForm.category} onChange={handlePromptFormChange} className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" required>
+                            <label className="text-sm font-medium text-muted-foreground block mb-1">Category</label>
+                            <select name="category" value={promptForm.category} onChange={handlePromptFormChange} className="w-full bg-secondary border-border rounded-md px-3 py-2" required>
                                 {Object.values(PromptCategory).map(cat => <option key={cat} value={cat}>{cat}</option>)}
                             </select>
                         </div>
-                        <input name="description" value={promptForm.description} onChange={handlePromptFormChange} placeholder="Description (e.g., Expert Reviewer)" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" required />
-                        <input name="name" value={promptForm.name} onChange={handlePromptFormChange} placeholder="Name (e.g., expert_reviewer, used as Notion Title)" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" required />
-                        <textarea name="promptText" value={promptForm.promptText} onChange={handlePromptFormChange} placeholder="Enter the full prompt text here..." className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2 h-40" required />
+                        <input name="description" value={promptForm.description} onChange={handlePromptFormChange} placeholder="Description (e.g., Expert Reviewer)" className="w-full bg-secondary border-border rounded-md px-3 py-2" required />
+                        <input name="name" value={promptForm.name} onChange={handlePromptFormChange} placeholder="Name (e.g., expert_reviewer, used as Notion Title)" className="w-full bg-secondary border-border rounded-md px-3 py-2" required />
+                        <textarea name="promptText" value={promptForm.promptText} onChange={handlePromptFormChange} placeholder="Enter the full prompt text here..." className="w-full bg-secondary border-border rounded-md px-3 py-2 h-40" required />
                         <div className="flex space-x-2 pt-2">
-                            <button type="submit" className="flex-1 inline-flex items-center justify-center px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md font-semibold">{editingPrompt ? 'Update' : 'Create'}</button>
-                            {editingPrompt && <button type="button" onClick={resetPromptForm} className="px-4 py-2 bg-gray-600 hover:bg-gray-500 rounded-md">Cancel</button>}
+                            <button type="submit" className="flex-1 inline-flex items-center justify-center px-4 py-2 bg-primary hover:bg-primary/90 rounded-md font-semibold">{editingPrompt ? 'Update' : 'Create'}</button>
+                            {editingPrompt && <button type="button" onClick={resetPromptForm} className="px-4 py-2 bg-secondary hover:bg-muted rounded-md">Cancel</button>}
                         </div>
                     </form>
                 </div>
                 <div className="lg:w-2/3">
-                    <div className="flex space-x-1 border-b border-gray-700 mb-4">
+                    <div className="flex space-x-1 border-b border-border mb-4">
                         {Object.values(PromptCategory).map(cat => (
-                            <button key={cat} onClick={() => setActivePromptCategory(cat)} className={`px-3 py-2 text-sm font-medium rounded-t-md ${activePromptCategory === cat ? 'bg-gray-800 text-white' : 'text-gray-400 hover:bg-gray-700/50'}`}>
+                            <button key={cat} onClick={() => setActivePromptCategory(cat)} className={`px-3 py-2 text-sm font-medium rounded-t-md ${activePromptCategory === cat ? 'bg-card text-foreground' : 'text-muted-foreground hover:bg-secondary/50'}`}>
                                 {cat}
                             </button>
                         ))}
                     </div>
-                    <div className="space-y-2 bg-gray-800 rounded-lg p-4">
+                    <div className="space-y-2 bg-card rounded-lg p-4">
                         {prompts.filter(p => p.category === activePromptCategory).map(p => (
-                            <div key={p.id} className="flex items-center justify-between bg-gray-700 p-2 rounded-md">
+                            <div key={p.id} className="flex items-center justify-between bg-secondary p-2 rounded-md">
                                 <div>
                                     <span className="font-semibold">{p.description}</span>
-                                    <span className="text-gray-400 ml-2 text-sm font-mono">{p.name}</span>
+                                    <span className="text-muted-foreground ml-2 text-sm font-mono">{p.name}</span>
                                 </div>
                                 <div className="space-x-2">
-                                    <button onClick={() => handleEditPrompt(p)} className="p-1 text-gray-400 hover:text-white"><EditIcon className="h-4 w-4"/></button>
-                                    <button onClick={() => handleDeletePrompt(p.id)} className="p-1 text-gray-400 hover:text-red-400"><TrashIcon className="h-4 w-4"/></button>
+                                    <button onClick={() => handleEditPrompt(p)} className="p-1 text-muted-foreground hover:text-foreground"><EditIcon className="h-4 w-4"/></button>
+                                    <button onClick={() => handleDeletePrompt(p.id)} className="p-1 text-muted-foreground hover:text-destructive"><TrashIcon className="h-4 w-4"/></button>
                                 </div>
                             </div>
                         ))}

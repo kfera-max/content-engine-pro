@@ -109,93 +109,93 @@ const UserTab: React.FC = () => {
   return (
     <div className="space-y-8">
       <section>
-        <h3 className="text-lg font-semibold mb-3 text-gray-200">Security</h3>
-        <form onSubmit={handlePasswordSubmit} className="bg-gray-800 rounded-lg p-4 space-y-3 max-w-md">
-          <p className="text-sm text-gray-400">Update your account password.</p>
+        <h3 className="text-lg font-semibold mb-3 text-foreground">Security</h3>
+        <form onSubmit={handlePasswordSubmit} className="bg-card rounded-lg p-4 space-y-3 max-w-md">
+          <p className="text-sm text-muted-foreground">Update your account password.</p>
           <div>
-            <label className="text-sm font-medium text-gray-300 block mb-1">Current Password</label>
-            <input name="currentPassword" type="password" value={passwordForm.currentPassword} onChange={handlePasswordFormChange} className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" required />
+            <label className="text-sm font-medium text-muted-foreground block mb-1">Current Password</label>
+            <input name="currentPassword" type="password" value={passwordForm.currentPassword} onChange={handlePasswordFormChange} className="w-full bg-secondary border-border rounded-md px-3 py-2" required />
           </div>
           <div>
-            <label className="text-sm font-medium text-gray-300 block mb-1">New Password</label>
-            <input name="newPassword" type="password" value={passwordForm.newPassword} onChange={handlePasswordFormChange} className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" required />
+            <label className="text-sm font-medium text-muted-foreground block mb-1">New Password</label>
+            <input name="newPassword" type="password" value={passwordForm.newPassword} onChange={handlePasswordFormChange} className="w-full bg-secondary border-border rounded-md px-3 py-2" required />
           </div>
           <div>
-            <label className="text-sm font-medium text-gray-300 block mb-1">Confirm New Password</label>
-            <input name="confirmPassword" type="password" value={passwordForm.confirmPassword} onChange={handlePasswordFormChange} className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" required />
+            <label className="text-sm font-medium text-muted-foreground block mb-1">Confirm New Password</label>
+            <input name="confirmPassword" type="password" value={passwordForm.confirmPassword} onChange={handlePasswordFormChange} className="w-full bg-secondary border-border rounded-md px-3 py-2" required />
           </div>
-          <button type="submit" className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md font-semibold">Change Password</button>
+          <button type="submit" className="px-4 py-2 bg-primary hover:bg-primary/90 rounded-md font-semibold">Change Password</button>
           {passwordMessage && (
-            <p className={`text-sm mt-2 ${passwordMessage.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>{passwordMessage.text}</p>
+            <p className={`text-sm mt-2 ${passwordMessage.type === 'success' ? 'text-success' : 'text-destructive'}`}>{passwordMessage.text}</p>
           )}
         </form>
       </section>
 
       <section>
-        <h3 className="text-lg font-semibold mb-3 text-gray-200">Personal Notion Integration</h3>
-        <div className="bg-gray-800 rounded-lg p-4 space-y-3">
-          <p className="text-sm text-gray-400">Your generated content will be stored here. This is separate from all other users.</p>
+        <h3 className="text-lg font-semibold mb-3 text-foreground">Personal Notion Integration</h3>
+        <div className="bg-card rounded-lg p-4 space-y-3">
+          <p className="text-sm text-muted-foreground">Your generated content will be stored here. This is separate from all other users.</p>
           <div>
-            <label className="text-sm font-medium text-gray-300 block mb-1">Notion API Key</label>
-            <input name="notionApiKey" type="password" value={userConfig.notionApiKey} onChange={handleUserConfigChange} placeholder="secret_..." className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
+            <label className="text-sm font-medium text-muted-foreground block mb-1">Notion API Key</label>
+            <input name="notionApiKey" type="password" value={userConfig.notionApiKey} onChange={handleUserConfigChange} placeholder="secret_..." className="w-full bg-secondary border-border rounded-md px-3 py-2" />
           </div>
           <div>
-            <label className="text-sm font-medium text-gray-300 block mb-1">Notion Database ID</label>
-            <input name="notionDatabaseId" value={userConfig.notionDatabaseId} onChange={handleUserConfigChange} placeholder="a1b2c3d4..." className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
+            <label className="text-sm font-medium text-muted-foreground block mb-1">Notion Database ID</label>
+            <input name="notionDatabaseId" value={userConfig.notionDatabaseId} onChange={handleUserConfigChange} placeholder="a1b2c3d4..." className="w-full bg-secondary border-border rounded-md px-3 py-2" />
           </div>
         </div>
       </section>
 
       <section>
-        <h3 className="text-lg font-semibold mb-3 text-gray-200">Platform Accounts</h3>
-        <div className="bg-gray-800 rounded-lg p-4">
+        <h3 className="text-lg font-semibold mb-3 text-foreground">Platform Accounts</h3>
+        <div className="bg-card rounded-lg p-4">
           <form onSubmit={handleAccountSubmit} className="space-y-4 mb-4">
-            <select value={platformForm.platform} onChange={(e) => handlePlatformTypeChange(e.target.value as Platform)} className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2">
+            <select value={platformForm.platform} onChange={(e) => handlePlatformTypeChange(e.target.value as Platform)} className="w-full bg-secondary border-border rounded-md px-3 py-2">
               {platformOptions.map(p => <option key={p} value={p}>{p}</option>)}
             </select>
             
             {platformForm.platform === 'WordPress' && <>
-              <input name="websiteUrl" value={(platformForm as WordPressAccount).websiteUrl} onChange={handlePlatformFormChange} placeholder="Website URL" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
-              <input name="username" value={(platformForm as WordPressAccount).username} onChange={handlePlatformFormChange} placeholder="Username" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
-              <input name="appPassword" type="password" value={(platformForm as WordPressAccount).appPassword} onChange={handlePlatformFormChange} placeholder="Application Password" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
+              <input name="websiteUrl" value={(platformForm as WordPressAccount).websiteUrl} onChange={handlePlatformFormChange} placeholder="Website URL" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
+              <input name="username" value={(platformForm as WordPressAccount).username} onChange={handlePlatformFormChange} placeholder="Username" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
+              <input name="appPassword" type="password" value={(platformForm as WordPressAccount).appPassword} onChange={handlePlatformFormChange} placeholder="Application Password" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
             </>}
             {platformForm.platform === 'Blogger' && <>
-              <input name="authenticatedAccount" value={(platformForm as BloggerAccount).authenticatedAccount} onChange={handlePlatformFormChange} placeholder="Authenticated Account (e.g. user@gmail.com)" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
-              <input name="blogId" value={(platformForm as BloggerAccount).blogId} onChange={handlePlatformFormChange} placeholder="Blog ID" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
+              <input name="authenticatedAccount" value={(platformForm as BloggerAccount).authenticatedAccount} onChange={handlePlatformFormChange} placeholder="Authenticated Account (e.g. user@gmail.com)" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
+              <input name="blogId" value={(platformForm as BloggerAccount).blogId} onChange={handlePlatformFormChange} placeholder="Blog ID" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
             </>}
             {platformForm.platform === 'Tistory' && <>
-              <input name="blogName" value={(platformForm as TistoryAccount).blogName} onChange={handlePlatformFormChange} placeholder="Blog Name (e.g., my-blog)" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
-              <input name="clientId" value={(platformForm as TistoryAccount).clientId} onChange={handlePlatformFormChange} placeholder="Client ID" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
-              <input name="clientSecret" type="password" value={(platformForm as TistoryAccount).clientSecret} onChange={handlePlatformFormChange} placeholder="Client Secret" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
+              <input name="blogName" value={(platformForm as TistoryAccount).blogName} onChange={handlePlatformFormChange} placeholder="Blog Name (e.g., my-blog)" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
+              <input name="clientId" value={(platformForm as TistoryAccount).clientId} onChange={handlePlatformFormChange} placeholder="Client ID" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
+              <input name="clientSecret" type="password" value={(platformForm as TistoryAccount).clientSecret} onChange={handlePlatformFormChange} placeholder="Client Secret" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
             </>}
             {platformForm.platform === 'Threads' && <>
-              <input name="appId" value={(platformForm as ThreadsAccount).appId} onChange={handlePlatformFormChange} placeholder="Meta App ID" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
-              <input name="accessToken" type="password" value={(platformForm as ThreadsAccount).accessToken} onChange={handlePlatformFormChange} placeholder="Access Token" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
+              <input name="appId" value={(platformForm as ThreadsAccount).appId} onChange={handlePlatformFormChange} placeholder="Meta App ID" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
+              <input name="accessToken" type="password" value={(platformForm as ThreadsAccount).accessToken} onChange={handlePlatformFormChange} placeholder="Access Token" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
             </>}
             {platformForm.platform === 'X' && <>
-              <input name="apiKey" value={(platformForm as XAccount).apiKey} onChange={handlePlatformFormChange} placeholder="API Key" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
-              <input name="apiSecret" type="password" value={(platformForm as XAccount).apiSecret} onChange={handlePlatformFormChange} placeholder="API Secret" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
-              <input name="accessToken" type="password" value={(platformForm as XAccount).accessToken} onChange={handlePlatformFormChange} placeholder="Access Token" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
-              <input name="accessTokenSecret" type="password" value={(platformForm as XAccount).accessTokenSecret} onChange={handlePlatformFormChange} placeholder="Access Token Secret" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
+              <input name="apiKey" value={(platformForm as XAccount).apiKey} onChange={handlePlatformFormChange} placeholder="API Key" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
+              <input name="apiSecret" type="password" value={(platformForm as XAccount).apiSecret} onChange={handlePlatformFormChange} placeholder="API Secret" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
+              <input name="accessToken" type="password" value={(platformForm as XAccount).accessToken} onChange={handlePlatformFormChange} placeholder="Access Token" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
+              <input name="accessTokenSecret" type="password" value={(platformForm as XAccount).accessTokenSecret} onChange={handlePlatformFormChange} placeholder="Access Token Secret" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
             </>}
             <div className="flex space-x-2">
-              <button type="submit" className="flex-1 inline-flex items-center justify-center px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md font-semibold">
+              <button type="submit" className="flex-1 inline-flex items-center justify-center px-4 py-2 bg-primary hover:bg-primary/90 rounded-md font-semibold">
                 <PlusIcon className="h-4 w-4 mr-2" />
                 {editingAccount ? 'Update Account' : 'Add Account'}
               </button>
-              {editingAccount && <button type="button" onClick={resetPlatformForm} className="px-4 py-2 bg-gray-600 hover:bg-gray-500 rounded-md">Cancel</button>}
+              {editingAccount && <button type="button" onClick={resetPlatformForm} className="px-4 py-2 bg-secondary hover:bg-muted rounded-md">Cancel</button>}
             </div>
           </form>
           <div className="space-y-2">
             {accounts.map(acc => (
-              <div key={acc.id} className="flex items-center justify-between bg-gray-700 p-2 rounded-md">
+              <div key={acc.id} className="flex items-center justify-between bg-secondary p-2 rounded-md">
                 <div>
                   <span className="font-semibold">{acc.platform}</span>
-                  <span className="text-gray-400 ml-2 text-sm">{getAccountDetail(acc)}</span>
+                  <span className="text-muted-foreground ml-2 text-sm">{getAccountDetail(acc)}</span>
                 </div>
                 <div className="space-x-2">
-                  <button onClick={() => handleEditAccount(acc)} className="p-1 text-gray-400 hover:text-white"><EditIcon className="h-4 w-4"/></button>
-                  <button onClick={() => handleDeleteAccount(acc.id)} className="p-1 text-gray-400 hover:text-red-400"><TrashIcon className="h-4 w-4"/></button>
+                  <button onClick={() => handleEditAccount(acc)} className="p-1 text-muted-foreground hover:text-foreground"><EditIcon className="h-4 w-4"/></button>
+                  <button onClick={() => handleDeleteAccount(acc.id)} className="p-1 text-muted-foreground hover:text-destructive"><TrashIcon className="h-4 w-4"/></button>
                 </div>
               </div>
             ))}

@@ -150,8 +150,8 @@ const SystemSettingsTab: React.FC = () => {
         const categoryPrompts = prompts.filter(p => p.category === category);
         return (
           <div>
-            <label className="text-sm font-medium text-gray-300 block mb-1">{label}</label>
-            <select name={name} value={value || ''} onChange={onChange} className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2 text-sm">
+            <label className="text-sm font-medium text-muted-foreground block mb-1">{label}</label>
+            <select name={name} value={value || ''} onChange={onChange} className="w-full bg-secondary border-border rounded-md px-3 py-2 text-sm">
               <option value="">Use System Default</option>
               {categoryPrompts.map(p => <option key={p.id} value={p.id}>{p.description}</option>)}
             </select>
@@ -166,21 +166,21 @@ const SystemSettingsTab: React.FC = () => {
         const isLoading = statusState.status === 'loading';
 
         return (
-            <div className="space-y-3 p-3 bg-gray-900/50 rounded-lg border border-gray-700">
-                <h4 className="font-semibold text-gray-200">{title}</h4>
-                <input name={apiKeyName} type="password" value={systemConfig[apiKeyName as keyof typeof systemConfig] as string || ''} onChange={handleSystemConfigChange} placeholder="API Key" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
-                <input name={dbIdName} value={systemConfig[dbIdName as keyof typeof systemConfig] as string || ''} onChange={handleSystemConfigChange} placeholder="Database ID" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
+            <div className="space-y-3 p-3 bg-card/50 rounded-lg border border-border">
+                <h4 className="font-semibold text-foreground">{title}</h4>
+                <input name={apiKeyName} type="password" value={systemConfig[apiKeyName as keyof typeof systemConfig] as string || ''} onChange={handleSystemConfigChange} placeholder="API Key" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
+                <input name={dbIdName} value={systemConfig[dbIdName as keyof typeof systemConfig] as string || ''} onChange={handleSystemConfigChange} placeholder="Database ID" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
                 <button
                     onClick={() => handleVerifyAndConfigure(dbKey)}
                     disabled={isLoading}
-                    className="w-full px-4 py-2 text-sm bg-gray-600 hover:bg-gray-500 rounded-md font-semibold disabled:bg-gray-500"
+                    className="w-full px-4 py-2 text-sm bg-secondary hover:bg-muted rounded-md font-semibold disabled:bg-muted"
                 >
                     {isLoading ? 'Verifying...' : 'Verify & Configure'}
                 </button>
                  {statusState.status !== 'idle' && (
                     <p className={`text-xs mt-1 text-center ${
-                        statusState.status === 'success' ? 'text-green-400' :
-                        statusState.status === 'error' ? 'text-red-400' : 'text-gray-400'
+                        statusState.status === 'success' ? 'text-success' :
+                        statusState.status === 'error' ? 'text-destructive' : 'text-muted-foreground'
                     }`}>
                         {statusState.message}
                     </p>
@@ -193,27 +193,27 @@ const SystemSettingsTab: React.FC = () => {
         <div className="space-y-8">
             <section>
                 <h3 className="text-lg font-semibold mb-3 text-yellow-300">Branding</h3>
-                <div className="bg-gray-800 rounded-lg p-4 space-y-3">
-                    <p className="text-sm text-gray-400">Set the application-wide logo for all users.</p>
+                <div className="bg-card rounded-lg p-4 space-y-3">
+                    <p className="text-sm text-muted-foreground">Set the application-wide logo for all users.</p>
                     <div className="flex items-center space-x-4">
-                        {systemConfig.appLogoUrl ? <img src={systemConfig.appLogoUrl} alt="Current Logo" className="h-12 w-auto bg-gray-700 p-1 rounded-md" /> : <div className="h-12 w-12 bg-gray-700 rounded-md flex items-center justify-center text-gray-500 text-xs">No Logo</div>}
-                        <input type="file" accept="image/*" onChange={handleLogoUpload} className="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700"/>
+                        {systemConfig.appLogoUrl ? <img src={systemConfig.appLogoUrl} alt="Current Logo" className="h-12 w-auto bg-secondary p-1 rounded-md" /> : <div className="h-12 w-12 bg-secondary rounded-md flex items-center justify-center text-muted-foreground text-xs">No Logo</div>}
+                        <input type="file" accept="image/*" onChange={handleLogoUpload} className="block w-full text-sm text-muted-foreground file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-foreground hover:file:bg-blue-700"/>
                     </div>
                 </div>
             </section>
             
             <section>
                 <h3 className="text-lg font-semibold mb-3 text-yellow-300">Google Cloud & Gmail API Settings</h3>
-                <div className="bg-gray-800 rounded-lg p-4 space-y-3">
-                    <p className="text-sm text-gray-400">Configure to enable password reset emails via the admin's Gmail account. Get credentials from Google Cloud Console.</p>
-                    <input name="googleApiKey" value={systemConfig.googleApiKey} onChange={handleSystemConfigChange} placeholder="Google API Key" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
-                    <input name="googleClientId" value={systemConfig.googleClientId} onChange={handleSystemConfigChange} placeholder="Google OAuth Client ID" className="w-full bg-gray-700 border-gray-600 rounded-md px-3 py-2" />
-                    <button onClick={handleConnectGmail} disabled={gmailStatus.status === 'loading'} className="w-full px-4 py-2 text-sm bg-blue-600 hover:bg-blue-700 rounded-md font-semibold disabled:bg-gray-500">
+                <div className="bg-card rounded-lg p-4 space-y-3">
+                    <p className="text-sm text-muted-foreground">Configure to enable password reset emails via the admin's Gmail account. Get credentials from Google Cloud Console.</p>
+                    <input name="googleApiKey" value={systemConfig.googleApiKey} onChange={handleSystemConfigChange} placeholder="Google API Key" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
+                    <input name="googleClientId" value={systemConfig.googleClientId} onChange={handleSystemConfigChange} placeholder="Google OAuth Client ID" className="w-full bg-secondary border-border rounded-md px-3 py-2" />
+                    <button onClick={handleConnectGmail} disabled={gmailStatus.status === 'loading'} className="w-full px-4 py-2 text-sm bg-primary hover:bg-primary/90 rounded-md font-semibold disabled:bg-muted">
                         {gmailStatus.status === 'loading' ? 'Connecting...' : 'Connect Google Account'}
                     </button>
-                    {connectedGmailUser && <p className="text-xs text-center text-green-400">Connected as: {connectedGmailUser}</p>}
+                    {connectedGmailUser && <p className="text-xs text-center text-success">Connected as: {connectedGmailUser}</p>}
                     {gmailStatus.status !== 'idle' && (
-                        <p className={`text-xs mt-1 text-center ${ gmailStatus.status === 'success' ? 'text-green-400' : gmailStatus.status === 'error' ? 'text-red-400' : 'text-gray-400' }`}>
+                        <p className={`text-xs mt-1 text-center ${ gmailStatus.status === 'success' ? 'text-success' : gmailStatus.status === 'error' ? 'text-destructive' : 'text-muted-foreground' }`}>
                             {gmailStatus.message}
                         </p>
                     )}
@@ -222,8 +222,8 @@ const SystemSettingsTab: React.FC = () => {
 
             <section>
                 <h3 className="text-lg font-semibold mb-3 text-yellow-300">Notion Database Integrations</h3>
-                 <p className="text-sm text-gray-400 mb-4">Enter your Notion API Key and Database ID for each feature, then click 'Verify & Configure' to automatically set up the required database columns.</p>
-                <div className="bg-gray-800 rounded-lg p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                 <p className="text-sm text-muted-foreground mb-4">Enter your Notion API Key and Database ID for each feature, then click 'Verify & Configure' to automatically set up the required database columns.</p>
+                <div className="bg-card rounded-lg p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     {renderDbSection("Prompt Management DB", "prompts")}
                     {renderDbSection("AI Consultant Knowledge Base", "aiConsultant")}
                     {renderDbSection("System Backup DB", "backup")}
@@ -233,12 +233,12 @@ const SystemSettingsTab: React.FC = () => {
             
             <section>
                 <h3 className="text-lg font-semibold mb-3 text-yellow-300">Tier Permissions</h3>
-                <div className="bg-gray-800 rounded-lg p-4">
-                    <p className="text-sm text-gray-400 mb-4">Control which modules are accessible for each user tier.</p>
+                <div className="bg-card rounded-lg p-4">
+                    <p className="text-sm text-muted-foreground mb-4">Control which modules are accessible for each user tier.</p>
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm text-left">
                             <thead>
-                                <tr className="border-b border-gray-700">
+                                <tr className="border-b border-border">
                                     <th className="p-2 font-semibold">Module</th>
                                     {Object.values(UserTier).map(tier => (
                                         <th key={tier} className="p-2 font-semibold text-center">{tier}</th>
@@ -247,13 +247,13 @@ const SystemSettingsTab: React.FC = () => {
                             </thead>
                             <tbody>
                                 {ALL_MODULES.map(module => (
-                                    <tr key={module.id} className="border-b border-gray-700">
+                                    <tr key={module.id} className="border-b border-border">
                                         <td className="p-2 font-medium">{module.name}</td>
                                         {Object.values(UserTier).map(tier => (
                                             <td key={tier} className="p-2 text-center">
                                                 <input
                                                     type="checkbox"
-                                                    className="form-checkbox h-5 w-5 bg-gray-600 border-gray-500 text-blue-500 focus:ring-blue-500"
+                                                    className="form-checkbox h-5 w-5 bg-secondary border-border text-primary focus:ring-primary"
                                                     checked={systemConfig.permissions?.[tier]?.includes(module.id) ?? false}
                                                     onChange={() => handlePermissionChange(tier, module.id)}
                                                     disabled={tier === UserTier.SUPER_ADMIN}
@@ -270,8 +270,8 @@ const SystemSettingsTab: React.FC = () => {
             
             <section>
                 <h3 className="text-lg font-semibold mb-3 text-yellow-300">Default Derivative Prompts</h3>
-                <div className="bg-gray-800 rounded-lg p-4 space-y-4">
-                    <p className="text-sm text-gray-400">Set the default AI styles for derivative content. Schedules can override these.</p>
+                <div className="bg-card rounded-lg p-4 space-y-4">
+                    <p className="text-sm text-muted-foreground">Set the default AI styles for derivative content. Schedules can override these.</p>
                     {renderPromptSelector("Default Blog Post Style", "defaultBlogPromptId", PromptCategory.BLOG, systemConfig.defaultBlogPromptId, handleSystemConfigChange)}
                     {renderPromptSelector("Default Social Media Style", "defaultSocialPromptId", PromptCategory.SOCIAL, systemConfig.defaultSocialPromptId, handleSystemConfigChange)}
                     {renderPromptSelector("Default Shorts Script Style", "defaultShortsPromptId", PromptCategory.SHORTS, systemConfig.defaultShortsPromptId, handleSystemConfigChange)}

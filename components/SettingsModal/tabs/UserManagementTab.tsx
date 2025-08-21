@@ -35,11 +35,11 @@ const UserManagementTab: React.FC = () => {
         <section>
             <div className="flex justify-between items-center mb-3">
                 <h3 className="text-lg font-semibold text-purple-300">User Management</h3>
-                <button onClick={handleExportCsv} className="px-3 py-1.5 text-sm bg-blue-600 hover:bg-blue-700 rounded-md font-semibold">Export to CSV</button>
+                <button onClick={handleExportCsv} className="px-3 py-1.5 text-sm bg-primary hover:bg-primary/90 rounded-md font-semibold">Export to CSV</button>
             </div>
-            <div className="bg-gray-800 rounded-lg overflow-hidden">
+            <div className="bg-card rounded-lg overflow-hidden">
                 <table className="w-full text-sm">
-                    <thead className="bg-gray-700/50">
+                    <thead className="bg-secondary/50">
                         <tr>
                             <th className="text-left p-3 font-semibold">User ID</th>
                             <th className="text-left p-3 font-semibold">Email</th>
@@ -53,16 +53,16 @@ const UserManagementTab: React.FC = () => {
                             const canBeManaged = isSuperAdmin ? user.id !== currentUserSafe.id : user.tier !== UserTier.ADMIN && user.tier !== UserTier.SUPER_ADMIN;
                             const isSelf = user.id === currentUserSafe.id;
                             return (
-                                <tr key={user.id} className="border-b border-gray-700 hover:bg-gray-700/30">
-                                    <td className="p-3 text-gray-400 font-mono text-xs">{user.id}</td>
+                                <tr key={user.id} className="border-b border-border hover:bg-secondary/30">
+                                    <td className="p-3 text-muted-foreground font-mono text-xs">{user.id}</td>
                                     <td className="p-3">{user.email}</td>
-                                    <td className="p-3 text-gray-400">{new Date(user.joinDate).toLocaleDateString()}</td>
+                                    <td className="p-3 text-muted-foreground">{new Date(user.joinDate).toLocaleDateString()}</td>
                                     <td className="p-3">
                                         <select 
                                             value={user.tier} 
                                             onChange={(e) => handleUserTierChange(user.id, e.target.value as UserTier)}
                                             disabled={!canBeManaged}
-                                            className="bg-gray-600 border-gray-500 rounded-md px-2 py-1 disabled:opacity-50 disabled:cursor-not-allowed"
+                                            className="bg-secondary border-border rounded-md px-2 py-1 disabled:opacity-50 disabled:cursor-not-allowed"
                                         >
                                             {Object.values(UserTier).map(tier => <option key={tier} value={tier}>{tier}</option>)}
                                         </select>
@@ -72,7 +72,7 @@ const UserManagementTab: React.FC = () => {
                                             <button 
                                                 onClick={() => handleDeleteUser(user)} 
                                                 disabled={isSelf}
-                                                className="p-1 text-gray-400 hover:text-red-400 disabled:text-gray-600 disabled:cursor-not-allowed"
+                                                className="p-1 text-muted-foreground hover:text-destructive disabled:text-muted-foreground disabled:cursor-not-allowed"
                                                 title={isSelf ? "Cannot delete your own account" : "Delete User"}
                                             >
                                                 <TrashIcon className="h-5 w-5"/>

@@ -33,26 +33,26 @@ const AdminLogsTab: React.FC = () => {
                     placeholder="Filter by User ID or message..."
                     value={logFilter}
                     onChange={(e) => setLogFilter(e.target.value)}
-                    className="w-full bg-gray-700 border-gray-600 rounded-md px-4 py-2 text-white placeholder-gray-500"
+                    className="w-full bg-secondary border-border rounded-md px-4 py-2 text-foreground placeholder-muted-foreground"
                 />
             </div>
-            <div className="bg-gray-800 rounded-lg p-2 h-[60vh] overflow-y-auto">
+            <div className="bg-card rounded-lg p-2 h-[60vh] overflow-y-auto">
                 <table className="w-full text-sm">
-                    <thead className="sticky top-0 bg-gray-800 z-10">
+                    <thead className="sticky top-0 bg-card z-10">
                         <tr>
-                            <th className="text-left p-2 font-medium text-gray-400">Time</th>
-                            <th className="text-left p-2 font-medium text-gray-400">Level</th>
-                            <th className="text-left p-2 font-medium text-gray-400">User ID</th>
-                            <th className="text-left p-2 font-medium text-gray-400">Message</th>
+                            <th className="text-left p-2 font-medium text-muted-foreground">Time</th>
+                            <th className="text-left p-2 font-medium text-muted-foreground">Level</th>
+                            <th className="text-left p-2 font-medium text-muted-foreground">User ID</th>
+                            <th className="text-left p-2 font-medium text-muted-foreground">Message</th>
                         </tr>
                     </thead>
                     <tbody>
                         {filteredLogs.map(log => (
-                            <tr key={log.id} className="border-t border-gray-700 hover:bg-gray-700/50">
-                                <td className="p-2 text-gray-500 whitespace-nowrap">{new Date(log.timestamp).toLocaleTimeString()}</td>
+                            <tr key={log.id} className="border-t border-border hover:bg-secondary/50">
+                                <td className="p-2 text-muted-foreground whitespace-nowrap">{new Date(log.timestamp).toLocaleTimeString()}</td>
                                 <td className="p-2"><LogLevelPill level={log.level} /></td>
-                                <td className="p-2 text-gray-400 font-mono text-xs">{log.userId || 'N/A'}</td>
-                                <td className="p-2 text-gray-300">{log.message}</td>
+                                <td className="p-2 text-muted-foreground font-mono text-xs">{log.userId || 'N/A'}</td>
+                                <td className="p-2 text-muted-foreground">{log.message}</td>
                             </tr>
                         ))}
                     </tbody>
