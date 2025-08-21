@@ -1,7 +1,8 @@
 
-import React, { useState, useCallback } from 'react';
-import type { AnalysisInput } from '../services/geminiService';
+import React, { useState } from 'react';
 import { FileUploadIcon, XCircleIcon } from './icons';
+
+type AnalysisInput = string | { data: string; mimeType: string };
 
 // Dynamically import parsers to avoid loading them all at once.
 const extractTextFromFile = async (file: File): Promise<string> => {
@@ -76,7 +77,7 @@ const extractTextFromFile = async (file: File): Promise<string> => {
 
 
 interface ConsultationInputProps {
-    onAnalyze: (input: AnalysisInput) => void;
+    onSubmit: (input: AnalysisInput) => void;
     isLoading: boolean;
 }
 
@@ -84,7 +85,7 @@ const initialText = "상담 내용인 통화내용 전사, 요약, 분석 등을
 const allowedExtensions = ['.txt', '.md', '.csv', '.pdf', '.docx', '.xls', '.xlsx', '.hwp', '.hwpx'];
 const acceptString = "audio/*,.txt,.md,.csv,.pdf,.docx,.xls,.xlsx,.hwp,.hwpx";
 
-export const ConsultationInput: React.FC<ConsultationInputProps> = ({ onAnalyze, isLoading }) => {
+const ConsultationInput: React.FC<ConsultationInputProps> = ({ onSubmit, isLoading }) => {
     const [activeTab, setActiveTab] = useState<'text' | 'file'>('text');
     const [text, setText] = useState<string>(initialText);
     const [file, setFile] = useState<File | null>(null);
@@ -128,7 +129,7 @@ export const ConsultationInput: React.FC<ConsultationInputProps> = ({ onAnalyze,
         if (effectiveIsLoading) return;
 
         if (activeTab === 'text') {
-            if (text.trim()) onAnalyze(text.trim());
+            if (text.trim()) onSubmit(text.trim());
             return;
         }
         
@@ -143,10 +144,10 @@ export const ConsultationInput: React.FC<ConsultationInputProps> = ({ onAnalyze,
                         reader.onerror = (error) => reject(error);
                         reader.readAsDataURL(file);
                     });
-                    onAnalyze({ data: base64Data, mimeType: file.type });
+                    onSubmit({ data: base64Data, mimeType: file.type });
                 } else {
                     const textContent = await extractTextFromFile(file);
-                    onAnalyze(textContent);
+                    onSubmit(textContent);
                 }
             } catch (err) {
                 console.error("File processing error:", err);
@@ -160,16 +161,16 @@ export const ConsultationInput: React.FC<ConsultationInputProps> = ({ onAnalyze,
     const isReadyToAnalyze = (activeTab === 'text' && !!text.trim()) || (activeTab === 'file' && !!file);
 
     return (
-        <div className="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-lg animate-fade-in-up">
-            <h2 className="text-3xl font-bold text-slate-800 mb-2">비즈니스 솔루션 분석</h2>
-            <p className="text-slate-600 mb-6">상담 내용이나 비즈니스 문제점을 입력하거나 파일을 업로드하시면, AI 컨설턴트가 종합적인 솔루션을 제공해 드립니다.</p>
+        <div className="max-w-4xl mx-auto bg-card p-8 rounded-xl shadow-lg border border-border">
+            <h2 className="text-3xl font-bold text-foreground mb-2">비즈니스 솔루션 분석</h2>
+            <p className="text-muted-foreground mb-6">상담 내용이나 비즈니스 문제점을 입력하거나 파일을 업로드하시면, AI 컨설턴트가 종합적인 솔루션을 제공해 드립니다.</p>
             
-            <div className="border-b border-slate-200 mb-6">
+            <div className="border-b border-border mb-6">
                 <nav className="-mb-px flex space-x-6" aria-label="Tabs">
-                    <button onClick={() => setActiveTab('text')} className={`${activeTab === 'text' ? 'border-blue-500 text-blue-600' : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}>
+                    <button onClick={() => setActiveTab('text')} className={`${activeTab === 'text' ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground hover:border-muted'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}>
                         직접 입력
                     </button>
-                    <button onClick={() => setActiveTab('file')} className={`${activeTab === 'file' ? 'border-blue-500 text-blue-600' : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}>
+                    <button onClick={() => setActiveTab('file')} className={`${activeTab === 'file' ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground hover:border-muted'} whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors`}>
                         파일 업로드
                     </button>
                 </nav>
@@ -180,7 +181,7 @@ export const ConsultationInput: React.FC<ConsultationInputProps> = ({ onAnalyze,
                     <textarea
                         value={text}
                         onChange={(e) => setText(e.target.value)}
-                        className="w-full h-48 p-4 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200 resize-none"
+                        className="w-full h-48 p-4 border border-border bg-background text-foreground rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition duration-200 resize-none"
                         placeholder="여기에 상담 내용을 입력하세요..."
                     />
                 ) : (
@@ -190,19 +191,19 @@ export const ConsultationInput: React.FC<ConsultationInputProps> = ({ onAnalyze,
                             onDragLeave={(e) => handleDragEvents(e, false)}
                             onDragOver={(e) => handleDragEvents(e, true)}
                             onDrop={handleDrop}
-                            className={`relative flex flex-col items-center justify-center w-full p-8 border-2 border-dashed rounded-lg cursor-pointer transition-colors ${isDragging ? 'border-blue-500 bg-blue-50' : 'border-slate-300 bg-slate-50 hover:bg-slate-100'}`}
+                            className={`relative flex flex-col items-center justify-center w-full p-8 border-2 border-dashed rounded-lg cursor-pointer transition-colors ${isDragging ? 'border-primary bg-primary/10' : 'border-border bg-secondary hover:bg-secondary/80'}`}
                         >
                             <input type="file" id="file-upload" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onChange={(e) => handleFileChange(e.target.files ? e.target.files[0] : null)} accept={acceptString} />
-                            <FileUploadIcon className="w-12 h-12 text-slate-400 mb-3" />
-                            <p className="text-slate-700 font-semibold">파일을 드래그 앤 드롭하거나 클릭하여 업로드하세요</p>
-                            <p className="text-sm text-slate-500">지원 파일: 오디오, 텍스트, PDF, Word, Excel, CSV, HWP*</p>
-                            <p className="text-xs text-slate-400 mt-1">* HWP 파일은 DOCX 또는 PDF로 변환 후 업로드해주세요</p>
+                            <FileUploadIcon className="w-12 h-12 text-muted-foreground mb-3" />
+                            <p className="text-foreground font-semibold">파일을 드래그 앤 드롭하거나 클릭하여 업로드하세요</p>
+                            <p className="text-sm text-muted-foreground">지원 파일: 오디오, 텍스트, PDF, Word, Excel, CSV, HWP*</p>
+                            <p className="text-xs text-muted-foreground/60 mt-1">* HWP 파일은 DOCX 또는 PDF로 변환 후 업로드해주세요</p>
                         </div>
-                        {error && <p className="text-sm text-red-600">{error}</p>}
+                        {error && <p className="text-sm text-destructive">{error}</p>}
                         {file && (
-                            <div className="flex items-center justify-between p-3 bg-slate-100 rounded-lg border border-slate-200">
-                                <span className="text-sm font-medium text-slate-700 truncate">{file.name}</span>
-                                <button type="button" onClick={() => {setFile(null); setError(null);}} className="ml-4 text-slate-500 hover:text-slate-700">
+                            <div className="flex items-center justify-between p-3 bg-secondary rounded-lg border border-border">
+                                <span className="text-sm font-medium text-foreground truncate">{file.name}</span>
+                                <button type="button" onClick={() => {setFile(null); setError(null);}} className="ml-4 text-muted-foreground hover:text-foreground">
                                     <XCircleIcon className="w-5 h-5" />
                                 </button>
                             </div>
@@ -213,10 +214,10 @@ export const ConsultationInput: React.FC<ConsultationInputProps> = ({ onAnalyze,
                     <button
                         type="submit"
                         disabled={!isReadyToAnalyze || effectiveIsLoading}
-                        className="px-8 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold rounded-lg hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center min-w-[120px]"
+                        className="px-8 py-3 bg-primary text-primary-foreground font-bold rounded-lg hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center min-w-[120px]"
                     >
                         {effectiveIsLoading ? (
-                            <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                            <div className="w-5 h-5 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin"></div>
                         ) : '분석 시작'}
                     </button>
                 </div>
@@ -224,3 +225,5 @@ export const ConsultationInput: React.FC<ConsultationInputProps> = ({ onAnalyze,
         </div>
     );
 };
+
+export default ConsultationInput;
