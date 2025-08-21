@@ -12,6 +12,19 @@ export default defineConfig(({ mode }) => {
         alias: {
           '@': path.resolve(__dirname, '.'),
         }
+      },
+      optimizeDeps: {
+        include: [
+          'xlsx',
+          'mammoth',
+          'pdfjs-dist'
+        ],
+        esbuildOptions: {
+          target: 'es2020'
+        }
+      },
+      build: {
+        target: 'es2020'
       }
     };
 });
