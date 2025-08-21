@@ -119,8 +119,8 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
       </section>
 
       <div className="text-center mb-12">
-        <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">Welcome to AI Suite Pro</h2>
-        <p className="text-gray-300 text-lg max-w-3xl mx-auto leading-relaxed">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
+        <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">Welcome to AI Suite Pro</h2>
+        <p className="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {permittedModules.map(module => (
