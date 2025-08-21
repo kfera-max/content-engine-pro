@@ -1,12 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useAuth } from '../../../contexts/AuthContext';
 import { User, UserTier } from '../../../types';
 import { TrashIcon } from '../../icons/TrashIcon';
+import { PlusIcon } from '../../icons/PlusIcon';
 
 const UserManagementTab: React.FC = () => {
-    const { currentUser, users, handleUserTierChange, deleteUser } = useAuth();
+    const { currentUser, users, handleUserTierChange, deleteUser, registerUser } = useAuth();
     const currentUserSafe = currentUser!;
     const isSuperAdmin = currentUserSafe.tier === UserTier.SUPER_ADMIN;
+    
+    const [showAddUser, setShowAddUser] = useState(false);
+    const [newUserEmail, setNewUserEmail] = useState('');
+    const [newUserName, setNewUserName] = useState('');
+    const [newUserPassword, setNewUserPassword] = useState('');
+    const [newUserTier, setNewUserTier] = useState<UserTier>(UserTier.FREE);
+    const [addUserError, setAddUserError] = useState('');
+    const [isAdding, setIsAdding] = useState(false);
 
     const handleExportCsv = () => {
         const headers = ['id', 'email', 'tier', 'joinDate'];
@@ -31,12 +40,128 @@ const UserManagementTab: React.FC = () => {
         }
     };
 
+    const handleAddUser = async () => {
+        setAddUserError('');
+        setIsAdding(true);
+        
+        try {
+            if (!newUserEmail || !newUserName || !newUserPassword) {
+                throw new Error('All fields are required.');
+            }
+            
+            if (newUserPassword.length < 6) {
+                throw new Error('Password must be at least 6 characters.');
+            }
+            
+            await registerUser(newUserEmail, newUserName, newUserPassword, newUserTier);
+            
+            // Reset form
+            setNewUserEmail('');
+            setNewUserName('');
+            setNewUserPassword('');
+            setNewUserTier(UserTier.FREE);
+            setShowAddUser(false);
+        } catch (error) {
+            setAddUserError(error instanceof Error ? error.message : 'Failed to add user');
+        } finally {
+            setIsAdding(false);
+        }
+    };
+
     return (
         <section>
             <div className="flex justify-between items-center mb-3">
-                <h3 className="text-lg font-semibold text-purple-300">User Management</h3>
-                <button onClick={handleExportCsv} className="px-3 py-1.5 text-sm bg-primary hover:bg-primary/90 rounded-md font-semibold">Export to CSV</button>
+                <h3 className="text-lg font-semibold text-accent">User Management</h3>
+                <div className="flex gap-2">
+                    {isSuperAdmin && (
+                        <button 
+                            onClick={() => setShowAddUser(!showAddUser)} 
+                            className="px-3 py-1.5 text-sm bg-success hover:bg-success/90 rounded-md font-semibold flex items-center gap-1"
+                        >
+                            <PlusIcon className="h-4 w-4" />
+                            Add User
+                        </button>
+                    )}
+                    <button onClick={handleExportCsv} className="px-3 py-1.5 text-sm bg-primary hover:bg-primary/90 rounded-md font-semibold">Export to CSV</button>
+                </div>
             </div>
+            
+            {showAddUser && isSuperAdmin && (
+                <div className="bg-card rounded-lg p-4 mb-4 border border-border">
+                    <h4 className="text-md font-semibold mb-3">Register New User</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div>
+                            <label className="block text-sm font-medium text-muted-foreground mb-1">Email</label>
+                            <input 
+                                type="email"
+                                value={newUserEmail}
+                                onChange={(e) => setNewUserEmail(e.target.value)}
+                                className="w-full bg-secondary border border-border rounded-md px-3 py-2 text-foreground"
+                                placeholder="user@example.com"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-muted-foreground mb-1">Name</label>
+                            <input 
+                                type="text"
+                                value={newUserName}
+                                onChange={(e) => setNewUserName(e.target.value)}
+                                className="w-full bg-secondary border border-border rounded-md px-3 py-2 text-foreground"
+                                placeholder="Full Name"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-muted-foreground mb-1">Password</label>
+                            <input 
+                                type="password"
+                                value={newUserPassword}
+                                onChange={(e) => setNewUserPassword(e.target.value)}
+                                className="w-full bg-secondary border border-border rounded-md px-3 py-2 text-foreground"
+                                placeholder="At least 6 characters"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-muted-foreground mb-1">User Tier</label>
+                            <select 
+                                value={newUserTier}
+                                onChange={(e) => setNewUserTier(e.target.value as UserTier)}
+                                className="w-full bg-secondary border border-border rounded-md px-3 py-2 text-foreground"
+                            >
+                                {Object.values(UserTier).map(tier => (
+                                    <option key={tier} value={tier}>{tier}</option>
+                                ))}
+                            </select>
+                        </div>
+                    </div>
+                    {addUserError && (
+                        <div className="mt-3 p-2 bg-destructive/20 border border-destructive text-destructive rounded-md text-sm">
+                            {addUserError}
+                        </div>
+                    )}
+                    <div className="mt-4 flex gap-2">
+                        <button 
+                            onClick={handleAddUser}
+                            disabled={isAdding}
+                            className="px-4 py-2 bg-primary hover:bg-primary/90 rounded-md font-semibold disabled:bg-muted disabled:cursor-not-allowed"
+                        >
+                            {isAdding ? 'Adding...' : 'Add User'}
+                        </button>
+                        <button 
+                            onClick={() => {
+                                setShowAddUser(false);
+                                setAddUserError('');
+                                setNewUserEmail('');
+                                setNewUserName('');
+                                setNewUserPassword('');
+                                setNewUserTier(UserTier.FREE);
+                            }}
+                            className="px-4 py-2 bg-secondary hover:bg-secondary/80 rounded-md"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            )}
             <div className="bg-card rounded-lg overflow-hidden">
                 <table className="w-full text-sm">
                     <thead className="bg-secondary/50">
