@@ -261,6 +261,21 @@
       }
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Force Tailwind to re-scan when theme changes
+      if (window.tailwind) {
+        const originalSetTheme = window.setTheme;
+        window.setTheme = function(theme) {
+          if (originalSetTheme) originalSetTheme(theme);
+          // Force Tailwind to recalculate styles
+          setTimeout(() => {
+            if (window.tailwind && window.tailwind.refresh) {
+              window.tailwind.refresh();
+            }
+          }, 10);
+        };
+      }
+    </script>
   <script type="importmap">
 {
   "imports": {
