@@ -73,13 +73,27 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
   if (!currentUser) return null;
 
   return (
-    <div className={`fixed left-0 top-0 h-full bg-gray-800 border-r border-gray-700 transition-all duration-300 z-50 flex flex-col ${
-      isExpanded ? 'w-64' : 'w-16'
-    }`}>
+    <div
+      className={`fixed left-0 top-0 h-full bg-gray-800 border-r border-gray-700 transition-all duration-300 z-40 flex flex-col ${
+        isExpanded ? 'w-64' : 'w-16'
+      }`}
+      onMouseEnter={() => {
+        if (window.innerWidth >= 1024) {
+          setIsExpanded(true);
+          onExpandedChange?.(true);
+        }
+      }}
+      onMouseLeave={() => {
+        if (window.innerWidth >= 1024) {
+          setIsExpanded(false);
+          onExpandedChange?.(false);
+        }
+      }}
+    >
       {/* Toggle Button */}
       <button
         onClick={handleToggle}
-        className="absolute -right-3 top-20 bg-gray-700 hover:bg-gray-600 text-gray-400 hover:text-gray-100 rounded-full p-1.5 shadow-lg transition-all duration-200 z-50"
+        className="md:hidden absolute -right-3 top-20 bg-gray-700 hover:bg-gray-600 text-gray-400 hover:text-gray-100 rounded-full p-1.5 shadow-lg transition-all duration-200 z-50"
         aria-label="Toggle sidebar"
       >
         <svg className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
