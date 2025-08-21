@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronLeftIcon } from './icons/ChevronLeftIcon';
 import { ChevronRightIcon } from './icons/ChevronRightIcon';
+import { ThemeSelector } from './ThemeSelector';
 
 interface HeaderProps {
   onToggleMobileSidebar: () => void;
