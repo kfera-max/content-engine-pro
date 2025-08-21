@@ -30,17 +30,17 @@ const SortableHeader: React.FC<{
 export const DashboardList: React.FC<DashboardListProps> = ({ contentItems, onSelectContent, onDeleteContent, sortConfig, onSort }) => {
     if (contentItems.length === 0) {
         return (
-            <div className="text-center py-20 px-6 bg-gray-800 rounded-lg">
-                <h3 className="mt-2 text-xl font-semibold text-white">No matching content found</h3>
-                <p className="mt-1 text-base text-gray-400">Try adjusting your search or filter.</p>
+            <div className="text-center py-20 px-6 bg-card rounded-lg">
+                <h3 className="mt-2 text-xl font-semibold text-foreground">No matching content found</h3>
+                <p className="mt-1 text-base text-muted-foreground">Try adjusting your search or filter.</p>
             </div>
         )
     }
 
     return (
-        <div className="bg-gray-800 rounded-lg overflow-hidden">
+        <div className="bg-card rounded-lg overflow-hidden">
             <table className="w-full text-sm">
-                <thead className="bg-gray-700/50">
+                <thead className="bg-secondary/50">
                     <tr>
                         <SortableHeader label="Topic" sortKey="topic" sortConfig={sortConfig} onSort={onSort} />
                         <th className="text-left p-3 font-semibold">Status</th>
@@ -53,18 +53,18 @@ export const DashboardList: React.FC<DashboardListProps> = ({ contentItems, onSe
                     {contentItems.map(item => {
                         const { color } = STATUS_CONFIG[item.status];
                         return (
-                            <tr key={item.id} className="border-b border-gray-700 hover:bg-gray-700/30">
+                            <tr key={item.id} className="border-b border-border hover:bg-secondary/30">
                                 <td className="p-3 font-medium truncate max-w-xs" title={item.topic}>{item.topic}</td>
                                 <td className="p-3">
                                     <span className={`px-2 py-1 text-xs font-semibold rounded-full ${STATUS_CONFIG[item.status].bgColor} ${color}`}>
                                         {item.status}
                                     </span>
                                 </td>
-                                <td className="p-3 text-gray-400 truncate max-w-xs" title={item.writingStyle}>{item.writingStyle}</td>
-                                <td className="p-3 text-gray-400">{new Date(item.createdDate).toLocaleString()}</td>
+                                <td className="p-3 text-muted-foreground truncate max-w-xs" title={item.writingStyle}>{item.writingStyle}</td>
+                                <td className="p-3 text-muted-foreground">{new Date(item.createdDate).toLocaleString()}</td>
                                 <td className="p-3 text-center">
-                                    <button onClick={() => onSelectContent(item)} className="text-blue-400 hover:underline text-xs font-bold mr-4">View</button>
-                                    <button onClick={() => onDeleteContent(item.id)} className="p-1 text-gray-400 hover:text-red-400"><TrashIcon className="h-4 w-4"/></button>
+                                    <button onClick={() => onSelectContent(item)} className="text-primary hover:underline text-xs font-bold mr-4">View</button>
+                                    <button onClick={() => onDeleteContent(item.id)} className="p-1 text-muted-foreground hover:text-destructive"><TrashIcon className="h-4 w-4"/></button>
                                 </td>
                             </tr>
                         )

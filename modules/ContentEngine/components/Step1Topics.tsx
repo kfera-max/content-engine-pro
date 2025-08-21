@@ -18,7 +18,7 @@ type SectionKey = 'evergreen' | 'medical_trending' | 'general_trending' | 'medic
 const TopicButton: React.FC<{ topic: string, onClick: (topic: string) => void }> = ({ topic, onClick }) => (
   <button
     onClick={() => onClick(topic)}
-    className="w-full text-left p-2 rounded-md bg-gray-600 hover:bg-gray-500 transition text-sm"
+    className="w-full text-left p-2 rounded-md bg-secondary hover:bg-secondary/80 transition text-sm"
   >
     {topic}
   </button>
@@ -41,12 +41,12 @@ const CollapsibleTopicSection: React.FC<{
   };
 
   return (
-    <div className="border border-gray-700 rounded-lg">
+    <div className="border border-border rounded-lg">
       <div className="flex justify-between items-center p-3 cursor-pointer" onClick={handleToggle}>
         <h4 className="font-semibold text-gray-200">{title}</h4>
         <div className="flex items-center space-x-3">
           {onRefresh && (
-            <button onClick={(e) => { e.stopPropagation(); onRefresh(); }} disabled={isLoading} aria-label={`Refresh ${title}`} className="text-gray-400 hover:text-white transition-colors disabled:text-gray-600 disabled:cursor-wait">
+            <button onClick={(e) => { e.stopPropagation(); onRefresh(); }} disabled={isLoading} aria-label={`Refresh ${title}`} className="text-muted-foreground hover:text-foreground transition-colors disabled:text-gray-600 disabled:cursor-wait">
               {isLoading ? <div className="w-5 h-5 border-2 border-blue-400 border-t-transparent rounded-full animate-spin"></div> : <RefreshIcon className="h-5 w-5" />}
             </button>
           )}
@@ -54,7 +54,7 @@ const CollapsibleTopicSection: React.FC<{
         </div>
       </div>
       {!isCollapsed && (
-        <div className="p-3 border-t border-gray-700 bg-gray-900/50">
+        <div className="p-3 border-t border-border bg-gray-900/50">
           <div className="h-64 overflow-y-auto pr-2 space-y-2">
             {isLoading ? (
               <div className="flex justify-center items-center h-full">
@@ -132,19 +132,19 @@ const Step1Topics: React.FC<Step1TopicsProps> = ({ topic, setTopic, onTopicSelec
           value={topic} 
           onChange={(e) => setTopic(e.target.value)} 
           placeholder="e.g., '최신 SEO 트렌드'" 
-          className="flex-grow bg-gray-700 border border-gray-600 rounded-md px-4 py-2 text-white placeholder-gray-500 focus:ring-2 focus:ring-blue-500" 
+          className="flex-grow bg-secondary border border-border rounded-md px-4 py-2 text-foreground placeholder-muted-foreground focus:ring-2 focus:ring-primary" 
         />
         <button 
           type="submit" 
           disabled={!topic} 
-          className="px-4 py-2 bg-blue-600 rounded-md text-white font-semibold hover:bg-blue-700 disabled:bg-gray-500"
+          className="px-4 py-2 bg-primary rounded-md text-foreground font-semibold hover:bg-primary/90 disabled:bg-gray-500"
         >
           Next
         </button>
       </form>
 
       <div className="max-w-4xl mx-auto">
-        <p className="text-center text-gray-400 mb-4">Or, get topic ideas from our AI engine</p>
+        <p className="text-center text-muted-foreground mb-4">Or, get topic ideas from our AI engine</p>
         
         {error && (
             <div className="my-4 p-3 bg-red-900/50 border border-red-700 text-red-300 rounded-lg text-sm">
