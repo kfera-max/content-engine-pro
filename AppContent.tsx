@@ -16,6 +16,7 @@ import { useAuth } from './contexts/AuthContext';
 import { useContentEngine } from './contexts/ContentEngineContext';
 import { useSettings } from './contexts/SettingsContext';
 import { useBackup } from './hooks/useBackup';
+import Footer from './components/Footer';
 
 const AppContent: React.FC = () => {
   const { currentUser } = useAuth();
@@ -97,6 +98,7 @@ const AppContent: React.FC = () => {
       }`}>
         {renderActiveApp()}
       </main>
+      <Footer />
       {activeApp === 'content-engine' && selectedContent && (
         <ContentModal
           contentItem={selectedContent}
