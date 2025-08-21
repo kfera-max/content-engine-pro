@@ -15,41 +15,14 @@ export const ThemeSelector: React.FC = () => {
 
   const handleThemeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newTheme = e.target.value as Theme;
-    console.log('ThemeSelector: Changing theme from', theme, 'to', newTheme);
     setTheme(newTheme);
   };
 
-  console.log('ThemeSelector: Current theme is', theme);
-
   return (
     <div className="flex items-center gap-2">
-      <div 
-        style={{ 
-          width: '20px', 
-          height: '20px', 
-          backgroundColor: 'var(--primary)', 
-          borderRadius: '4px' 
-        }} 
-        title="Theme indicator"
-      />
-      <div className="flex items-center gap-2">
       <label htmlFor="theme-select" className="text-sm font-medium text-muted-foreground">
         Theme:
       </label>
-      <button
-        onClick={() => {
-          console.log('Test button clicked!');
-          console.log('Current body classes:', document.body.className);
-          console.log('Current theme from context:', theme);
-          // Test changing theme directly
-          const testTheme = theme === 'theme-dark' ? 'theme-light' : 'theme-dark';
-          console.log('Switching to:', testTheme);
-          setTheme(testTheme);
-        }}
-        className="px-2 py-1 bg-primary text-primary-foreground rounded text-xs"
-      >
-        Test
-      </button>
       <select
         id="theme-select"
         value={theme}
