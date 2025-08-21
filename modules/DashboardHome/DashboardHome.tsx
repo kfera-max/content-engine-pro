@@ -65,8 +65,8 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
   return (
     <div>
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-extrabold text-white tracking-tight sm:text-5xl">Welcome to AI Suite Pro</h1>
-        <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-400">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
+        <h1 className="text-4xl font-extrabold text-foreground tracking-tight sm:text-5xl">Welcome to AI Suite Pro</h1>
+        <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {permittedModules.map(module => (
