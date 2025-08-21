@@ -16,44 +16,44 @@ export type AnalysisInput = string | FileInput;
 export type LoadingStateUpdater = (state: NonNullable<LoadingState>) => void;
 
 const analysisSchema = {
-    type: SchemaType.OBJECT,
+    type: Type.OBJECT,
     properties: {
         problemDefinition: {
-            type: SchemaType.OBJECT,
+            type: Type.OBJECT,
             properties: {
-                title: { type: SchemaType.STRING },
-                coreProblem: { type: SchemaType.STRING },
-                ultimateGoal: { type: SchemaType.STRING },
-                currentChallenge: { type: SchemaType.STRING },
+                title: { type: Type.STRING },
+                coreProblem: { type: Type.STRING },
+                ultimateGoal: { type: Type.STRING },
+                currentChallenge: { type: Type.STRING },
             },
             required: ['title', 'coreProblem', 'ultimateGoal', 'currentChallenge']
         },
         swotAnalysis: {
-            type: SchemaType.OBJECT,
+            type: Type.OBJECT,
             properties: {
-                title: { type: SchemaType.STRING },
-                strength: { type: SchemaType.STRING },
-                weakness: { type: SchemaType.STRING },
-                opportunity: { type: SchemaType.STRING },
-                threat: { type: SchemaType.STRING },
+                title: { type: Type.STRING },
+                strength: { type: Type.STRING },
+                weakness: { type: Type.STRING },
+                opportunity: { type: Type.STRING },
+                threat: { type: Type.STRING },
             },
             required: ['title', 'strength', 'weakness', 'opportunity', 'threat']
         },
         coreSolution: {
-            type: SchemaType.OBJECT,
+            type: Type.OBJECT,
             properties: {
-                title: { type: SchemaType.STRING },
+                title: { type: Type.STRING },
                 steps: {
-                    type: SchemaType.ARRAY,
+                    type: Type.ARRAY,
                     items: {
-                        type: SchemaType.OBJECT,
+                        type: Type.OBJECT,
                         properties: {
                             step: { type: Type.INTEGER },
-                            title: { type: SchemaType.STRING },
-                            description: { type: SchemaType.STRING },
+                            title: { type: Type.STRING },
+                            description: { type: Type.STRING },
                             examples: {
-                                type: SchemaType.ARRAY,
-                                items: { type: SchemaType.STRING }
+                                type: Type.ARRAY,
+                                items: { type: Type.STRING }
                             }
                         },
                         required: ['step', 'title', 'description']
@@ -63,31 +63,31 @@ const analysisSchema = {
             required: ['title', 'steps']
         },
         expectedEffects: {
-            type: SchemaType.OBJECT,
+            type: Type.OBJECT,
             properties: {
-                title: { type: SchemaType.STRING },
+                title: { type: Type.STRING },
                 quantitative: {
-                    type: SchemaType.ARRAY,
-                    items: { type: SchemaType.STRING }
+                    type: Type.ARRAY,
+                    items: { type: Type.STRING }
                 },
                 qualitative: {
-                    type: SchemaType.ARRAY,
-                    items: { type: SchemaType.STRING }
+                    type: Type.ARRAY,
+                    items: { type: Type.STRING }
                 }
             },
             required: ['title', 'quantitative', 'qualitative']
         },
         potentialRisks: {
-            type: SchemaType.OBJECT,
+            type: Type.OBJECT,
             properties: {
-                title: { type: SchemaType.STRING },
+                title: { type: Type.STRING },
                 risks: {
-                    type: SchemaType.ARRAY,
+                    type: Type.ARRAY,
                     items: {
-                        type: SchemaType.OBJECT,
+                        type: Type.OBJECT,
                         properties: {
-                            risk: { type: SchemaType.STRING },
-                            countermeasure: { type: SchemaType.STRING }
+                            risk: { type: Type.STRING },
+                            countermeasure: { type: Type.STRING }
                         },
                         required: ['risk', 'countermeasure']
                     }
@@ -96,12 +96,12 @@ const analysisSchema = {
             required: ['title', 'risks']
         },
         additionalConsiderations: {
-            type: SchemaType.OBJECT,
+            type: Type.OBJECT,
             properties: {
-                title: { type: SchemaType.STRING },
+                title: { type: Type.STRING },
                 points: {
-                    type: SchemaType.ARRAY,
-                    items: { type: SchemaType.STRING }
+                    type: Type.ARRAY,
+                    items: { type: Type.STRING }
                 }
             },
             required: ['title', 'points']
