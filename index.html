@@ -212,6 +212,65 @@
         --ring: #eb6f92;
       }
     </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'inter': ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Custom utility classes to override Tailwind's compiled colors with CSS variables */
+      .bg-background { background-color: var(--background) !important; }
+      .bg-card { background-color: var(--card) !important; }
+      .bg-popover { background-color: var(--popover) !important; }
+      .bg-primary { background-color: var(--primary) !important; }
+      .bg-secondary { background-color: var(--secondary) !important; }
+      .bg-muted { background-color: var(--muted) !important; }
+      .bg-accent { background-color: var(--accent) !important; }
+      .bg-destructive { background-color: var(--destructive) !important; }
+      .bg-success { background-color: var(--success) !important; }
+      
+      .text-foreground { color: var(--foreground) !important; }
+      .text-card-foreground { color: var(--card-foreground) !important; }
+      .text-popover-foreground { color: var(--popover-foreground) !important; }
+      .text-primary { color: var(--primary) !important; }
+      .text-primary-foreground { color: var(--primary-foreground) !important; }
+      .text-secondary-foreground { color: var(--secondary-foreground) !important; }
+      .text-muted-foreground { color: var(--muted-foreground) !important; }
+      .text-accent { color: var(--accent) !important; }
+      .text-accent-foreground { color: var(--accent-foreground) !important; }
+      .text-destructive { color: var(--destructive) !important; }
+      .text-destructive-foreground { color: var(--destructive-foreground) !important; }
+      .text-success { color: var(--success) !important; }
+      .text-success-foreground { color: var(--success-foreground) !important; }
+      
+      .border-border { border-color: var(--border) !important; }
+      .border-input { border-color: var(--input) !important; }
+      .border-ring { border-color: var(--ring) !important; }
+      .border-primary { border-color: var(--primary) !important; }
+      .border-secondary { border-color: var(--secondary) !important; }
+      .border-destructive { border-color: var(--destructive) !important; }
+      .border-muted { border-color: var(--muted) !important; }
+      
+      .ring-ring { --tw-ring-color: var(--ring) !important; }
+      .ring-primary { --tw-ring-color: var(--primary) !important; }
+      
+      /* Opacity variants */
+      .bg-card\/50 { background-color: rgb(from var(--card) r g b / 0.5) !important; }
+      .bg-primary\/20 { background-color: rgb(from var(--primary) r g b / 0.2) !important; }
+      .bg-secondary\/50 { background-color: rgb(from var(--secondary) r g b / 0.5) !important; }
+      .bg-secondary\/80 { background-color: rgb(from var(--secondary) r g b / 0.8) !important; }
+      .bg-destructive\/20 { background-color: rgb(from var(--destructive) r g b / 0.2) !important; }
+      .bg-success\/90 { background-color: rgb(from var(--success) r g b / 0.9) !important; }
+      .text-muted-foreground\/70 { color: rgb(from var(--muted-foreground) r g b / 0.7) !important; }
+      .text-muted-foreground\/50 { color: rgb(from var(--muted-foreground) r g b / 0.5) !important; }
+    </style>
   <script type="importmap">
 {
   "imports": {
