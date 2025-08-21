@@ -3,7 +3,7 @@ import { logService } from './logService';
 import { LogLevel } from '../types';
 
 export const testWordPressConnection = async (account: WordPressAccount): Promise<boolean> => {
-    const proxyUrl = 'http://192.168.0.202:3001/api/wordpress/test';
+    const proxyUrl = '/api/wordpress/test';
     
     logService.log(LogLevel.INFO, `Testing WordPress connection for ${account.username}`);
     
