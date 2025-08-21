@@ -18,19 +18,19 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // This effect ensures the theme class is correctly applied on initial load
   // and whenever the theme state changes programmatically from other sources.
   useEffect(() => {
-    const root = window.document.documentElement;
-    if (!root.classList.contains(theme)) {
-        root.classList.remove(...ALL_THEMES);
-        root.classList.add(theme);
+    const body = window.document.body;
+    if (!body.classList.contains(theme)) {
+        body.classList.remove(...ALL_THEMES);
+        body.classList.add(theme);
     }
   }, [theme]);
 
   const setTheme = (newTheme: Theme) => {
     // Apply the theme to the DOM immediately for an instant visual response.
     // This avoids waiting for React's render cycle.
-    const root = window.document.documentElement;
-    root.classList.remove(...ALL_THEMES);
-    root.classList.add(newTheme);
+    const body = window.document.body;
+    body.classList.remove(...ALL_THEMES);
+    body.classList.add(newTheme);
     
     // Then, update the React state, which will persist to localStorage via the hook.
     _setTheme(newTheme);
