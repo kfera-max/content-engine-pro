@@ -258,7 +258,7 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
               a: "Absolutely. We use enterprise-grade security and your content is never shared or used to train other models."
             }
           ].map((faq, i) => (
-            <details key={i} className="group border border-white/10 rounded-2xl bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all duration-300">
+            <details key={i} className="group border border-gray-200 rounded-lg bg-white hover:shadow-sm transition-shadow">
               <summary className="px-6 py-5 cursor-pointer font-medium text-white hover:text-blue-400 transition-colors flex items-center justify-between">
                 <span>{faq.q}</span>
                 <svg className="w-5 h-5 transform group-open:rotate-180 transition-transform text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
