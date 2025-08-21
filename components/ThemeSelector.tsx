@@ -13,6 +13,14 @@ const themes: { value: Theme; label: string; preview: string }[] = [
 export const ThemeSelector: React.FC = () => {
   const { theme, setTheme } = useTheme();
 
+  const handleThemeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const newTheme = e.target.value as Theme;
+    console.log('ThemeSelector: Changing theme from', theme, 'to', newTheme);
+    setTheme(newTheme);
+  };
+
+  console.log('ThemeSelector: Current theme is', theme);
+
   return (
     <div className="flex items-center gap-2">
       <label htmlFor="theme-select" className="text-sm font-medium text-muted-foreground">
@@ -21,7 +29,7 @@ export const ThemeSelector: React.FC = () => {
       <select
         id="theme-select"
         value={theme}
-        onChange={(e) => setTheme(e.target.value as Theme)}
+        onChange={handleThemeChange}
         className="px-3 py-1 rounded-md bg-card border border-border text-card-foreground text-sm focus:outline-none focus:ring-2 focus:ring-ring"
       >
         {themes.map((t) => (
