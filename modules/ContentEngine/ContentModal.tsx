@@ -177,8 +177,8 @@ export const ContentModal: React.FC<ContentModalProps> = ({ contentItem, onClose
                                         <span className={`font-medium ${!isConfigured && 'text-muted-foreground/50'}`}>{platform}</span>
                                    </div>
                                    {status === 'pending' && <Spinner />}
-                                   {status === 'success' && <span className="text-green-400">✓</span>}
-                                   {status === 'error' && <span className="text-red-400">✗</span>}
+                                   {status === 'success' && <span className="text-success">✓</span>}
+                                   {status === 'error' && <span className="text-destructive">✗</span>}
                                </label>
                            )})}
                         </div>
@@ -199,9 +199,9 @@ export const ContentModal: React.FC<ContentModalProps> = ({ contentItem, onClose
                               {Object.entries(contentItem.publishedUrls).map(([accountId, url]) => {
                                   const account = accounts.find(acc => acc.id === accountId);
                                   return (
-                                      <div key={accountId} className="flex items-center justify-between bg-gray-900/50 p-2 rounded-md">
-                                          <span className="font-medium text-gray-300">{account ? account.platform : 'Unknown Platform'}</span>
-                                          <a href={url} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline truncate ml-4 flex-1 text-right">
+                                      <div key={accountId} className="flex items-center justify-between bg-card/50 p-2 rounded-md">
+                                          <span className="font-medium text-muted-foreground">{account ? account.platform : 'Unknown Platform'}</span>
+                                          <a href={url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline truncate ml-4 flex-1 text-right">
                                               {url}
                                           </a>
                                       </div>
@@ -217,33 +217,33 @@ export const ContentModal: React.FC<ContentModalProps> = ({ contentItem, onClose
         return (
             <div className="space-y-8">
                 <div>
-                    <h3 className="flex items-center text-xl font-bold mb-3 text-gray-200"><InstagramIcon className="mr-2 h-6 w-6" /> Instagram Posts</h3>
+                    <h3 className="flex items-center text-xl font-bold mb-3 text-foreground"><InstagramIcon className="mr-2 h-6 w-6" /> Instagram Posts</h3>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         {contentItem.snsContent.instagram.map((content, i) => (
-                            <div key={`insta-${i}`} className="p-4 bg-gray-800 rounded-md">
-                                <p className="text-sm font-semibold text-purple-300 mb-1">Post #{i + 1}</p>
+                            <div key={`insta-${i}`} className="p-4 bg-card rounded-md">
+                                <p className="text-sm font-semibold text-accent mb-1">Post #{i + 1}</p>
                                 <p className="whitespace-pre-wrap">{content}</p>
                             </div>
                         ))}
                     </div>
                 </div>
                 <div>
-                    <h3 className="flex items-center text-xl font-bold mb-3 text-gray-200"><WordpressIcon className="mr-2 h-6 w-6 text-white" /> Twitter / X Posts</h3>
+                    <h3 className="flex items-center text-xl font-bold mb-3 text-foreground"><WordpressIcon className="mr-2 h-6 w-6 text-foreground" /> Twitter / X Posts</h3>
                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                          {contentItem.snsContent.twitterX.map((content, i) => (
-                            <div key={`x-${i}`} className="p-4 bg-gray-800 rounded-md">
-                                <p className="text-sm font-semibold text-purple-300 mb-1">Post #{i + 1}</p>
+                            <div key={`x-${i}`} className="p-4 bg-card rounded-md">
+                                <p className="text-sm font-semibold text-accent mb-1">Post #{i + 1}</p>
                                 <p className="whitespace-pre-wrap">{content}</p>
                             </div>
                         ))}
                     </div>
                 </div>
                 <div>
-                    <h3 className="flex items-center text-xl font-bold mb-3 text-gray-200"><YoutubeIcon className="mr-2 h-6 w-6" /> TikTok Posts</h3>
+                    <h3 className="flex items-center text-xl font-bold mb-3 text-foreground"><YoutubeIcon className="mr-2 h-6 w-6" /> TikTok Posts</h3>
                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         {contentItem.snsContent.tiktok.map((content, i) => (
-                            <div key={`tiktok-${i}`} className="p-4 bg-gray-800 rounded-md">
-                                <p className="text-sm font-semibold text-purple-300 mb-1">Post #{i + 1}</p>
+                            <div key={`tiktok-${i}`} className="p-4 bg-card rounded-md">
+                                <p className="text-sm font-semibold text-accent mb-1">Post #{i + 1}</p>
                                 <p className="whitespace-pre-wrap">{content}</p>
                             </div>
                         ))}
@@ -254,38 +254,38 @@ export const ContentModal: React.FC<ContentModalProps> = ({ contentItem, onClose
       case 'Video':
         return (
             <div className="space-y-8">
-                <h3 className="text-2xl font-bold text-gray-200">YouTube Shorts Scripts</h3>
+                <h3 className="text-2xl font-bold text-foreground">YouTube Shorts Scripts</h3>
                 {contentItem.shortsScripts.map((script, scriptIndex) => (
-                    <div key={scriptIndex} className="p-4 bg-gray-800/50 rounded-lg border border-gray-700">
-                        <h4 className="text-xl font-semibold mb-3 text-amber-300">Script #{scriptIndex + 1}: {script.title}</h4>
+                    <div key={scriptIndex} className="p-4 bg-card/50 rounded-lg border border-border">
+                        <h4 className="text-xl font-semibold mb-3 text-accent">Script #{scriptIndex + 1}: {script.title}</h4>
                         <div className="space-y-6">
                             {script.scenes.map((scene, sceneIndex) => {
                                 const stateKey = `${contentItem.id}-script-${scriptIndex}-scene-${sceneIndex}`;
                                 const imageState = imageStates[stateKey];
                                 const generatedImage = scene.generatedImage;
                                 return (
-                                <div key={sceneIndex} className="p-4 bg-gray-800 rounded-lg grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div key={sceneIndex} className="p-4 bg-card rounded-lg grid grid-cols-1 md:grid-cols-3 gap-4">
                                     <div className="md:col-span-2">
-                                        <p className="font-semibold text-blue-400">Scene {sceneIndex + 1}</p>
-                                        <p><span className="font-medium text-gray-400">Visual:</span> {scene.visual}</p>
-                                        <p><span className="font-medium text-gray-400">Narration:</span> {scene.narration}</p>
+                                        <p className="font-semibold text-primary">Scene {sceneIndex + 1}</p>
+                                        <p><span className="font-medium text-muted-foreground">Visual:</span> {scene.visual}</p>
+                                        <p><span className="font-medium text-muted-foreground">Narration:</span> {scene.narration}</p>
                                     </div>
                                     <div className="flex flex-col items-center justify-center">
                                        {generatedImage ? (
                                            <img src={generatedImage} alt={`Generated for scene ${sceneIndex + 1}`} className="w-40 h-40 object-cover rounded-md" />
                                        ) : imageState?.loading ? (
-                                           <div className="w-40 h-40 bg-gray-700 rounded-md flex items-center justify-center"><Spinner /></div>
+                                           <div className="w-40 h-40 bg-secondary rounded-md flex items-center justify-center"><Spinner /></div>
                                        ) : (
-                                           <div className="w-40 h-40 bg-gray-700 rounded-md flex items-center justify-center text-center text-xs text-gray-400 p-2">No image generated</div>
+                                           <div className="w-40 h-40 bg-secondary rounded-md flex items-center justify-center text-center text-xs text-muted-foreground p-2">No image generated</div>
                                        )}
                                         <button
                                             onClick={() => handleGenerateImage(scene.visual, 'scene', scriptIndex, sceneIndex)}
                                             disabled={imageState?.loading}
-                                            className="mt-2 w-full text-sm px-3 py-1.5 bg-blue-600 hover:bg-blue-700 rounded-md transition-colors disabled:bg-gray-500"
+                                            className="mt-2 w-full text-sm px-3 py-1.5 bg-primary hover:bg-primary/90 rounded-md transition-colors disabled:bg-muted"
                                         >
                                             {imageState?.loading ? 'Generating...' : 'Generate Image'}
                                         </button>
-                                        {imageState?.error && <p className="text-xs text-red-400 mt-1">{imageState.error}</p>}
+                                        {imageState?.error && <p className="text-xs text-destructive mt-1">{imageState.error}</p>}
                                     </div>
                                 </div>
                             )})}
@@ -298,10 +298,10 @@ export const ContentModal: React.FC<ContentModalProps> = ({ contentItem, onClose
         return (
             <div>
                  <div className="flex justify-between items-center mb-4">
-                    <h3 className="text-2xl font-bold text-gray-200">Image Generation Prompts</h3>
+                    <h3 className="text-2xl font-bold text-foreground">Image Generation Prompts</h3>
                     <button
                         onClick={handleGenerateAllImages}
-                        className="px-4 py-2 bg-green-600 hover:bg-green-700 rounded-md font-semibold text-sm"
+                        className="px-4 py-2 bg-success hover:bg-success/90 rounded-md font-semibold text-sm"
                     >
                         Generate All
                     </button>
@@ -312,27 +312,27 @@ export const ContentModal: React.FC<ContentModalProps> = ({ contentItem, onClose
                         const imageState = imageStates[stateKey];
                         const generatedImage = contentItem.generatedImages?.[prompt];
                         return (
-                            <div key={index} className="p-4 bg-gray-800 rounded-lg grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                            <div key={index} className="p-4 bg-card rounded-lg grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
                                 <div className="md:col-span-2">
-                                    <p className="font-semibold text-purple-400 mb-2">Prompt {index + 1}</p>
-                                    <p className="font-mono text-sm text-gray-300">{prompt}</p>
+                                    <p className="font-semibold text-accent mb-2">Prompt {index + 1}</p>
+                                    <p className="font-mono text-sm text-muted-foreground">{prompt}</p>
                                 </div>
                                 <div className="flex flex-col items-center justify-center">
                                     {generatedImage ? (
                                         <img src={generatedImage} alt={`Generated for prompt ${index + 1}`} className="w-40 h-40 object-cover rounded-md" />
                                     ) : imageState?.loading ? (
-                                        <div className="w-40 h-40 bg-gray-700 rounded-md flex items-center justify-center"><Spinner /></div>
+                                        <div className="w-40 h-40 bg-secondary rounded-md flex items-center justify-center"><Spinner /></div>
                                     ) : (
-                                        <div className="w-40 h-40 bg-gray-700 rounded-md flex items-center justify-center text-center text-xs text-gray-400 p-2">Click to generate image</div>
+                                        <div className="w-40 h-40 bg-secondary rounded-md flex items-center justify-center text-center text-xs text-muted-foreground p-2">Click to generate image</div>
                                     )}
                                     <button
                                         onClick={() => handleGenerateImage(prompt, 'main')}
                                         disabled={imageState?.loading}
-                                        className="mt-2 w-full text-sm px-3 py-1.5 bg-blue-600 hover:bg-blue-700 rounded-md transition-colors disabled:bg-gray-500"
+                                        className="mt-2 w-full text-sm px-3 py-1.5 bg-primary hover:bg-primary/90 rounded-md transition-colors disabled:bg-muted"
                                     >
                                         {imageState?.loading ? 'Generating...' : 'Generate'}
                                     </button>
-                                    {imageState?.error && <p className="text-xs text-red-400 mt-1">{imageState.error}</p>}
+                                    {imageState?.error && <p className="text-xs text-destructive mt-1">{imageState.error}</p>}
                                 </div>
                             </div>
                         )
@@ -343,17 +343,17 @@ export const ContentModal: React.FC<ContentModalProps> = ({ contentItem, onClose
       case 'Naver':
         return (
           <div>
-            <h3 className="text-2xl font-bold mb-4 text-gray-200">Naver 지식iN Q&A 세트</h3>
+            <h3 className="text-2xl font-bold mb-4 text-foreground">Naver 지식iN Q&A 세트</h3>
             <div className="space-y-6">
               {contentItem.naverKnowledgeSets.map((set, index) => (
-                <div key={index} className="p-4 bg-gray-800 rounded-lg">
+                <div key={index} className="p-4 bg-card rounded-lg">
                   <div className="mb-3">
-                    <p className="text-sm font-semibold text-green-400 mb-1">질문 (Question) #{index + 1}</p>
+                    <p className="text-sm font-semibold text-success mb-1">질문 (Question) #{index + 1}</p>
                     <p className="text-lg font-medium">{set.question}</p>
                   </div>
                    <div>
-                    <p className="text-sm font-semibold text-blue-400 mb-1">답변 (Answer)</p>
-                    <p className="whitespace-pre-wrap text-gray-300">{set.answer}</p>
+                    <p className="text-sm font-semibold text-primary mb-1">답변 (Answer)</p>
+                    <p className="whitespace-pre-wrap text-muted-foreground">{set.answer}</p>
                   </div>
                 </div>
               ))}
@@ -367,17 +367,17 @@ export const ContentModal: React.FC<ContentModalProps> = ({ contentItem, onClose
 
   return (
     <div className="fixed inset-0 bg-black/70 z-30 flex items-center justify-center p-4" onClick={onClose}>
-      <div className="bg-gray-900 border border-gray-700 rounded-xl shadow-2xl w-full max-w-5xl h-[90vh] flex flex-col" onClick={e => e.stopPropagation()}>
-        <header className="flex items-center justify-between p-4 border-b border-gray-700">
+      <div className="bg-card border border-border rounded-xl shadow-2xl w-full max-w-5xl h-[90vh] flex flex-col" onClick={e => e.stopPropagation()}>
+        <header className="flex items-center justify-between p-4 border-b border-border">
           <h2 className="text-xl font-bold truncate pr-4" title={contentItem.topic}>{contentItem.topic}</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">
+          <button onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </header>
 
-        <nav className="p-2 border-b border-gray-700 flex space-x-1 sm:space-x-2 flex-wrap">
+        <nav className="p-2 border-b border-border flex space-x-1 sm:space-x-2 flex-wrap">
             <TabButton active={activeTab === 'Blog'} onClick={() => setActiveTab('Blog')}>Blog Post</TabButton>
             <TabButton active={activeTab === 'Publishing'} onClick={() => setActiveTab('Publishing')}>Publishing</TabButton>
             <TabButton active={activeTab === 'Social'} onClick={() => setActiveTab('Social')}>Social Media</TabButton>
