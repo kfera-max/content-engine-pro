@@ -31,7 +31,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const body = window.document.body;
     body.classList.remove(...ALL_THEMES);
     body.classList.add(newTheme);
-    console.log('Theme changed to:', newTheme, 'Body classes:', body.className);
     
     // Then, update the React state, which will persist to localStorage via the hook.
     _setTheme(newTheme);
