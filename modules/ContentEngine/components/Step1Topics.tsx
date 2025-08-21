@@ -126,21 +126,26 @@ const Step1Topics: React.FC<Step1TopicsProps> = ({ topic, setTopic, onTopicSelec
       <h3 className="text-xl font-bold text-center mb-4">Step 1: Choose or Enter a Topic</h3>
       
       <form onSubmit={(e) => { e.preventDefault(); if (topic) onManualSubmit(); }} className="flex gap-2 max-w-2xl mx-auto mb-10">
-        <input 
-          id="topic-manual" 
-          type="text" 
-          value={topic} 
-          onChange={(e) => setTopic(e.target.value)} 
-          placeholder="e.g., '최신 SEO 트렌드'" 
-          className="flex-grow bg-gray-700 border border-gray-600 rounded-md px-4 py-2 text-white placeholder-gray-500 focus:ring-2 focus:ring-blue-500" 
-        />
-        <button 
-          type="submit" 
-          disabled={!topic} 
-          className="px-4 py-2 bg-blue-600 rounded-md text-white font-semibold hover:bg-blue-700 disabled:bg-gray-500"
-        >
-          Next
-        </button>
+        <div className="flex-grow">
+          <label htmlFor="topic-manual" className="field-label">Topic</label>
+          <input 
+            id="topic-manual" 
+            type="text" 
+            value={topic} 
+            onChange={(e) => setTopic(e.target.value)} 
+            placeholder="e.g., '최신 SEO 트렌드'" 
+            className="field" 
+          />
+        </div>
+        <div className="flex items-end">
+          <button 
+            type="submit" 
+            disabled={!topic} 
+            className="btn btn-primary disabled:opacity-50"
+          >
+            Next
+          </button>
+        </div>
       </form>
 
       <div className="max-w-4xl mx-auto">
