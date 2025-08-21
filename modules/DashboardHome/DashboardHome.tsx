@@ -68,35 +68,28 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-br from-blue-900/20 via-gray-900/40 to-purple-900/20 backdrop-blur-sm px-10 py-16 mb-16">
-        <div className="relative z-10 max-w-4xl">
-          <h1 className="text-4xl sm:text-5xl font-bold text-white leading-tight tracking-tight mb-6" style={{fontFamily: "'Inter', 'Pretendard', system-ui, sans-serif"}}>
+      <section className="bg-white rounded-2xl shadow-sm border border-gray-200 px-8 py-12 mb-12">
+        <div className="max-w-4xl mx-auto text-center">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight mb-4" style={{fontFamily: "'Inter', 'Pretendard', system-ui, sans-serif"}}>
             Ship smarter with AI.
           </h1>
-          <p className="text-lg sm:text-xl text-gray-200 max-w-2xl mb-8 leading-relaxed">
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-8 leading-relaxed">
             Generate content, analyze media, and launch faster with a unified, opinionated toolkit.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 mb-8">
-            <a href="#" className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-all duration-200 hover:shadow-lg">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
+            <a href="#" className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors">
               Get Started
             </a>
-            <a href="#" className="inline-flex items-center justify-center px-8 py-4 rounded-xl border-2 border-white/20 text-white hover:bg-white/10 transition-all duration-200">
+            <a href="#" className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors">
               View Demo
             </a>
           </div>
-          <div className="flex items-center gap-8 text-sm text-gray-300">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-400"></div>
-              <span>Trusted by teams</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-blue-400"></div>
-              <span>Faster setup, fewer clicks</span>
-            </div>
+          <div className="flex items-center justify-center gap-6 text-sm text-gray-500">
+            <span>Trusted by teams</span>
+            <div className="w-1 h-1 rounded-full bg-gray-400"/>
+            <span>Faster setup, fewer clicks</span>
           </div>
         </div>
-        <div className="absolute -right-32 -top-32 w-96 h-96 rounded-full bg-blue-500/20 blur-3xl"/>
-        <div className="absolute -left-32 -bottom-32 w-96 h-96 rounded-full bg-purple-500/20 blur-3xl"/>
       </section>
       
       {/* Trust Indicators */}
