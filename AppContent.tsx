@@ -87,18 +87,27 @@ const AppContent: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100">
+      {/* Skip link for accessibility */}
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      
       <CollapsibleSidebar 
         activeApp={activeApp}
         onAppChange={setActiveApp}
         onOpenSettings={() => setIsSettingsOpen(true)}
         onExpandedChange={(expanded) => setIsSidebarExpanded(expanded)}
       />
-      <main className={`transition-all duration-300 p-4 sm:p-6 lg:p-8 ${
-        isSidebarExpanded ? 'ml-64' : 'ml-16'
-      }`}>
+      <main 
+        id="main-content"
+        className={`transition-all duration-300 p-4 sm:p-6 lg:p-8 ${
+          isSidebarExpanded ? 'ml-64' : 'ml-16'
+        }`}
+        role="main"
+        tabIndex={-1}
+      >
         {renderActiveApp()}
       </main>
-      <Footer />
       {activeApp === 'content-engine' && selectedContent && (
         <ContentModal
           contentItem={selectedContent}
@@ -111,6 +120,7 @@ const AppContent: React.FC = () => {
           onClose={() => setIsSettingsOpen(false)}
         />
       )}
+      <Footer />
     </div>
   );
 };
