@@ -33,7 +33,11 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileSidebar, isSidebar
                 {isSidebarCollapsed ? <ChevronRightIcon className="h-6 w-6" /> : <ChevronLeftIcon className="h-6 w-6" />}
             </button>
         </div>
-        {/* User info has been moved to the Sidebar component */}
+        
+        {/* Theme Selector */}
+        <div className="flex items-center">
+            <ThemeSelector />
+        </div>
     </header>
   );
 };
