@@ -35,7 +35,6 @@ export const ThemeSelector: React.FC = () => {
           </option>
         ))}
       </select>
-      </div>
     </div>
   );
 };
