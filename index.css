@@ -10,7 +10,7 @@
     --brand-accent: #A3E635;
   }
   body { 
-    @apply bg-[color:var(--brand-bg)] text-white;
+    @apply bg-gray-900 text-white;
     font-family: 'SUIT', 'Noto Sans KR', system-ui, sans-serif;
   }
   h1,h2,h3,h4,h5,h6 { 
@@ -19,7 +19,7 @@
   
   /* Accessibility improvements */
   *:focus-visible {
-    @apply outline-none ring-2 ring-brand-primary ring-offset-2 ring-offset-brand-bg;
+    @apply outline-none ring-2 ring-blue-500 ring-offset-2 ring-offset-gray-900;
   }
   
   /* Reduced motion support */
@@ -41,21 +41,21 @@
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg;
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900;
   }
-  .btn-primary { @apply bg-brand-primary text-white hover:bg-blue-600; }
-  .btn-outline { @apply border border-brand-primary text-brand-primary hover:bg-slate-800/60; }
-  .btn-ghost { @apply text-gray-300 hover:bg-slate-800/60; }
+  .btn-primary { @apply bg-blue-600 text-white hover:bg-blue-700; }
+  .btn-outline { @apply border border-blue-600 text-blue-600 hover:bg-gray-800; }
+  .btn-ghost { @apply text-gray-300 hover:bg-gray-800; }
 
   .field {
-    @apply w-full rounded-xl bg-slate-800/60 border border-slate-700/80 px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg;
+    @apply w-full rounded-xl bg-gray-800 border border-gray-700 px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900;
   }
   .field-label { @apply block text-sm text-gray-300 mb-1; }
   .field-help { @apply mt-1 text-xs text-gray-400; }
   
   /* Skip link for keyboard navigation */
   .skip-link {
-    @apply absolute -top-10 left-6 bg-brand-primary text-white px-4 py-2 rounded-md z-50 focus:top-6;
+    @apply absolute -top-10 left-6 bg-blue-600 text-white px-4 py-2 rounded-md z-50 focus:top-6;
   }
   
   /* Screen reader only text */
