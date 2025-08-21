@@ -42,22 +42,40 @@ export class SupabaseService {
     try {
       const supabase = await createSupabaseClient();
       
-      // 사용자 프롬프트 + 시스템 기본 프롬프트
-      const { data, error } = await supabase
-        .from('prompts')
-        .select('*')
-        .or(`user_id.eq.${userId},is_default.eq.true`)
-        .order('created_at', { ascending: false });
+      // 복잡한 or 쿼리를 분리하여 minification 문제 해결
+      const [userPromptsResponse, defaultPromptsResponse] = await Promise.all([
+        supabase
+          .from('prompts')
+          .select('*')
+          .eq('user_id', userId)
+          .order('created_at', { ascending: false }),
+        supabase
+          .from('prompts')
+          .select('*')
+          .eq('is_default', true)
+          .order('created_at', { ascending: false })
+      ]);
 
-      if (error) throw error;
+      if (userPromptsResponse.error) throw userPromptsResponse.error;
+      if (defaultPromptsResponse.error) throw defaultPromptsResponse.error;
 
-      return (data || []).map(p => ({
-        id: p.id,
-        name: p.name,
-        description: p.description,
-        promptText: p.prompt_text,
-        category: p.category as PromptCategory
-      }));
+      // 중복 제거 및 병합
+      const promptMap = new Map();
+      const allPrompts = [...(defaultPromptsResponse.data || []), ...(userPromptsResponse.data || [])];
+      
+      allPrompts.forEach(p => {
+        if (!promptMap.has(p.id)) {
+          promptMap.set(p.id, {
+            id: p.id,
+            name: p.name,
+            description: p.description,
+            promptText: p.prompt_text,
+            category: p.category as PromptCategory
+          });
+        }
+      });
+
+      return Array.from(promptMap.values());
     } catch (error) {
       console.error('Failed to fetch prompts:', error);
       return [];
