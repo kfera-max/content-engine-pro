@@ -17,8 +17,15 @@ export default defineConfig(({ mode }) => {
         fs: {
           strict: false
         },
-        // headers 설정 제거 - Vite가 자동으로 올바른 MIME type 설정
-        host: true
+        host: true,
+        // MIME type 수정을 위한 미들웨어
+        middlewareMode: false,
+        // CORS 헤더 추가
+        cors: true,
+        // HMR 설정
+        hmr: {
+          overlay: true
+        }
       },
       build: {
         outDir: 'dist',
