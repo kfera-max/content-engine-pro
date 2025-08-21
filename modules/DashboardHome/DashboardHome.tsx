@@ -24,14 +24,14 @@ const DashboardCard: React.FC<{
 }> = ({ title, description, icon, onClick, color }) => (
   <button
     onClick={onClick}
-    className={`bg-gray-800 p-7 rounded-2xl border border-gray-700/70 hover:border-${color}-500/80 hover:bg-gray-800/60 transition-all transform hover:-translate-y-0.5 group flex flex-col items-start text-left h-full shadow-sm`}
+    className={`bg-gray-800 p-6 rounded-xl border border-gray-700/50 hover:border-${color}-500/60 hover:bg-gray-800/80 transition-all transform hover:-translate-y-1 group flex flex-col items-start text-left h-full shadow-sm`}
   >
-    <div className={`p-3.5 rounded-lg bg-${color}-500/10 border border-${color}-500/30 mb-5`}>
-      {React.isValidElement<React.SVGProps<SVGSVGElement>>(icon) && React.cloneElement(icon, { className: `h-9 w-9 text-${color}-400` })}
+    <div className={`p-2.5 rounded-lg bg-${color}-500/10 border border-${color}-500/20 mb-4`}>
+      {React.isValidElement<React.SVGProps<SVGSVGElement>>(icon) && React.cloneElement(icon, { className: `h-6 w-6 text-${color}-400` })}
     </div>
-    <h3 className="font-bold text-[1.25rem] text-white mb-2.5 leading-tight">{title}</h3>
-    <p className="text-gray-400 text-[0.93rem] leading-6 flex-grow">{description}</p>
-    <span className={`mt-5 text-sm font-semibold text-${color}-400 group-hover:underline`}>
+    <h3 className="font-semibold text-lg text-white mb-2 leading-tight">{title}</h3>
+    <p className="text-gray-400 text-sm leading-relaxed flex-grow">{description}</p>
+    <span className={`mt-4 text-xs font-medium text-${color}-400 group-hover:underline`}>
       Launch Tool →
     </span>
   </button>
