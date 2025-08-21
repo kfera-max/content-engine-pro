@@ -24,19 +24,16 @@ const DashboardCard: React.FC<{
 }> = ({ title, description, icon, onClick, color }) => (
   <button
     onClick={onClick}
-    className={`bg-white p-6 rounded-xl border border-gray-200 hover:border-${color}-300 hover:shadow-md transition-all duration-200 group flex flex-col items-start text-left h-full`}
+    className={`bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-${color}-500 hover:bg-gray-800/50 transition-all transform hover:-translate-y-1 group flex flex-col items-start text-left h-full`}
   >
-    <div className={`p-2.5 rounded-lg bg-${color}-50 mb-4 group-hover:bg-${color}-100 transition-colors`}>
-      {React.isValidElement<React.SVGProps<SVGSVGElement>>(icon) && React.cloneElement(icon, { className: `h-5 w-5 text-${color}-600` })}
+    <div className={`p-3 rounded-lg bg-${color}-500/10 border border-${color}-500/30 mb-4`}>
+      {React.isValidElement<React.SVGProps<SVGSVGElement>>(icon) && React.cloneElement(icon, { className: `h-8 w-8 text-${color}-400` })}
     </div>
-    <h3 className="font-semibold text-lg text-gray-900 mb-2 leading-tight">{title}</h3>
-    <p className="text-gray-600 text-sm leading-relaxed flex-grow mb-3">{description}</p>
-    <div className={`flex items-center text-xs font-medium text-${color}-600 group-hover:text-${color}-700 transition-colors`}>
-      <span>Launch Tool</span>
-      <svg className="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-      </svg>
-    </div>
+    <h3 className="font-bold text-xl text-white mb-2">{title}</h3>
+    <p className="text-gray-400 text-sm flex-grow">{description}</p>
+    <span className={`mt-4 text-sm font-semibold text-${color}-400 group-hover:underline`}>
+      Launch Tool →
+    </span>
   </button>
 );
 
@@ -67,62 +64,11 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
 
   return (
     <div>
-      {/* Hero Section */}
-      <section className="bg-white rounded-2xl shadow-sm border border-gray-200 px-8 py-12 mb-12">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight mb-4" style={{fontFamily: "'Inter', 'Pretendard', system-ui, sans-serif"}}>
-            Ship smarter with AI.
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-8 leading-relaxed">
-            Generate content, analyze media, and launch faster with a unified, opinionated toolkit.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
-            <a href="#" className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors">
-              Get Started
-            </a>
-            <a href="#" className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors">
-              View Demo
-            </a>
-          </div>
-          <div className="flex items-center justify-center gap-6 text-sm text-gray-500">
-            <span>Trusted by teams</span>
-            <div className="w-1 h-1 rounded-full bg-gray-400"/>
-            <span>Faster setup, fewer clicks</span>
-          </div>
-        </div>
-      </section>
-      
-      {/* Trust Indicators */}
-      <section className="mb-12">
-        <div className="text-center mb-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-2">Trusted by teams worldwide</h2>
-          <p className="text-gray-600">Join thousands of creators and marketers</p>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="text-center p-4 bg-white rounded-lg border border-gray-200">
-            <div className="text-2xl font-bold text-blue-600 mb-1">10K+</div>
-            <div className="text-sm text-gray-600">Active users</div>
-          </div>
-          <div className="text-center p-4 bg-white rounded-lg border border-gray-200">
-            <div className="text-2xl font-bold text-blue-600 mb-1">50K+</div>
-            <div className="text-sm text-gray-600">Content pieces</div>
-          </div>
-          <div className="text-center p-4 bg-white rounded-lg border border-gray-200">
-            <div className="text-2xl font-bold text-blue-600 mb-1">99.9%</div>
-            <div className="text-sm text-gray-600">Uptime</div>
-          </div>
-          <div className="text-center p-4 bg-white rounded-lg border border-gray-200">
-            <div className="text-2xl font-bold text-blue-600 mb-1">24/7</div>
-            <div className="text-sm text-gray-600">Support</div>
-          </div>
-        </div>
-      </section>
-
       <div className="text-center mb-12">
-        <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">Welcome to AI Suite Pro</h2>
-        <p className="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
+        <h1 className="text-4xl font-extrabold text-white tracking-tight sm:text-5xl">Welcome to AI Suite Pro</h1>
+        <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-400">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {permittedModules.map(module => (
           <DashboardCard
             key={module.id}
@@ -134,144 +80,6 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
           />
         ))}
       </div>
-      
-      {/* Pricing Section */}
-      <section className="mt-16 mb-12">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">Simple, transparent pricing</h2>
-          <p className="text-gray-600">Start free, scale as you grow</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-          <div className="p-6 bg-white rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
-            <h3 className="text-lg font-semibold text-gray-900 mb-3">Starter</h3>
-            <div className="text-3xl font-bold text-gray-900 mb-4">$0<span className="text-sm font-normal text-gray-500">/month</span></div>
-            <ul className="space-y-2 text-sm text-gray-600 mb-6">
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                </svg>
-                10 content pieces/month
-              </li>
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                </svg>
-                Basic AI models
-              </li>
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                </svg>
-                Community support
-              </li>
-            </ul>
-            <button className="w-full btn btn-outline">Get Started</button>
-          </div>
-          <div className="p-6 bg-white rounded-xl border-2 border-blue-500 relative">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-blue-500 text-white text-xs rounded-full">Most Popular</div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-3">Pro</h3>
-            <div className="text-3xl font-bold text-gray-900 mb-4">$29<span className="text-sm font-normal text-gray-500">/month</span></div>
-            <ul className="space-y-2 text-sm text-gray-600 mb-6">
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                </svg>
-                Unlimited content
-              </li>
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                </svg>
-                Advanced AI models
-              </li>
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                </svg>
-                Priority support
-              </li>
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                </svg>
-                Custom prompts
-              </li>
-            </ul>
-            <button className="w-full btn btn-primary">Start Free Trial</button>
-          </div>
-          <div className="p-6 bg-white rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
-            <h3 className="text-lg font-semibold text-gray-900 mb-3">Enterprise</h3>
-            <div className="text-3xl font-bold text-gray-900 mb-4">Custom</div>
-            <ul className="space-y-2 text-sm text-gray-600 mb-6">
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                </svg>
-                Everything in Pro
-              </li>
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                </svg>
-                Dedicated support
-              </li>
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                </svg>
-                Custom integrations
-              </li>
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                </svg>
-                SLA guarantee
-              </li>
-            </ul>
-            <button className="w-full btn btn-outline">Contact Sales</button>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="mb-20">
-        <div className="text-center mb-12">
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">Frequently Asked Questions</h2>
-          <p className="text-gray-600">Everything you need to know</p>
-        </div>
-        <div className="max-w-3xl mx-auto space-y-3">
-          {[
-            {
-              q: "How does the AI content generation work?",
-              a: "Our AI analyzes your topic and creates comprehensive content packages including blog posts, social media content, and video scripts tailored to your brand voice."
-            },
-            {
-              q: "Can I customize the AI's writing style?",
-              a: "Yes, you can select from predefined styles or create custom prompts to match your brand's tone and voice perfectly."
-            },
-            {
-              q: "What platforms do you support for publishing?",
-              a: "We support WordPress, Notion, and direct API integrations. More platforms are being added regularly."
-            },
-            {
-              q: "Is my content safe and private?",
-              a: "Absolutely. We use enterprise-grade security and your content is never shared or used to train other models."
-            }
-          ].map((faq, i) => (
-            <details key={i} className="group border border-gray-200 rounded-lg bg-white hover:shadow-sm transition-shadow">
-              <summary className="px-4 py-3 cursor-pointer font-medium text-gray-900 hover:text-blue-600 transition-colors flex items-center justify-between">
-                <span>{faq.q}</span>
-                <svg className="w-4 h-4 transform group-open:rotate-180 transition-transform text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </summary>
-              <div className="px-4 pb-3 text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
     </div>
   );
 };

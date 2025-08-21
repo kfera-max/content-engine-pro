@@ -1,25 +1,221 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="AI Suite Pro - Generate content, analyze media, and launch faster with a unified, opinionated toolkit" />
-    <meta name="theme-color" content="#0B1220" />
-    <title>AI Suite Pro - Ship smarter with AI</title>
+    <title>Content Engine Pro</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=SUIT:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://apis.google.com/js/api.js"></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
       body {
-        font-family: 'SUIT', 'Noto Sans KR', sans-serif;
+        font-family: 'Inter', sans-serif;
+      }
+      /* Theme Definitions using CSS Variables */
+      :root, .theme-dark {
+        --background: #0f172a; /* slate-900 */
+        --foreground: #f8fafc; /* slate-50 */
+        --card: #1e293b; /* slate-800 */
+        --card-foreground: #f8fafc; /* slate-50 */
+        --popover: #020817; /* slate-950 */
+        --popover-foreground: #f8fafc; /* slate-50 */
+        --primary: #3b82f6; /* blue-500 */
+        --primary-foreground: #f8fafc; /* slate-50 */
+        --secondary: #334155; /* slate-700 */
+        --secondary-foreground: #f8fafc; /* slate-50 */
+        --muted: #334155; /* slate-700 */
+        --muted-foreground: #94a3b8; /* slate-400 */
+        --accent: #64748b; /* slate-500 */
+        --accent-foreground: #f8fafc; /* slate-50 */
+        --destructive: #ef4444; /* red-500 */
+        --destructive-foreground: #f8fafc; /* slate-50 */
+        --success: #22c55e; /* green-500 */
+        --success-foreground: #f8fafc; /* slate-50 */
+        --border: #334155; /* slate-700 */
+        --input: #475569; /* slate-600 */
+        --ring: #3b82f6; /* blue-500 */
+      }
+      .theme-light {
+        --background: #ffffff; /* white */
+        --foreground: #020817; /* slate-950 */
+        --card: #f8fafc; /* slate-50 */
+        --card-foreground: #020817; /* slate-950 */
+        --popover: #ffffff; /* white */
+        --popover-foreground: #020817; /* slate-950 */
+        --primary: #2563eb; /* blue-600 */
+        --primary-foreground: #f8fafc; /* slate-50 */
+        --secondary: #f1f5f9; /* slate-100 */
+        --secondary-foreground: #0f172a; /* slate-900 */
+        --muted: #f1f5f9; /* slate-100 */
+        --muted-foreground: #64748b; /* slate-500 */
+        --accent: #f1f5f9; /* slate-100 */
+        --accent-foreground: #0f172a; /* slate-900 */
+        --destructive: #dc2626; /* red-600 */
+        --destructive-foreground: #f8fafc; /* slate-50 */
+        --success: #16a34a; /* green-600 */
+        --success-foreground: #f8fafc; /* slate-50 */
+        --border: #e2e8f0; /* slate-200 */
+        --input: #e2e8f0; /* slate-200 */
+        --ring: #2563eb; /* blue-700 */
+      }
+      .theme-matrix {
+        --background: #000000;
+        --foreground: #00ff41;
+        --card: #0a0a0a;
+        --card-foreground: #00ff41;
+        --popover: #050505;
+        --popover-foreground: #00ff41;
+        --primary: #00ff41;
+        --primary-foreground: #000000;
+        --secondary: #002b00;
+        --secondary-foreground: #00ff41;
+        --muted: #002b00;
+        --muted-foreground: #008f00;
+        --accent: #005200;
+        --accent-foreground: #00ff41;
+        --destructive: #ff0000;
+        --destructive-foreground: #000000;
+        --success: #00ff41;
+        --success-foreground: #000000;
+        --border: #003b00;
+        --input: #001a00;
+        --ring: #00ff41;
+      }
+      .theme-solarized {
+        --background: #002b36;
+        --foreground: #eee8d5; /* Increased contrast */
+        --card: #073642;
+        --card-foreground: #eee8d5; /* Increased contrast */
+        --popover: #001f27;
+        --popover-foreground: #eee8d5; /* Increased contrast */
+        --primary: #268bd2;
+        --primary-foreground: #ffffff;
+        --secondary: #586e75;
+        --secondary-foreground: #ffffff; /* Kept original high-contrast white */
+        --muted: #586e75;
+        --muted-foreground: #839496; /* Increased contrast */
+        --accent: #6c71c4;
+        --accent-foreground: #ffffff;
+        --destructive: #dc322f;
+        --destructive-foreground: #ffffff;
+        --success: #859900;
+        --success-foreground: #ffffff;
+        --border: #586e75;
+        --input: #003a49;
+        --ring: #268bd2;
+      }
+      .theme-nord {
+        --background: #2e3440;
+        --foreground: #d8dee9;
+        --card: #3b4252;
+        --card-foreground: #eceff4;
+        --popover: #292e39;
+        --popover-foreground: #eceff4;
+        --primary: #88c0d0;
+        --primary-foreground: #2e3440;
+        --secondary: #434c5e;
+        --secondary-foreground: #d8dee9;
+        --muted: #434c5e;
+        --muted-foreground: #a3be8c;
+        --accent: #5e81ac;
+        --accent-foreground: #eceff4;
+        --destructive: #bf616a;
+        --destructive-foreground: #eceff4;
+        --success: #a3be8c;
+        --success-foreground: #2e3440;
+        --border: #4c566a;
+        --input: #4c566a;
+        --ring: #88c0d0;
+      }
+      .theme-rose-pine {
+        --background: #191724;
+        --foreground: #e0def4;
+        --card: #1f1d2e;
+        --card-foreground: #e0def4;
+        --popover: #171522;
+        --popover-foreground: #e0def4;
+        --primary: #eb6f92;
+        --primary-foreground: #191724;
+        --secondary: #3e3d56;
+        --secondary-foreground: #e0def4;
+        --muted: #26233a;
+        --muted-foreground: #908caa;
+        --accent: #c4a7e7;
+        --accent-foreground: #191724;
+        --destructive: #eb6f92;
+        --destructive-foreground: #191724;
+        --success: #31748f;
+        --success-foreground: #e0def4;
+        --border: #444165;
+        --input: #2a273f;
+        --ring: #eb6f92;
       }
     </style>
-  </head>
-  <body class="bg-[color:var(--bg,#__)] text-white" style="--bg:#0B1220">
-    <div id="root" role="application" aria-label="AI Suite Pro Application"></div>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              border: 'var(--border)',
+              input: 'var(--input)',
+              ring: 'var(--ring)',
+              background: 'var(--background)',
+              foreground: 'var(--foreground)',
+              primary: {
+                DEFAULT: 'var(--primary)',
+                foreground: 'var(--primary-foreground)',
+              },
+              secondary: {
+                DEFAULT: 'var(--secondary)',
+                foreground: 'var(--secondary-foreground)',
+              },
+              destructive: {
+                DEFAULT: 'var(--destructive)',
+                foreground: 'var(--destructive-foreground)',
+              },
+              success: {
+                DEFAULT: 'var(--success)',
+                foreground: 'var(--success-foreground)',
+              },
+              muted: {
+                DEFAULT: 'var(--muted)',
+                foreground: 'var(--muted-foreground)',
+              },
+              accent: {
+                DEFAULT: 'var(--accent)',
+                foreground: 'var(--accent-foreground)',
+              },
+              popover: {
+                DEFAULT: 'var(--popover)',
+                foreground: 'var(--popover-foreground)',
+              },
+              card: {
+                DEFAULT: 'var(--card)',
+                foreground: 'var(--card-foreground)',
+              },
+            },
+          },
+        },
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react": "https://esm.sh/react@^19.1.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.14.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>
 </html>

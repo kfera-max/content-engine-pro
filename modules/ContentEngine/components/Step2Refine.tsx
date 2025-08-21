@@ -28,22 +28,22 @@ const Step2Refine: React.FC<Step2RefineProps> = ({
       <p className="text-center text-gray-400 mb-4">Topic: <span className="font-semibold text-white">{topic}</span></p>
       <div className="space-y-4 max-w-lg mx-auto">
         <div>
-          <label htmlFor="style" className="field-label">Writing Style (for Blog)</label>
+          <label htmlFor="style" className="block text-sm font-medium text-gray-400 mb-1">Writing Style (for Blog)</label>
           <select id="style" value={selectedPromptId} onChange={(e) => setSelectedPromptId(e.target.value)}
-            className="field">
+            className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 text-white focus:ring-2 focus:ring-blue-500">
             {blogPrompts.map((prompt) => (<option key={prompt.id} value={prompt.id}>{prompt.description}</option>))}
           </select>
         </div>
         <div>
-          <label htmlFor="keywords" className="field-label">Optional Keywords</label>
+          <label htmlFor="keywords" className="block text-sm font-medium text-gray-400 mb-1">Optional Keywords</label>
           <input id="keywords" type="text" value={keywords} onChange={(e) => setKeywords(e.target.value)}
             placeholder="e.g., 'LSI 키워드', '검색 의도'"
-            className="field"
+            className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 text-white placeholder-gray-500 focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <div className="flex justify-between pt-4">
-          <button onClick={onBack} className="btn btn-ghost">Back</button>
-          <button onClick={onNext} className="btn btn-primary inline-flex items-center">
+          <button onClick={onBack} className="px-4 py-2 bg-gray-600 rounded-md hover:bg-gray-500">Back</button>
+          <button onClick={onNext} className="px-6 py-2 bg-blue-600 rounded-md hover:bg-blue-700 inline-flex items-center">
              {enableScheduling ? 'Next' : (
                  <>
                      <PlusIcon className="-ml-1 mr-2 h-5 w-5" />

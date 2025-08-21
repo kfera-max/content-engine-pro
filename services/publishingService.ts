@@ -25,29 +25,42 @@ const publishToWordPress = async (
     content: ContentItem,
     account: WordPressAccount
 ): Promise<string> => {
-    // Use backend proxy for WordPress publish to avoid CORS and credential exposure
+    const apiUrl = `${account.websiteUrl.replace(/\/$/, '')}/wp-json/wp/v2/posts`;
+    const credentials = btoa(`${account.username}:${account.appPassword}`);
+    
+    const body = {
+        title: content.wpPostTitle,
+        content: content.wpContentHTML,
+        status: 'publish',
+        slug: content.wpSlug,
+        excerpt: content.wpExcerpt,
+        // Note: Categories & tags by name is not standard.
+        // It often requires a separate lookup to get IDs or a plugin.
+        // For simplicity, we are omitting them from the direct API call to prevent errors.
+    };
+
     try {
-        const response = await fetch('/api/wordpress/publish', {
+        const response = await fetch(apiUrl, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ content, account })
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Basic ${credentials}`,
+            },
+            body: JSON.stringify(body),
         });
 
         if (!response.ok) {
-            let errorMessage = `WordPress publish failed (${response.status})`;
-            try {
-                const errorData = await response.json();
-                errorMessage = errorData.error || errorMessage;
-            } catch {}
-            throw new Error(errorMessage);
+            const errorData = await response.json();
+            throw new Error(`WordPress API Error (${response.status}): ${errorData.message || 'Failed to publish'}`);
         }
 
-        const data = await response.json();
-        return data.url as string;
+        const responseData = await response.json();
+        return responseData.link; // The URL of the newly created post
     } catch (error) {
         const errorMessage = error instanceof Error ? error.message : 'Unknown network error';
-        logService.log(LogLevel.ERROR, `Failed to publish to WordPress via proxy: ${errorMessage}`);
-        throw new Error(`Failed to publish to WordPress. Details: ${errorMessage}`);
+        logService.log(LogLevel.ERROR, `Failed to publish to WordPress: ${errorMessage}`);
+        // Re-throw to be caught by the caller UI
+        throw new Error(`Failed to publish to WordPress. Check credentials and URL. Details: ${errorMessage}`);
     }
 };
 

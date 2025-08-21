@@ -10,6 +10,7 @@ import AdminStatsTab from './SettingsModal/tabs/AdminStatsTab';
 import UserManagementTab from './SettingsModal/tabs/UserManagementTab';
 import AdminLogsTab from './SettingsModal/tabs/AdminLogsTab';
 import BackupRestoreTab from './SettingsModal/tabs/BackupRestoreTab';
+import ThemeTab from './SettingsModal/tabs/ThemeTab';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -18,6 +19,7 @@ interface SettingsModalProps {
 
 export type Tab = 
   'user' | 
+  'theme' |
   'scheduling' | 
   'systemSettings' | 
   'promptManagement' | 
@@ -45,6 +47,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
   const renderActiveTab = () => {
     switch (activeTab) {
       case 'user': return <UserTab />;
+      case 'theme': return <ThemeTab />;
       case 'scheduling': return <SchedulingTab />;
       case 'systemSettings': return isSuperAdmin ? <SystemSettingsTab /> : null;
       case 'promptManagement': return isSuperAdmin ? <PromptManagementTab /> : null;
@@ -56,41 +59,50 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
       default: return null;
     }
   };
+  
+  const getTabClassName = (tabName: Tab) => {
+    return `text-left p-2 rounded-md transition text-sm w-full ${
+      activeTab === tabName 
+        ? 'bg-primary text-primary-foreground font-semibold shadow-md' 
+        : 'text-secondary-foreground/80 hover:bg-white/10 hover:text-secondary-foreground'
+    }`;
+  };
 
   return (
     <div className="fixed inset-0 bg-black/80 z-40 flex items-center justify-center p-4" onClick={onClose}>
-      <div className="bg-gray-900 border border-gray-700 rounded-xl shadow-2xl w-full max-w-6xl h-[90vh] flex flex-col" onClick={e => e.stopPropagation()}>
-        <header className="flex items-center justify-between p-4 border-b border-gray-700">
-          <h2 className="text-xl font-bold">Settings & Admin Panel</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">
+      <div className="bg-card border border-border rounded-xl shadow-2xl w-full max-w-6xl h-[90vh] flex flex-col" onClick={e => e.stopPropagation()}>
+        <header className="flex items-center justify-between p-4 border-b border-border">
+          <h2 className="text-xl font-bold text-foreground">Settings & Admin Panel</h2>
+          <button onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
         </header>
 
         <div className="flex-1 flex overflow-hidden">
-          <aside className="w-64 border-r border-gray-700 p-4 overflow-y-auto">
-            <h3 className="text-xs font-semibold uppercase text-gray-500 mb-2">User</h3>
+          <aside className="w-64 border-r border-border p-4 overflow-y-auto bg-secondary text-secondary-foreground">
+            <h3 className="text-xs font-semibold uppercase text-secondary-foreground/60 mb-2 px-2">User</h3>
             <nav className="flex flex-col space-y-1 mb-6">
-                <button onClick={() => setActiveTab('user')} className={`text-left p-2 rounded-md transition text-sm ${activeTab === 'user' ? 'bg-blue-600 font-semibold' : 'hover:bg-gray-700'}`}>General & Platforms</button>
-                <button onClick={() => setActiveTab('scheduling')} className={`text-left p-2 rounded-md transition text-sm ${activeTab === 'scheduling' ? 'bg-blue-600 font-semibold' : 'hover:bg-gray-700'}`}>Scheduling</button>
+                <button onClick={() => setActiveTab('user')} className={getTabClassName('user')}>General & Platforms</button>
+                <button onClick={() => setActiveTab('theme')} className={getTabClassName('theme')}>Theme</button>
+                <button onClick={() => setActiveTab('scheduling')} className={getTabClassName('scheduling')}>Scheduling</button>
             </nav>
             {isAdmin && (
               <>
-                <h3 className="text-xs font-semibold uppercase text-gray-500 mb-2">Admin Panel</h3>
+                <h3 className="text-xs font-semibold uppercase text-secondary-foreground/60 mb-2 px-2">Admin Panel</h3>
                 <nav className="flex flex-col space-y-1">
-                    {isSuperAdmin && <button onClick={() => setActiveTab('systemSettings')} className={`text-left p-2 rounded-md transition text-sm ${activeTab === 'systemSettings' ? 'bg-yellow-600 font-semibold text-gray-900' : 'hover:bg-gray-700'}`}>System Settings</button>}
-                    {isSuperAdmin && <button onClick={() => setActiveTab('promptManagement')} className={`text-left p-2 rounded-md transition text-sm ${activeTab === 'promptManagement' ? 'bg-yellow-600 font-semibold text-gray-900' : 'hover:bg-gray-700'}`}>Prompt Management</button>}
-                    {isSuperAdmin && <button onClick={() => setActiveTab('aiConsultant')} className={`text-left p-2 rounded-md transition text-sm ${activeTab === 'aiConsultant' ? 'bg-yellow-600 font-semibold text-gray-900' : 'hover:bg-gray-700'}`}>AI Consultant</button>}
-                    {isSuperAdmin && <button onClick={() => setActiveTab('backupRestore')} className={`text-left p-2 rounded-md transition text-sm ${activeTab === 'backupRestore' ? 'bg-yellow-600 font-semibold text-gray-900' : 'hover:bg-gray-700'}`}>Backup & Restore</button>}
-                    <button onClick={() => setActiveTab('adminStats')} className={`text-left p-2 rounded-md transition text-sm ${activeTab === 'adminStats' ? 'bg-purple-600 font-semibold' : 'hover:bg-gray-700'}`}>System Statistics</button>
-                    <button onClick={() => setActiveTab('userManagement')} className={`text-left p-2 rounded-md transition text-sm ${activeTab === 'userManagement' ? 'bg-purple-600 font-semibold' : 'hover:bg-gray-700'}`}>User Management</button>
-                    <button onClick={() => setActiveTab('adminLogs')} className={`text-left p-2 rounded-md transition text-sm ${activeTab === 'adminLogs' ? 'bg-purple-600 font-semibold' : 'hover:bg-gray-700'}`}>Activity Log</button>
+                    {isSuperAdmin && <button onClick={() => setActiveTab('systemSettings')} className={getTabClassName('systemSettings')}>System Settings</button>}
+                    {isSuperAdmin && <button onClick={() => setActiveTab('promptManagement')} className={getTabClassName('promptManagement')}>Prompt Management</button>}
+                    {isSuperAdmin && <button onClick={() => setActiveTab('aiConsultant')} className={getTabClassName('aiConsultant')}>AI Consultant</button>}
+                    {isSuperAdmin && <button onClick={() => setActiveTab('backupRestore')} className={getTabClassName('backupRestore')}>Backup & Restore</button>}
+                    <button onClick={() => setActiveTab('adminStats')} className={getTabClassName('adminStats')}>System Statistics</button>
+                    <button onClick={() => setActiveTab('userManagement')} className={getTabClassName('userManagement')}>User Management</button>
+                    <button onClick={() => setActiveTab('adminLogs')} className={getTabClassName('adminLogs')}>Activity Log</button>
                 </nav>
               </>
             )}
           </aside>
 
-          <main className="flex-1 overflow-y-auto p-6">
+          <main className="flex-1 overflow-y-auto p-6 bg-background">
             {renderActiveTab()}
           </main>
         </div>

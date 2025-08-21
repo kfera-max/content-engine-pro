@@ -6,31 +6,15 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "server": "node server/index.js",
-    "start": "node server/index.js",
-    "dev:all": "concurrently -k -n server,web -c yellow,cyan \"npm:server\" \"npm:dev\""
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@google/genai": "^1.14.0",
-    "cors": "^2.8.5",
-    "dompurify": "^3.2.6",
-    "dotenv": "^17.2.1",
-    "express": "^5.1.0",
-    "mammoth": "^1.10.0",
-    "pdfjs-dist": "^5.4.54",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "xlsx": "^0.18.5",
-    "zod": "^4.0.17"
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "@google/genai": "^1.14.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
-    "autoprefixer": "^10.4.21",
-    "concurrently": "^9.0.0",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^3.4.17",
-    "terser": "^5.43.1",
     "typescript": "~5.8.2",
     "vite": "^6.2.0"
   }
