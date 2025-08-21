@@ -74,7 +74,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
 
   return (
     <div
-      className={`fixed left-0 top-0 h-full bg-gray-800 border-r border-gray-700 transition-all duration-300 z-40 flex flex-col ${
+      className={`fixed left-0 top-0 h-full bg-brand.surface border-r border-gray-700/70 transition-all duration-300 z-40 flex flex-col ${
         isExpanded ? 'w-64' : 'w-16'
       }`}
       onMouseEnter={() => {
@@ -102,7 +102,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
       </button>
 
       {/* Header */}
-      <div className="h-16 flex items-center justify-center border-b border-gray-700">
+      <div className="h-16 flex items-center justify-center border-b border-gray-700/70">
         {isExpanded ? (
           <div className="flex items-center gap-2 px-4">
             <div className="w-8 h-8 bg-gradient-to-tr from-blue-500 to-purple-600 rounded-lg flex items-center justify-center shadow-lg">
@@ -122,7 +122,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
       </div>
 
       {/* User Info */}
-      <div className={`border-b border-gray-700 ${isExpanded ? 'p-4' : 'p-2'}`}>
+      <div className={`border-b border-gray-700/70 ${isExpanded ? 'p-4' : 'p-2'}`}>
         {isExpanded ? (
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-gradient-to-tr from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
@@ -166,8 +166,8 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
             onClick={() => handleAppClick(app.id)}
             className={`w-full flex items-center gap-3 transition-colors relative group ${
               activeApp === app.id
-                ? 'bg-blue-600 text-white'
-                : 'text-gray-400 hover:bg-gray-700 hover:text-gray-100'
+                ? 'bg-brand.primary text-white'
+                : 'text-gray-300 hover:bg-gray-700/70 hover:text-gray-100'
             } ${isExpanded ? 'px-4 py-3' : 'px-3 py-3 justify-center'}`}
             title={!isExpanded ? app.name : undefined}
           >
@@ -180,14 +180,14 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
               </div>
             )}
             {activeApp === app.id && (
-              <div className="absolute left-0 top-0 bottom-0 w-1 bg-blue-400" />
+              <div className="absolute left-0 top-0 bottom-0 w-1 bg-blue-300" />
             )}
           </button>
         ))}
       </nav>
 
       {/* Bottom Actions */}
-      <div className="border-t border-gray-700 p-2">
+      <div className="border-t border-gray-700/70 p-2">
         <button
           onClick={onOpenSettings}
           className={`w-full flex items-center gap-3 text-gray-400 hover:bg-gray-700 hover:text-gray-100 rounded-lg transition-colors group ${
