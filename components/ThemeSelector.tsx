@@ -23,6 +23,16 @@ export const ThemeSelector: React.FC = () => {
 
   return (
     <div className="flex items-center gap-2">
+      <div 
+        style={{ 
+          width: '20px', 
+          height: '20px', 
+          backgroundColor: 'var(--primary)', 
+          borderRadius: '4px' 
+        }} 
+        title="Theme indicator"
+      />
+      <div className="flex items-center gap-2">
       <label htmlFor="theme-select" className="text-sm font-medium text-muted-foreground">
         Theme:
       </label>
