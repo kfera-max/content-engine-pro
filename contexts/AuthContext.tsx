@@ -26,6 +26,7 @@ interface AuthContextType {
   checkUserExists: (email: string) => Promise<boolean>;
   requestPasswordReset: (email: string) => Promise<void>;
   resetPassword: (email: string, code: string, newPassword: string) => Promise<void>;
+  registerUser: (email: string, name: string, password: string, tier: UserTier) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
