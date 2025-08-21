@@ -125,11 +125,11 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      <div className="text-center mb-8">
-        <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">Welcome to AI Suite Pro</h2>
-        <p className="text-gray-400 text-sm max-w-2xl mx-auto">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
+      <div className="text-center mb-12">
+        <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">Welcome to AI Suite Pro</h2>
+        <p className="text-gray-300 text-lg max-w-3xl mx-auto leading-relaxed">Your all-in-one platform for AI-powered productivity. Select a tool to get started.</p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {permittedModules.map(module => (
           <DashboardCard
             key={module.id}
