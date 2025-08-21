@@ -100,7 +100,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSettings, activeApp, onApp
             <h1 className="text-xl font-bold text-gray-100 tracking-tight group-hover:text-blue-300 transition-colors">AI Suite Pro</h1>
           </button>
           
-          <div className="hidden lg:flex items-center space-x-2 absolute left-1/2 -translate-x-1/2">
+          {/* 중앙 네비는 xl 이상에서만 노출해 겹침 인상 완화 */}
+          <div className="hidden xl:flex items-center space-x-2 absolute left-1/2 -translate-x-1/2">
              <NavButtons />
           </div>
 
