@@ -194,7 +194,7 @@ export const CollapsibleSidebar: React.FC<CollapsibleSidebarProps> = ({
         </button>
         <button
           onClick={logout}
-          className={`w-full flex items-center gap-3 text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg transition-colors group ${
+          className={`w-full flex items-center gap-3 text-gray-400 hover:bg-gray-700 hover:text-gray-100 rounded-lg transition-colors group ${
             isExpanded ? 'px-3 py-2' : 'p-2 justify-center'
           }`}
           title={!isExpanded ? 'Logout' : undefined}
