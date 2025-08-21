@@ -136,30 +136,30 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
       </div>
       
       {/* Pricing Section */}
-      <section className="mt-20 mb-16">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-white mb-4">Simple, transparent pricing</h2>
-          <p className="text-gray-300 text-lg">Start free, scale as you grow</p>
+      <section className="mt-16 mb-12">
+        <div className="text-center mb-8">
+          <h2 className="text-2xl font-bold text-gray-900 mb-3">Simple, transparent pricing</h2>
+          <p className="text-gray-600">Start free, scale as you grow</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          <div className="p-8 border border-white/10 rounded-3xl bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all duration-300">
-            <h3 className="text-xl font-semibold text-white mb-4">Starter</h3>
-            <div className="text-4xl font-bold text-white mb-6">$0<span className="text-lg font-normal text-gray-400">/month</span></div>
-            <ul className="space-y-3 text-sm text-gray-300 mb-8">
-              <li className="flex items-center gap-3">
-                <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <div className="p-6 bg-white rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
+            <h3 className="text-lg font-semibold text-gray-900 mb-3">Starter</h3>
+            <div className="text-3xl font-bold text-gray-900 mb-4">$0<span className="text-sm font-normal text-gray-500">/month</span></div>
+            <ul className="space-y-2 text-sm text-gray-600 mb-6">
+              <li className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
                 10 content pieces/month
               </li>
-              <li className="flex items-center gap-3">
-                <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+              <li className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
                 Basic AI models
               </li>
-              <li className="flex items-center gap-3">
-                <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+              <li className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
                 Community support
@@ -167,31 +167,31 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
             </ul>
             <button className="w-full btn btn-outline">Get Started</button>
           </div>
-          <div className="p-8 border border-blue-500/50 rounded-3xl bg-blue-500/10 backdrop-blur-sm relative transform scale-105 hover:scale-110 transition-all duration-300">
-            <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-blue-600 text-white text-sm rounded-full font-medium">Most Popular</div>
-            <h3 className="text-xl font-semibold text-white mb-4">Pro</h3>
-            <div className="text-4xl font-bold text-white mb-6">$29<span className="text-lg font-normal text-gray-400">/month</span></div>
-            <ul className="space-y-3 text-sm text-gray-300 mb-8">
-              <li className="flex items-center gap-3">
-                <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+          <div className="p-6 bg-white rounded-xl border-2 border-blue-500 relative">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-blue-500 text-white text-xs rounded-full">Most Popular</div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-3">Pro</h3>
+            <div className="text-3xl font-bold text-gray-900 mb-4">$29<span className="text-sm font-normal text-gray-500">/month</span></div>
+            <ul className="space-y-2 text-sm text-gray-600 mb-6">
+              <li className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
                 Unlimited content
               </li>
-              <li className="flex items-center gap-3">
-                <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+              <li className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
                 Advanced AI models
               </li>
-              <li className="flex items-center gap-3">
-                <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+              <li className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
                 Priority support
               </li>
-              <li className="flex items-center gap-3">
-                <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+              <li className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
                 Custom prompts
@@ -199,30 +199,30 @@ const DashboardHome: React.FC<DashboardHomeProps> = ({ onNavigate }) => {
             </ul>
             <button className="w-full btn btn-primary">Start Free Trial</button>
           </div>
-          <div className="p-8 border border-white/10 rounded-3xl bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all duration-300">
-            <h3 className="text-xl font-semibold text-white mb-4">Enterprise</h3>
-            <div className="text-4xl font-bold text-white mb-6">Custom</div>
-            <ul className="space-y-3 text-sm text-gray-300 mb-8">
-              <li className="flex items-center gap-3">
-                <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+          <div className="p-6 bg-white rounded-xl border border-gray-200 hover:shadow-md transition-shadow">
+            <h3 className="text-lg font-semibold text-gray-900 mb-3">Enterprise</h3>
+            <div className="text-3xl font-bold text-gray-900 mb-4">Custom</div>
+            <ul className="space-y-2 text-sm text-gray-600 mb-6">
+              <li className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
                 Everything in Pro
               </li>
-              <li className="flex items-center gap-3">
-                <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+              <li className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
                 Dedicated support
               </li>
-              <li className="flex items-center gap-3">
-                <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+              <li className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
                 Custom integrations
               </li>
-              <li className="flex items-center gap-3">
-                <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+              <li className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
                 SLA guarantee
