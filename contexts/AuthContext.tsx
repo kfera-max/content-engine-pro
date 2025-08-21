@@ -79,10 +79,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
 
   const login = async (email: string, password: string, rememberMe: boolean): Promise<void> => {
-    return new Promise((resolve, reject) => {
+    return new Promise(async (resolve, reject) => {
         const user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
 
         if (user && user.password === password) {
+            // Check IP access
+            const ipCheck = await checkIpAccess(user.tier);
+            logIpAccess(email, ipCheck.ip, ipCheck.allowed, user.tier);
+            
+            if (!ipCheck.allowed) {
+                logService.log(LogLevel.WARN, `Login denied due to IP restriction for ${email} from ${ipCheck.ip}`, { userId: user.id });
+                reject(new Error(`Access denied from your IP address (${ipCheck.ip}). Please contact administrator.`));
+                return;
+            }
+            
             if (rememberMe) {
                 localStorage.setItem('cep-user-v2', JSON.stringify(user));
                 sessionStorage.removeItem('cep-user-v2-session');
@@ -91,7 +101,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 localStorage.removeItem('cep-user-v2');
             }
             setCurrentUser(user);
-            logService.log(LogLevel.INFO, 'User logged in.', { userId: user.id });
+            logService.log(LogLevel.INFO, `User logged in from IP ${ipCheck.ip}.`, { userId: user.id });
             resolve();
         } else {
             logService.log(LogLevel.WARN, `Failed login attempt for email: ${email}.`);
