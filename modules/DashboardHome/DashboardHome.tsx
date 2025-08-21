@@ -24,16 +24,16 @@ const DashboardCard: React.FC<{
 }> = ({ title, description, icon, onClick, color }) => (
   <button
     onClick={onClick}
-    className={`bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:border-${color}-500/40 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl group flex flex-col items-start text-left h-full`}
+    className={`bg-white p-6 rounded-xl border border-gray-200 hover:border-${color}-300 hover:shadow-md transition-all duration-200 group flex flex-col items-start text-left h-full`}
   >
-    <div className={`p-3 rounded-xl bg-${color}-500/20 mb-4 group-hover:bg-${color}-500/30 transition-colors`}>
-      {React.isValidElement<React.SVGProps<SVGSVGElement>>(icon) && React.cloneElement(icon, { className: `h-6 w-6 text-${color}-400` })}
+    <div className={`p-2.5 rounded-lg bg-${color}-50 mb-4 group-hover:bg-${color}-100 transition-colors`}>
+      {React.isValidElement<React.SVGProps<SVGSVGElement>>(icon) && React.cloneElement(icon, { className: `h-5 w-5 text-${color}-600` })}
     </div>
-    <h3 className="font-semibold text-lg text-white mb-3 leading-tight">{title}</h3>
-    <p className="text-gray-300 text-sm leading-relaxed flex-grow mb-4">{description}</p>
-    <div className={`flex items-center text-xs font-medium text-${color}-400 group-hover:text-${color}-300 transition-colors`}>
+    <h3 className="font-semibold text-lg text-gray-900 mb-2 leading-tight">{title}</h3>
+    <p className="text-gray-600 text-sm leading-relaxed flex-grow mb-3">{description}</p>
+    <div className={`flex items-center text-xs font-medium text-${color}-600 group-hover:text-${color}-700 transition-colors`}>
       <span>Launch Tool</span>
-      <svg className="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg className="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
       </svg>
     </div>
