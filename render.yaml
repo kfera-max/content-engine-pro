@@ -1,10 +1,14 @@
-# Render.com 배포 설정
+# Render.com Unified Server Deployment Configuration
+# Single Node server serving both SPA and API endpoints
 services:
   - type: web
     name: content-engine-pro
     runtime: node
     buildCommand: npm ci && npm run build
-    startCommand: node server/index.js
+    startCommand: npm start
     envVars:
       - key: NODE_VERSION
         value: 20
+      - key: NODE_ENV
+        value: production
+    healthCheckPath: /health
