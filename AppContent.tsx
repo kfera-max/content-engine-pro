@@ -23,6 +23,7 @@ const AppContent: React.FC = () => {
   const { selectedContent, handleCloseModal } = useContentEngine();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [activeApp, setActiveApp] = useState<ActiveApp>('home');
+  const [isSidebarExpanded, setIsSidebarExpanded] = useState(false);
   const { createBackup } = useBackup();
 
   // Login Effect: Ensure the app always starts at the home dashboard upon login.
@@ -89,9 +90,11 @@ const AppContent: React.FC = () => {
         activeApp={activeApp}
         onAppChange={setActiveApp}
         onOpenSettings={() => setIsSettingsOpen(true)}
-        onExpandedChange={() => {}}
+        onExpandedChange={(expanded) => setIsSidebarExpanded(expanded)}
       />
-      <main className="p-4 sm:p-6 lg:p-8">
+      <main className={`transition-all duration-300 p-4 sm:p-6 lg:p-8 ${
+        isSidebarExpanded ? 'ml-64' : 'ml-16'
+      }`}>
         {renderActiveApp()}
       </main>
       {activeApp === 'content-engine' && selectedContent && (
