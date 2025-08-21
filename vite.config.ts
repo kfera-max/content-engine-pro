@@ -27,11 +27,23 @@ export default defineConfig(({ mode }) => {
         outDir: 'dist',
         sourcemap: mode === 'development',
         minify: mode === 'production' ? 'terser' : false,
+        terserOptions: {
+          compress: {
+            drop_console: false,
+            drop_debugger: true
+          },
+          mangle: {
+            // Supabase 메소드 이름 보존
+            reserved: ['from', 'select', 'eq', 'or', 'insert', 'update', 'delete', 'single', 'order'],
+            keep_fnames: true
+          }
+        },
         rollupOptions: {
           output: {
             manualChunks: {
               'react-vendor': ['react', 'react-dom'],
-              'utils': ['zod', 'dompurify']
+              'utils': ['zod', 'dompurify'],
+              'supabase': ['@supabase/supabase-js']
             }
           }
         },
