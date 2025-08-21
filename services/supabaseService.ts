@@ -502,7 +502,7 @@ export class SupabaseService {
         aiSettings
       };
 
-      const response = await fetch(`http://${window.location.hostname}:3001/api/notion/backup`, {
+      const response = await fetch(`/api/notion/backup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
