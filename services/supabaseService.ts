@@ -224,8 +224,9 @@ export class SupabaseService {
 
       return settings as SystemConfig;
     } catch (error) {
-      console.error('Failed to fetch system settings:', error);
-      return {} as SystemConfig;
+      console.error('Failed to fetch system settings, using defaults:', error);
+      // 오류 발생 시 기본 시스템 설정 반환
+      return DEFAULT_SYSTEM_CONFIG;
     }
   }
 
