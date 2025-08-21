@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI, SchemaType } from "@google/genai";
+import { GoogleGenAI, Type } from "@google/genai";
 import type { AnalysisReportData } from '../types';
 import type { LoadingState } from "../AIConsultantModule";
 
@@ -9,7 +9,7 @@ if (!API_KEY) {
   throw new Error("Gemini API key is missing. Please ensure VITE_GEMINI_API_KEY environment variable is set");
 }
 
-const ai = new GoogleGenerativeAI(API_KEY);
+const ai = new GoogleGenAI({ apiKey: API_KEY });
 
 export type FileInput = { data: string; mimeType: string };
 export type AnalysisInput = string | FileInput;
