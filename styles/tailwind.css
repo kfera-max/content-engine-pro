@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme variables - keeping existing theme system */
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #1a1a1a;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --accent: #f3f4f6;
+  --accent-foreground: #1a1a1a;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #3b82f6;
+}
+
+/* Dark theme */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #f9fafb;
+  --card: #1a1a1a;
+  --card-foreground: #f9fafb;
+  --popover: #1a1a1a;
+  --popover-foreground: #f9fafb;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #262626;
+  --secondary-foreground: #f9fafb;
+  --muted: #262626;
+  --muted-foreground: #9ca3af;
+  --accent: #262626;
+  --accent-foreground: #f9fafb;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #f9fafb;
+  --border: #262626;
+  --input: #262626;
+  --ring: #3b82f6;
+}
+
+/* Blue theme */
+.blue {
+  --background: #f0f9ff;
+  --foreground: #1e3a8a;
+  --card: #dbeafe;
+  --card-foreground: #1e3a8a;
+  --popover: #dbeafe;
+  --popover-foreground: #1e3a8a;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #bfdbfe;
+  --secondary-foreground: #1e3a8a;
+  --muted: #bfdbfe;
+  --muted-foreground: #3b82f6;
+  --accent: #bfdbfe;
+  --accent-foreground: #1e3a8a;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #93c5fd;
+  --input: #93c5fd;
+  --ring: #2563eb;
+}
+
+/* Purple theme */
+.purple {
+  --background: #faf5ff;
+  --foreground: #4c1d95;
+  --card: #ede9fe;
+  --card-foreground: #4c1d95;
+  --popover: #ede9fe;
+  --popover-foreground: #4c1d95;
+  --primary: #7c3aed;
+  --primary-foreground: #ffffff;
+  --secondary: #ddd6fe;
+  --secondary-foreground: #4c1d95;
+  --muted: #ddd6fe;
+  --muted-foreground: #7c3aed;
+  --accent: #ddd6fe;
+  --accent-foreground: #4c1d95;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #c4b5fd;
+  --input: #c4b5fd;
+  --ring: #7c3aed;
+}
+
+/* Green theme */
+.green {
+  --background: #f0fdf4;
+  --foreground: #14532d;
+  --card: #dcfce7;
+  --card-foreground: #14532d;
+  --popover: #dcfce7;
+  --popover-foreground: #14532d;
+  --primary: #16a34a;
+  --primary-foreground: #ffffff;
+  --secondary: #bbf7d0;
+  --secondary-foreground: #14532d;
+  --muted: #bbf7d0;
+  --muted-foreground: #16a34a;
+  --accent: #bbf7d0;
+  --accent-foreground: #14532d;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #86efac;
+  --input: #86efac;
+  --ring: #16a34a;
+}
+
+/* Custom utility classes to ensure theme colors work */
+@layer utilities {
+  .bg-background {
+    background-color: var(--background) !important;
+  }
+  .bg-foreground {
+    background-color: var(--foreground) !important;
+  }
+  .text-foreground {
+    color: var(--foreground) !important;
+  }
+  .text-background {
+    color: var(--background) !important;
+  }
+  .bg-card {
+    background-color: var(--card) !important;
+  }
+  .text-card-foreground {
+    color: var(--card-foreground) !important;
+  }
+  .bg-primary {
+    background-color: var(--primary) !important;
+  }
+  .text-primary {
+    color: var(--primary) !important;
+  }
+  .text-primary-foreground {
+    color: var(--primary-foreground) !important;
+  }
+  .bg-secondary {
+    background-color: var(--secondary) !important;
+  }
+  .text-secondary-foreground {
+    color: var(--secondary-foreground) !important;
+  }
+  .bg-muted {
+    background-color: var(--muted) !important;
+  }
+  .text-muted-foreground {
+    color: var(--muted-foreground) !important;
+  }
+  .border-border {
+    border-color: var(--border) !important;
+  }
+  .bg-destructive {
+    background-color: var(--destructive) !important;
+  }
+  .text-destructive {
+    color: var(--destructive) !important;
+  }
+}
+
+/* Ensure smooth transitions */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}

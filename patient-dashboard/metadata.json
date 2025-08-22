@@ -1,0 +1,5 @@
+{
+  "name": "After-Doc EMR Dashboard",
+  "description": "A single-patient view dashboard for an After-Doc service that integrates with EMR systems. It provides patient profiles, AI-driven recommendations, conversation quality metrics, and procedure history in a clean, dark-themed interface.",
+  "requestFramePermissions": []
+}
