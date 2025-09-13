@@ -19,3 +19,10 @@ View your app in AI Studio: https://ai.studio/apps/drive/1iAY0wmfLOvO9LsYTHptLVI
 3. Run the app:
    `npm run dev`
 # Auto-deploy test
+
+## Deployment Status
+✅ GitHub Actions CI/CD configured
+✅ Automatic deployment to Cloudflare Pages on push to main branch
+🌐 Live at: https://content-engine-pro.pages.dev
+
+Last deployment: 2025-09-13 14:10 UTC
