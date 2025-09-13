@@ -32,4 +32,3 @@ dist-ssr
 # Cloudflare
 .wrangler
 .dev.vars
-.cloudflare
