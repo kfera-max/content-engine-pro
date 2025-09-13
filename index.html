@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/tailwind.css">
     <script src="https://apis.google.com/js/api.js"></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
@@ -212,18 +213,6 @@
         --ring: #eb6f92;
       }
     </style>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              'inter': ['Inter', 'sans-serif'],
-            }
-          }
-        }
-      }
-    </script>
     <style>
       /* Custom utility classes to override Tailwind's compiled colors with CSS variables */
       .bg-background { background-color: var(--background) !important; }
@@ -271,17 +260,7 @@
       .text-muted-foreground\/70 { color: rgb(from var(--muted-foreground) r g b / 0.7) !important; }
       .text-muted-foreground\/50 { color: rgb(from var(--muted-foreground) r g b / 0.5) !important; }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://esm.sh/react@^19.1.1/",
-    "react": "https://esm.sh/react@^19.1.1",
-    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
-    "@google/genai": "https://esm.sh/@google/genai@^1.14.0"
-  }
-}
-</script>
-</head>
+  </head>
   <body class="bg-background text-foreground">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>

@@ -51,13 +51,13 @@ const AiConsultant: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-10rem)] max-w-4xl mx-auto bg-card border border-border rounded-xl shadow-lg">
-      <header className="p-4 border-b border-border">
+    <div className="flex flex-col h-full max-w-4xl mx-auto bg-card border border-border rounded-xl shadow-lg">
+      <header className="p-4 border-b border-border flex-shrink-0">
         <h1 className="text-xl font-bold text-center text-foreground">이지동안 AI상담사: 오실장</h1>
         <p className="text-sm text-center text-muted-foreground">무엇이든 물어보세요. 15년차 전문 상담실장이 답변해 드립니다.</p>
       </header>
       
-      <div ref={chatContainerRef} className="flex-1 p-6 overflow-y-auto space-y-6">
+      <div ref={chatContainerRef} className="flex-1 p-6 overflow-y-auto space-y-6 min-h-0">
         {conversation.length === 0 && !isLoading && (
           <div className="text-center text-muted-foreground">
             <p>안녕하세요! 이지동안 AI 상담 총괄 실장 '젬-컨설턴트'입니다.</p>
@@ -85,12 +85,12 @@ const AiConsultant: React.FC = () => {
       </div>
 
       {error && (
-        <div className="p-4 border-t border-border">
+        <div className="p-4 border-t border-border flex-shrink-0">
           <p className="text-sm text-destructive text-center">{error}</p>
         </div>
       )}
       
-      <div className="p-4 border-t border-border">
+      <div className="p-4 border-t border-border flex-shrink-0">
         <form onSubmit={handleSubmit} className="flex gap-2">
           <input
             type="text"

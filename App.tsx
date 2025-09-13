@@ -7,6 +7,8 @@ import { ThemeProvider } from './contexts/ThemeContext';
 import AppContent from './AppContent';
 
 const App: React.FC = () => {
+  console.log('App component rendering...');
+  
   return (
     <ThemeProvider>
       <AuthProvider>

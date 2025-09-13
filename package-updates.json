@@ -1,0 +1,16 @@
+{
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "verify:tailwind": "node scripts/validation/verify-tailwind-v3.js",
+    "validate:contracts": "cd packages/contracts && npm test",
+    "check:ui-kit": "cd packages/ui-kit && npm test",
+    "test:codemods": "cd packages/codemods && npm test",
+    "validate:all": "npm run verify:tailwind && npm run validate:contracts && npm run check:ui-kit",
+    "migrate": "./scripts/migration/migrate-module.sh"
+  },
+  "overrides": {
+    "tailwindcss": "^3.4.17"
+  }
+}

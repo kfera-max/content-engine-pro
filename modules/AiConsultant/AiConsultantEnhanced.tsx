@@ -26,7 +26,7 @@ const AiConsultantEnhanced: React.FC = () => {
                 <TabButton tabId="general">General Consultation</TabButton>
                 <TabButton tabId="business">Business Analysis</TabButton>
             </div>
-            <div className="flex-grow pt-6">
+            <div className="flex-grow overflow-hidden">
                 {activeTab === 'general' && <AiConsultant />}
                 {activeTab === 'business' && <BusinessConsultantTab />}
             </div>

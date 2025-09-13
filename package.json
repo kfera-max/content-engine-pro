@@ -2,6 +2,9 @@
   "name": "content-engine-pro",
   "private": true,
   "version": "0.0.0",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -10,7 +13,13 @@
     "start:prod": "NODE_ENV=production node server.js",
     "build:prod": "npm run build && npm run start:prod",
     "dev:server": "nodemon server.js",
-    "dev:all": "concurrently \"npm run dev\" \"npm run dev:server\""
+    "dev:all": "concurrently \"npm run dev\" \"npm run dev:server\"",
+    "verify:tailwind": "node scripts/validation/verify-tailwind-v3.js",
+    "validate:contracts": "cd packages/contracts && npm test",
+    "check:ui-kit": "cd packages/ui-kit && npm test",
+    "test:codemods": "cd packages/codemods && npm test",
+    "validate:all": "npm run verify:tailwind && npm run validate:contracts && npm run check:ui-kit",
+    "migrate": "./scripts/migration/migrate-module.sh"
   },
   "dependencies": {
     "@google/genai": "^1.14.0",
@@ -25,12 +34,16 @@
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.2",
     "autoprefixer": "^10.4.21",
     "concurrently": "^8.2.2",
     "nodemon": "^3.1.10",
     "postcss": "^8.5.6",
-    "tailwindcss": "^4.1.12",
+    "tailwindcss": "^3.4.17",
     "typescript": "~5.8.2",
     "vite": "^6.2.0"
+  },
+  "overrides": {
+    "tailwindcss": "^3.4.17"
   }
 }
