@@ -6,9 +6,6 @@ export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, '.', '');
     return {
       plugins: [react()],
-      define: {
-        'process.env.NODE_ENV': JSON.stringify(mode)
-      },
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '.'),
@@ -35,6 +32,11 @@ export default defineConfig(({ mode }) => {
         esbuildOptions: {
           target: 'es2020'
         }
+      },
+      esbuild: {
+        jsx: 'automatic',
+        jsxDev: mode !== 'production',
+        jsxImportSource: 'react',
       },
       build: {
         target: 'es2020',
