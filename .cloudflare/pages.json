@@ -1,6 +1,7 @@
 {
   "build": {
-    "command": "npm run build",
-    "directory": "dist"
+    "command": "npm install && npm run build",
+    "directory": "dist",
+    "root": ""
   }
 }
