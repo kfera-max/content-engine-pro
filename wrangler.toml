@@ -1,24 +1,7 @@
+# Cloudflare Pages Configuration for Git-based deployment
+# This file is used by GitHub Actions workflow, not for direct upload
 name = "content-engine-pro"
 compatibility_date = "2024-01-01"
-pages_build_output_dir = "dist"
 
-# Cloudflare Pages 배포 설정
-[pages]
-build_command = "npm run build"
-build_output_dir = "dist"
-
-# 환경 변수
-[vars]
-NODE_ENV = "production"
-
-# Functions (API 엔드포인트)
-[[pages.functions.routes]]
-include = ["/api/*"]
-
-# 프로덕션 환경 설정
-[env.production]
-name = "content-engine-pro-production"
-
-# 프리뷰 환경 설정
-[env.preview]
-name = "content-engine-pro-preview"
+# Note: Build settings are managed in GitHub Actions workflow (.github/workflows/deploy.yml)
+# Environment variables should be set in Cloudflare Pages Dashboard
