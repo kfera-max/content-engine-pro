@@ -28,6 +28,8 @@ export default defineConfig(({ mode }) => {
           'pdfjs-dist',
           'react',
           'react-dom',
+          'react-dom/client',
+          'react/jsx-runtime',
           'react/jsx-dev-runtime'
         ],
         esbuildOptions: {
@@ -35,7 +37,16 @@ export default defineConfig(({ mode }) => {
         }
       },
       build: {
-        target: 'es2020'
+        target: 'es2020',
+        rollupOptions: {
+          output: {
+            manualChunks: {
+              'react-vendor': ['react', 'react-dom', 'react-dom/client'],
+              'pdf-vendor': ['pdfjs-dist'],
+              'office-vendor': ['xlsx', 'mammoth']
+            }
+          }
+        }
       }
     };
 });
