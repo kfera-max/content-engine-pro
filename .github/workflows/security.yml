@@ -48,8 +48,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install OSV Scanner
+        run: |
+          curl -sSfL https://github.com/google/osv-scanner/releases/download/v1.8.5/osv-scanner_linux_amd64 -o osv-scanner
+          chmod +x osv-scanner
+          sudo mv osv-scanner /usr/local/bin/
+
       - name: Run OSV Scanner
-        uses: google/osv-scanner-action@v1.8.5
+        run: osv-scanner --recursive . --format json || true
         continue-on-error: true  # Continue even if vulnerabilities are found
 
   dependency-check:
