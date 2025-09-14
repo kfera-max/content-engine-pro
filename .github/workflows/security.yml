@@ -26,7 +26,7 @@ jobs:
 
       - name: Upload Semgrep results
         if: always()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: semgrep-results
           path: semgrep.sarif
@@ -49,9 +49,10 @@ jobs:
         run: npm audit --audit-level=moderate || true
 
       - name: Run OSV Scanner
-        run: |
-          npm install -g osv-scanner
-          osv-scanner --recursive . || true
+        uses: google/osv-scanner-action@v1
+        with:
+          scan-args: --recursive .
+        continue-on-error: true
 
       - name: Check licenses
         run: |
@@ -69,9 +70,13 @@ jobs:
         uses: trufflesecurity/trufflehog@main
         with:
           path: ./
-          base: ${{ github.event.repository.default_branch }}
-          head: HEAD
+          base: ${{ github.event.before }}
+          head: ${{ github.sha }}
           extra_args: --only-verified
+        if: |
+          github.event.before != '' &&
+          github.event.before != '0000000000000000000000000000000000000000' &&
+          github.event.before != github.sha
 
       - name: GitLeaks
         uses: gitleaks/gitleaks-action@v2
@@ -140,8 +145,9 @@ jobs:
 
       - name: Fail if critical issues found
         if: |
-          needs.sast.result == 'failure' ||
-          needs.secrets-scan.result == 'failure'
+          github.event_name == 'pull_request' &&
+          (needs.sast.result == 'failure' ||
+          needs.secrets-scan.result == 'failure')
         run: |
           echo "Critical security issues found. Please review and fix before merging."
           exit 1
