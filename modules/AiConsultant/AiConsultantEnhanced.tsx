@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import AiConsultant from './AiConsultant'; // The original chat component
 import BusinessConsultantTab from './BusinessConsultantTab';
+import EnterpriseAnalytics from './EnterpriseAnalytics';
 
-type Tab = 'general' | 'business';
+type Tab = 'general' | 'business' | 'analytics';
 
 const AiConsultantEnhanced: React.FC = () => {
-    const [activeTab, setActiveTab] = useState<Tab>('general');
+    const [activeTab, setActiveTab] = useState<Tab>('analytics');
 
     const TabButton: React.FC<{ tabId: Tab; children: React.ReactNode }> = ({ tabId, children }) => (
         <button
@@ -23,10 +24,12 @@ const AiConsultantEnhanced: React.FC = () => {
     return (
         <div className="flex flex-col h-full">
             <div className="flex border-b border-border">
-                <TabButton tabId="general">General Consultation</TabButton>
-                <TabButton tabId="business">Business Analysis</TabButton>
+                <TabButton tabId="analytics">🎯 Enterprise Analytics</TabButton>
+                <TabButton tabId="general">💬 General Consultation</TabButton>
+                <TabButton tabId="business">📊 Business Analysis</TabButton>
             </div>
             <div className="flex-grow overflow-hidden">
+                {activeTab === 'analytics' && <EnterpriseAnalytics />}
                 {activeTab === 'general' && <AiConsultant />}
                 {activeTab === 'business' && <BusinessConsultantTab />}
             </div>
