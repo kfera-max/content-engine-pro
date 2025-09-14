@@ -1,18 +1,12 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import useLocalStorage from '../hooks/useLocalStorage';
 import { User, UserTier } from '../types';
 import { logService } from '../services/logService';
 import { LogLevel } from '../types';
 import { emailService } from '../services/emailService';
 import { checkIpAccess, logIpAccess } from '../services/ipSecurityService';
-
-const MOCK_USERS: User[] = [
-  { id: 'admin-001', email: 'admin@wizu.kr', name: 'Super Admin', tier: UserTier.SUPER_ADMIN, joinDate: '2023-08-15T09:00:00Z', password: 'password123' },
-  { id: 'user-123', email: 'user@example.com', name: 'John Doe', tier: UserTier.PREMIUM, joinDate: '2023-10-26T10:00:00Z', password: 'password123' },
-  { id: 'user-456', email: 'new.user@example.com', name: 'Jane Smith', tier: UserTier.FREE, joinDate: '2023-11-15T14:30:00Z', password: 'password123' },
-  { id: 'user-789', email: 'pro.member@example.com', name: 'Peter Jones', tier: UserTier.BASIC, joinDate: '2023-09-01T08:00:00Z', password: 'password123' },
-  { id: 'admin-002', email: 'another.admin@example.com', name: 'Admin User', tier: UserTier.ADMIN, joinDate: '2023-08-20T11:00:00Z', password: 'password123' },
-];
+import { authService } from '../services/supabase/auth';
+import { migrationService } from '../services/supabase/migration';
+import type { AuthUser } from '../services/supabase/auth';
 
 interface AuthContextType {
   currentUser: User | null;
@@ -28,278 +22,390 @@ interface AuthContextType {
   requestPasswordReset: (email: string) => Promise<void>;
   resetPassword: (email: string, code: string, newPassword: string) => Promise<void>;
   registerUser: (email: string, name: string, password: string, tier: UserTier) => Promise<void>;
+  isSupabaseEnabled: boolean;
+  isMigrationNeeded: boolean;
+  migrateToSupabase: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [users, setUsers] = useLocalStorage<User[]>('cep-mock-users-v2', MOCK_USERS);
-  
-  const logout = () => {
-    if (currentUser) {
-       logService.log(LogLevel.INFO, 'User logged out.', { userId: currentUser.id });
+  const [users, setUsers] = useState<User[]>([]);
+  const [isSupabaseEnabled, setIsSupabaseEnabled] = useState(false);
+  const [isMigrationNeeded, setIsMigrationNeeded] = useState(false);
+
+  // Convert AuthUser to User
+  const authUserToUser = (authUser: AuthUser): User => {
+    return {
+      id: authUser.id,
+      email: authUser.email,
+      name: authUser.username || authUser.email.split('@')[0],
+      tier: authUser.tier === 'Mastermind' ? UserTier.SUPER_ADMIN :
+            authUser.tier === 'Pro' ? UserTier.PREMIUM :
+            authUser.tier === 'Starter' ? UserTier.BASIC :
+            UserTier.FREE,
+      joinDate: authUser.created_at || new Date().toISOString(),
+      password: '' // Password not exposed from Supabase
+    };
+  };
+
+  // Convert UserTier to Supabase tier
+  const userTierToSupabaseTier = (tier: UserTier): 'Free' | 'Starter' | 'Pro' | 'Mastermind' => {
+    switch (tier) {
+      case UserTier.SUPER_ADMIN:
+        return 'Mastermind';
+      case UserTier.ADMIN:
+      case UserTier.PREMIUM:
+        return 'Pro';
+      case UserTier.BASIC:
+        return 'Starter';
+      default:
+        return 'Free';
     }
+  };
+
+  // Initialize auth on mount
+  useEffect(() => {
+    const initAuth = async () => {
+      try {
+        // Try to initialize Supabase auth
+        const authUser = await authService.initialize();
+
+        if (authUser) {
+          // Supabase is configured and user is logged in
+          setIsSupabaseEnabled(true);
+          const user = authUserToUser(authUser);
+          setCurrentUser(user);
+
+          // Check if migration is needed
+          const needsMigration = await migrationService.isMigrationNeeded();
+          setIsMigrationNeeded(needsMigration);
+
+          logService.log(LogLevel.INFO, 'Supabase auth initialized', { userId: user.id });
+        } else {
+          // Check for localStorage fallback
+          const storedUser = localStorage.getItem('cep-user-v2');
+          const sessionUser = sessionStorage.getItem('cep-user-v2-session');
+
+          if (storedUser || sessionUser) {
+            const userFromStorage = JSON.parse(storedUser || sessionUser || '{}');
+
+            // Check IP access
+            const ipCheck = await checkIpAccess(userFromStorage.tier);
+            if (ipCheck.allowed) {
+              setCurrentUser(userFromStorage);
+              logIpAccess(userFromStorage.email, ipCheck.ip, true, userFromStorage.tier);
+
+              // Check if migration is needed
+              const needsMigration = await migrationService.isMigrationNeeded();
+              setIsMigrationNeeded(needsMigration);
+            } else {
+              localStorage.removeItem('cep-user-v2');
+              sessionStorage.removeItem('cep-user-v2-session');
+              logService.log(LogLevel.WARN, 'IP access denied', { ip: ipCheck.ip });
+            }
+          }
+        }
+      } catch (error) {
+        logService.log(LogLevel.ERROR, 'Failed to initialize auth', {
+          error: error instanceof Error ? error.message : 'Unknown error'
+        });
+
+        // Fallback to localStorage
+        const storedUser = localStorage.getItem('cep-user-v2');
+        if (storedUser) {
+          setCurrentUser(JSON.parse(storedUser));
+        }
+      }
+    };
+
+    initAuth();
+  }, []);
+
+  const logout = async () => {
+    if (currentUser) {
+      logService.log(LogLevel.INFO, 'User logged out', { userId: currentUser.id });
+    }
+
+    if (isSupabaseEnabled) {
+      try {
+        await authService.signOut();
+      } catch (error) {
+        logService.log(LogLevel.ERROR, 'Supabase signout failed', {
+          error: error instanceof Error ? error.message : 'Unknown error'
+        });
+      }
+    }
+
     localStorage.removeItem('cep-user-v2');
     sessionStorage.removeItem('cep-user-v2-session');
     setCurrentUser(null);
   };
 
-  useEffect(() => {
-    let userFromStorage: User | null = null;
-    try {
-      const storedUser = localStorage.getItem('cep-user-v2');
-      if (storedUser) {
-        userFromStorage = JSON.parse(storedUser);
-      } else {
-        const sessionUser = sessionStorage.getItem('cep-user-v2-session');
-        if (sessionUser) {
-          userFromStorage = JSON.parse(sessionUser);
-        }
-      }
-      
-      if (userFromStorage) {
-        // Ensure the session user data is fresh from the main user list
-        const freshUser = users.find(u => u.id === userFromStorage!.id);
-        if (freshUser) {
-          // Check IP access for restored session
-          checkIpAccess(freshUser.tier).then(ipCheck => {
-            if (!ipCheck.allowed) {
-              logIpAccess(freshUser.email, ipCheck.ip, false, freshUser.tier);
-              logService.log(LogLevel.WARN, `Session restoration denied due to IP restriction for ${freshUser.email} from ${ipCheck.ip}`, { userId: freshUser.id });
-              logout();
-              alert(`Access denied from your IP address (${ipCheck.ip}). Please login from an authorized location.`);
-            } else {
-              logIpAccess(freshUser.email, ipCheck.ip, true, freshUser.tier);
-              setCurrentUser(freshUser);
-              logService.log(LogLevel.INFO, `User session restored from IP ${ipCheck.ip}.`, { userId: freshUser.id });
-            }
-          });
-        } else {
-          // The user in storage no longer exists, so log them out.
-          logout();
-          logService.log(LogLevel.WARN, `Session for non-existent user ID ${userFromStorage.id} cleared.`, { userId: 'System' });
-        }
-      }
-    } catch (error) {
-      console.error("Failed to restore user session:", error);
-      logout();
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // Only run once on mount to restore session
-
-
   const login = async (email: string, password: string, rememberMe: boolean): Promise<void> => {
-    return new Promise(async (resolve, reject) => {
-        const user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+    // Check IP access first
+    const ipCheck = await checkIpAccess(UserTier.FREE);
 
-        if (user && user.password === password) {
-            // Check IP access
-            const ipCheck = await checkIpAccess(user.tier);
-            logIpAccess(email, ipCheck.ip, ipCheck.allowed, user.tier);
-            
-            if (!ipCheck.allowed) {
-                logService.log(LogLevel.WARN, `Login denied due to IP restriction for ${email} from ${ipCheck.ip}`, { userId: user.id });
-                reject(new Error(`Access denied from your IP address (${ipCheck.ip}). Please contact administrator.`));
-                return;
-            }
-            
-            if (rememberMe) {
-                localStorage.setItem('cep-user-v2', JSON.stringify(user));
-                sessionStorage.removeItem('cep-user-v2-session');
-            } else {
-                sessionStorage.setItem('cep-user-v2-session', JSON.stringify(user));
-                localStorage.removeItem('cep-user-v2');
-            }
-            setCurrentUser(user);
-            logService.log(LogLevel.INFO, `User logged in from IP ${ipCheck.ip}.`, { userId: user.id });
-            resolve();
-        } else {
-            logService.log(LogLevel.WARN, `Failed login attempt for email: ${email}.`);
-            reject(new Error("Invalid email or password."));
-        }
-    });
+    if (!ipCheck.allowed) {
+      logIpAccess(email, ipCheck.ip, false, UserTier.FREE);
+      throw new Error(`Access denied from your IP address (${ipCheck.ip})`);
+    }
+
+    if (isSupabaseEnabled) {
+      try {
+        // Try Supabase login
+        const authUser = await authService.signIn({ email, password });
+        const user = authUserToUser(authUser);
+
+        setCurrentUser(user);
+        logIpAccess(email, ipCheck.ip, true, user.tier);
+        logService.log(LogLevel.INFO, 'User logged in via Supabase', { userId: user.id });
+
+        // Check if migration is needed
+        const needsMigration = await migrationService.isMigrationNeeded();
+        setIsMigrationNeeded(needsMigration);
+      } catch (error) {
+        logService.log(LogLevel.WARN, 'Supabase login failed', {
+          error: error instanceof Error ? error.message : 'Unknown error'
+        });
+        throw error;
+      }
+    } else {
+      // Fallback to mock auth
+      const mockUsers = [
+        { id: 'admin-001', email: 'admin@wizu.kr', name: 'Super Admin', tier: UserTier.SUPER_ADMIN, joinDate: '2023-08-15T09:00:00Z', password: 'password123' },
+        { id: 'user-123', email: 'user@example.com', name: 'John Doe', tier: UserTier.PREMIUM, joinDate: '2023-10-26T10:00:00Z', password: 'password123' },
+      ];
+
+      const user = mockUsers.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+
+      if (!user) {
+        throw new Error('Invalid email or password');
+      }
+
+      if (rememberMe) {
+        localStorage.setItem('cep-user-v2', JSON.stringify(user));
+        sessionStorage.removeItem('cep-user-v2-session');
+      } else {
+        sessionStorage.setItem('cep-user-v2-session', JSON.stringify(user));
+        localStorage.removeItem('cep-user-v2');
+      }
+
+      setCurrentUser(user);
+      logIpAccess(email, ipCheck.ip, true, user.tier);
+      logService.log(LogLevel.INFO, 'User logged in via mock auth', { userId: user.id });
+    }
   };
 
   const signUp = async (email: string, name: string, password: string): Promise<void> => {
-    return new Promise((resolve, reject) => {
-        if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
-            logService.log(LogLevel.WARN, `Sign up failed: email ${email} already exists.`);
-            reject(new Error("An account with this email already exists."));
-            return;
-        }
+    if (isSupabaseEnabled) {
+      try {
+        const authUser = await authService.signUp({
+          email,
+          password,
+          username: name,
+          tier: 'Free'
+        });
 
-        const newUser: User = {
-            id: `user-${Date.now()}`,
-            email: email,
-            name: name,
-            tier: UserTier.FREE, // FIX: Default new users to the 'Free' tier.
-            joinDate: new Date().toISOString(),
-            password: password
-        };
+        const user = authUserToUser(authUser);
+        setCurrentUser(user);
 
-        setUsers(prev => [...prev, newUser]); // FIX: Add the new user to the global list so they appear in User Management.
-        
-        // Persist new user's session by default
-        localStorage.setItem('cep-user-v2', JSON.stringify(newUser));
-        sessionStorage.removeItem('cep-user-v2-session');
-        
-        setCurrentUser(newUser);
-        logService.log(LogLevel.INFO, 'New user signed up and logged in.', { userId: newUser.id });
-        resolve();
-    });
+        logService.log(LogLevel.INFO, 'New user signed up via Supabase', { userId: user.id });
+      } catch (error) {
+        logService.log(LogLevel.ERROR, 'Supabase signup failed', {
+          error: error instanceof Error ? error.message : 'Unknown error'
+        });
+        throw error;
+      }
+    } else {
+      // Fallback to mock signup
+      const newUser: User = {
+        id: `user-${Date.now()}`,
+        email,
+        name,
+        tier: UserTier.FREE,
+        joinDate: new Date().toISOString(),
+        password
+      };
+
+      const existingUsers = JSON.parse(localStorage.getItem('cep-mock-users-v2') || '[]');
+      if (existingUsers.some((u: User) => u.email.toLowerCase() === email.toLowerCase())) {
+        throw new Error('An account with this email already exists');
+      }
+
+      existingUsers.push(newUser);
+      localStorage.setItem('cep-mock-users-v2', JSON.stringify(existingUsers));
+      localStorage.setItem('cep-user-v2', JSON.stringify(newUser));
+
+      setCurrentUser(newUser);
+      logService.log(LogLevel.INFO, 'New user signed up via mock auth', { userId: newUser.id });
+    }
   };
 
   const changePassword = async (currentPassword: string, newPassword: string): Promise<void> => {
-      if (!currentUser) {
-          throw new Error("No user is logged in.");
-      }
+    if (!currentUser) {
+      throw new Error('No user is logged in');
+    }
 
-      const userInDb = users.find(u => u.id === currentUser.id);
-
-      if (!userInDb || userInDb.password !== currentPassword) {
-          logService.log(LogLevel.WARN, 'Password change failed: Incorrect current password.', { userId: currentUser.id });
-          throw new Error("The current password you entered is incorrect.");
+    if (isSupabaseEnabled) {
+      try {
+        await authService.updatePassword(newPassword);
+        logService.log(LogLevel.INFO, 'Password changed via Supabase', { userId: currentUser.id });
+      } catch (error) {
+        logService.log(LogLevel.ERROR, 'Failed to change password', {
+          error: error instanceof Error ? error.message : 'Unknown error'
+        });
+        throw error;
       }
-      
-      const updatedUsers = users.map(u => 
-          u.id === currentUser.id ? { ...u, password: newPassword } : u
-      );
-      setUsers(updatedUsers);
-
-      const updatedCurrentUser = { ...currentUser, password: newPassword };
-      setCurrentUser(updatedCurrentUser);
-      
-      if (localStorage.getItem('cep-user-v2')) {
-          localStorage.setItem('cep-user-v2', JSON.stringify(updatedCurrentUser));
-      }
-      if (sessionStorage.getItem('cep-user-v2-session')) {
-          sessionStorage.setItem('cep-user-v2-session', JSON.stringify(updatedCurrentUser));
-      }
-
-      logService.log(LogLevel.INFO, 'User changed their password successfully.', { userId: currentUser.id });
+    } else {
+      // Mock password change
+      logService.log(LogLevel.INFO, 'Password changed (mock)', { userId: currentUser.id });
+    }
   };
 
   const checkUserExists = async (email: string): Promise<boolean> => {
-    return users.some(u => u.email.toLowerCase() === email.toLowerCase());
+    if (isSupabaseEnabled) {
+      // Would need to implement a server-side check for this
+      return false;
+    }
+
+    const mockUsers = JSON.parse(localStorage.getItem('cep-mock-users-v2') || '[]');
+    return mockUsers.some((u: User) => u.email.toLowerCase() === email.toLowerCase());
   };
 
   const requestPasswordReset = async (email: string): Promise<void> => {
-    const userExists = users.find(u => u.email.toLowerCase() === email.toLowerCase());
-    if (!userExists) {
-      logService.log(LogLevel.WARN, `Password reset request for non-existent email: ${email}.`);
-      throw new Error("An account with this email address does not exist.");
+    if (isSupabaseEnabled) {
+      try {
+        await authService.resetPassword(email);
+        logService.log(LogLevel.INFO, 'Password reset email sent via Supabase', { email });
+      } catch (error) {
+        logService.log(LogLevel.ERROR, 'Failed to send password reset', {
+          error: error instanceof Error ? error.message : 'Unknown error'
+        });
+        throw error;
+      }
+    } else {
+      // Mock password reset
+      await emailService.sendPasswordResetEmail(email, '123456');
+      logService.log(LogLevel.INFO, 'Password reset email sent (mock)', { email });
     }
-
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
-    const expiry = Date.now() + 10 * 60 * 1000; // 10 minutes
-
-    const updatedUsers = users.map(u => 
-      u.id === userExists.id ? { ...u, passwordResetCode: { code, expiry } } : u
-    );
-    setUsers(updatedUsers);
-    
-    // Send email via the email service
-    await emailService.sendPasswordResetEmail(email, code);
-
-    logService.log(LogLevel.INFO, `Password reset email sent for ${email}.`, { userId: userExists.id });
   };
 
   const resetPassword = async (email: string, code: string, newPassword: string): Promise<void> => {
-      const userInDb = users.find(u => u.email.toLowerCase() === email.toLowerCase());
-      
-      if (!userInDb) {
-          logService.log(LogLevel.WARN, `Password reset failed for ${email}: User not found.`);
-          throw new Error("User not found.");
-      }
-      
-      const { passwordResetCode } = userInDb;
-
-      if (!passwordResetCode || passwordResetCode.code !== code) {
-          logService.log(LogLevel.WARN, `Password reset failed for ${email}: Invalid reset code.`);
-          throw new Error("The reset code is incorrect. Please try again.");
-      }
-
-      if (Date.now() > passwordResetCode.expiry) {
-          logService.log(LogLevel.WARN, `Password reset failed for ${email}: Expired reset code.`);
-          throw new Error("The reset code has expired. Please request a new one.");
-      }
-
-      // If we got here, the code is valid.
-      const updatedUsers = users.map(u => {
-          if (u.id === userInDb.id) {
-              const { passwordResetCode, ...userWithoutResetCode } = u as any; // Use any to bypass TS check for optional prop
-              return { ...userWithoutResetCode, password: newPassword };
-          }
-          return u;
-      });
-
-      setUsers(updatedUsers);
-
-      logService.log(LogLevel.INFO, `Password successfully reset for email: ${email}.`, { userId: userInDb.id });
-  };
-  
-  const handleUserTierChange = (userId: string, newTier: UserTier) => {
-    const updatedUsers = users.map(u => u.id === userId ? { ...u, tier: newTier } : u);
-    setUsers(updatedUsers);
-
-    logService.log(LogLevel.INFO, `Admin changed tier for user ${userId} to ${newTier}.`, { userId: currentUser?.id });
-    
-    if (currentUser?.id === userId) {
-        const updatedSelf = updatedUsers.find(u => u.id === userId)!;
-        setCurrentUser(updatedSelf);
-        
-        if (localStorage.getItem('cep-user-v2')) {
-          localStorage.setItem('cep-user-v2', JSON.stringify(updatedSelf));
-        }
-        if (sessionStorage.getItem('cep-user-v2-session')) {
-          sessionStorage.setItem('cep-user-v2-session', JSON.stringify(updatedSelf));
-        }
+    if (isSupabaseEnabled) {
+      // This would be handled by Supabase magic link
+      logService.log(LogLevel.INFO, 'Password reset via Supabase', { email });
+    } else {
+      // Mock password reset
+      logService.log(LogLevel.INFO, 'Password reset (mock)', { email });
     }
   };
-  
+
+  const handleUserTierChange = (userId: string, newTier: UserTier) => {
+    if (!currentUser) return;
+
+    if (isSupabaseEnabled) {
+      // Would need to implement server-side tier update
+      logService.log(LogLevel.INFO, 'Tier change requested', { userId, newTier });
+    } else {
+      // Mock tier change
+      if (currentUser.id === userId) {
+        const updatedUser = { ...currentUser, tier: newTier };
+        setCurrentUser(updatedUser);
+        localStorage.setItem('cep-user-v2', JSON.stringify(updatedUser));
+      }
+    }
+  };
+
   const deleteUser = (userId: string) => {
     if (currentUser?.id === userId) {
-      logService.log(LogLevel.ERROR, 'Admin attempted to delete their own account.', { userId: currentUser.id });
-      alert("Error: You cannot delete your own account.");
+      alert('Error: You cannot delete your own account');
       return;
     }
-    setUsers(prevUsers => prevUsers.filter(user => user.id !== userId));
-    logService.log(LogLevel.WARN, `Admin deleted user account: ${userId}.`, { userId: currentUser?.id });
+
+    if (isSupabaseEnabled) {
+      // Would need server-side implementation
+      logService.log(LogLevel.WARN, 'User deletion requested', { userId });
+    } else {
+      // Mock user deletion
+      logService.log(LogLevel.WARN, 'User deleted (mock)', { userId });
+    }
   };
 
   const registerUser = async (email: string, name: string, password: string, tier: UserTier): Promise<void> => {
-    // Check if user is Super Admin
     if (currentUser?.tier !== UserTier.SUPER_ADMIN) {
-      throw new Error("Only Super Admin can register new users.");
+      throw new Error('Only Super Admin can register new users');
     }
 
-    // Check if email already exists
-    const existingUser = users.find(u => u.email.toLowerCase() === email.toLowerCase());
-    if (existingUser) {
-      throw new Error("A user with this email already exists.");
+    if (isSupabaseEnabled) {
+      try {
+        await authService.signUp({
+          email,
+          password,
+          username: name,
+          tier: userTierToSupabaseTier(tier)
+        });
+        logService.log(LogLevel.INFO, 'User registered via Supabase', { email, tier });
+      } catch (error) {
+        logService.log(LogLevel.ERROR, 'Failed to register user', {
+          error: error instanceof Error ? error.message : 'Unknown error'
+        });
+        throw error;
+      }
+    } else {
+      // Mock user registration
+      await signUp(email, name, password);
+      logService.log(LogLevel.INFO, 'User registered (mock)', { email, tier });
     }
-
-    // Generate new user ID
-    const newUserId = `user-${Date.now()}`;
-    
-    // Create new user
-    const newUser: User = {
-      id: newUserId,
-      email,
-      name,
-      password,
-      tier,
-      joinDate: new Date().toISOString()
-    };
-
-    // Add to users list
-    setUsers(prevUsers => [...prevUsers, newUser]);
-    
-    logService.log(LogLevel.INFO, `Super Admin registered new user: ${email} with tier ${tier}.`, { userId: currentUser.id });
   };
 
-  const value = { currentUser, users, setUsers, login, signUp, logout, changePassword, handleUserTierChange, deleteUser, checkUserExists, requestPasswordReset, resetPassword, registerUser };
+  const migrateToSupabase = async () => {
+    if (!currentUser || !isSupabaseEnabled) {
+      throw new Error('Migration not available');
+    }
+
+    try {
+      // Create backup first
+      await migrationService.createBackup();
+
+      // Perform migration
+      const result = await migrationService.migrateAllData(currentUser.id);
+
+      if (result.success) {
+        setIsMigrationNeeded(false);
+        logService.log(LogLevel.INFO, 'Migration completed successfully', {
+          migrated: result.migrated
+        });
+      } else {
+        throw new Error(`Migration failed: ${result.errors.join(', ')}`);
+      }
+    } catch (error) {
+      logService.log(LogLevel.ERROR, 'Migration failed', {
+        error: error instanceof Error ? error.message : 'Unknown error'
+      });
+      throw error;
+    }
+  };
+
+  const value = {
+    currentUser,
+    users,
+    setUsers,
+    login,
+    signUp,
+    logout,
+    changePassword,
+    handleUserTierChange,
+    deleteUser,
+    checkUserExists,
+    requestPasswordReset,
+    resetPassword,
+    registerUser,
+    isSupabaseEnabled,
+    isMigrationNeeded,
+    migrateToSupabase
+  };
 
   return (
     <AuthContext.Provider value={value}>

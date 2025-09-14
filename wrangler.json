@@ -1,11 +1,8 @@
 {
   "name": "content-engine-pro",
-  "main": "functions/worker.ts",
+  "pages_build_output_dir": "dist",
   "compatibility_date": "2025-01-14",
   "compatibility_flags": ["nodejs_compat"],
-  "assets": {
-    "directory": "dist"
-  },
   "kv_namespaces": [
     {
       "binding": "ANALYTICS_KV",

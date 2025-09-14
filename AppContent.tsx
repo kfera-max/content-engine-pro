@@ -4,6 +4,7 @@ import { Sidebar } from './components/Sidebar';
 import { Footer } from './components/Footer';
 import { SettingsModal } from './components/SettingsModal';
 import { LoginScreen } from './components/LoginScreen';
+import { MigrationNotification } from './components/MigrationNotification';
 import DashboardHome from './modules/DashboardHome/DashboardHome';
 import ContentEngine from './modules/ContentEngine/ContentEngine';
 import { ContentModal } from './modules/ContentEngine/ContentModal';
@@ -132,6 +133,7 @@ const AppContent: React.FC = () => {
           onClose={() => setIsSettingsOpen(false)}
         />
       )}
+      <MigrationNotification />
     </div>
   );
 };

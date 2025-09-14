@@ -1,0 +1,713 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Content Engine Pro API",
+    "description": "Comprehensive API for content creation, management, and social media integration",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Content Engine Pro Support",
+      "email": "support@contentengine.pro"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://content-engine-pro.pages.dev/api/v1",
+      "description": "Production server"
+    },
+    {
+      "url": "http://localhost:3200/api/v1",
+      "description": "Development server"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/content": {
+      "get": {
+        "summary": "List content items",
+        "description": "Retrieve a paginated list of content items",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of items to return (max 100)",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Number of items to skip",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "description": "Filter by platform",
+            "schema": {
+              "type": "string",
+              "enum": ["youtube", "instagram", "twitter", "linkedin", "wordpress"]
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Filter by status",
+            "schema": {
+              "type": "string",
+              "enum": ["draft", "published", "scheduled", "archived"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Content"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create content item",
+        "description": "Create a new content item",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Content created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Content"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      }
+    },
+    "/content/{id}": {
+      "get": {
+        "summary": "Get content item",
+        "description": "Retrieve a specific content item by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Content ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Content"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update content item",
+        "description": "Update an existing content item",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Content ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Content updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Content"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete content item",
+        "description": "Delete a specific content item",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Content ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Content deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Content deleted successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      }
+    },
+    "/analytics": {
+      "get": {
+        "summary": "Get analytics data",
+        "description": "Retrieve analytics data for content performance",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "query",
+            "description": "Time period for analytics",
+            "schema": {
+              "type": "string",
+              "enum": ["7d", "30d", "90d", "1y"],
+              "default": "30d"
+            }
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "description": "Filter by platform",
+            "schema": {
+              "type": "string",
+              "enum": ["youtube", "instagram", "twitter", "linkedin", "wordpress"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Analytics data retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Analytics"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "API key for authentication. Get your API key from the dashboard."
+      }
+    },
+    "schemas": {
+      "Content": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique content identifier"
+          },
+          "title": {
+            "type": "string",
+            "description": "Content title"
+          },
+          "content": {
+            "type": "string",
+            "description": "Content body"
+          },
+          "excerpt": {
+            "type": "string",
+            "description": "Content excerpt or summary"
+          },
+          "platform": {
+            "type": "string",
+            "enum": ["youtube", "instagram", "twitter", "linkedin", "wordpress"],
+            "description": "Target platform"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["draft", "published", "scheduled", "archived"],
+            "description": "Content status"
+          },
+          "scheduled_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Scheduled publication time"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Actual publication time"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Content tags"
+          },
+          "metadata": {
+            "type": "object",
+            "description": "Additional metadata"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation timestamp"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last update timestamp"
+          }
+        },
+        "required": ["id", "title", "content", "platform", "status", "created_at", "updated_at"]
+      },
+      "ContentCreate": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Content title",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "content": {
+            "type": "string",
+            "description": "Content body",
+            "minLength": 1
+          },
+          "excerpt": {
+            "type": "string",
+            "description": "Content excerpt or summary",
+            "maxLength": 500
+          },
+          "platform": {
+            "type": "string",
+            "enum": ["youtube", "instagram", "twitter", "linkedin", "wordpress"],
+            "description": "Target platform"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["draft", "published", "scheduled"],
+            "default": "draft",
+            "description": "Content status"
+          },
+          "scheduled_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Scheduled publication time"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Content tags"
+          },
+          "metadata": {
+            "type": "object",
+            "description": "Additional metadata"
+          }
+        },
+        "required": ["title", "content", "platform"]
+      },
+      "ContentUpdate": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Content title",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "content": {
+            "type": "string",
+            "description": "Content body"
+          },
+          "excerpt": {
+            "type": "string",
+            "description": "Content excerpt or summary",
+            "maxLength": 500
+          },
+          "platform": {
+            "type": "string",
+            "enum": ["youtube", "instagram", "twitter", "linkedin", "wordpress"],
+            "description": "Target platform"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["draft", "published", "scheduled", "archived"],
+            "description": "Content status"
+          },
+          "scheduled_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Scheduled publication time"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Content tags"
+          },
+          "metadata": {
+            "type": "object",
+            "description": "Additional metadata"
+          }
+        }
+      },
+      "Analytics": {
+        "type": "object",
+        "properties": {
+          "totalContent": {
+            "type": "integer",
+            "description": "Total number of content items"
+          },
+          "totalEngagement": {
+            "type": "integer",
+            "description": "Total engagement across all platforms"
+          },
+          "totalReach": {
+            "type": "integer",
+            "description": "Total reach across all platforms"
+          },
+          "engagementRate": {
+            "type": "number",
+            "format": "float",
+            "description": "Average engagement rate"
+          },
+          "platformBreakdown": {
+            "type": "object",
+            "properties": {
+              "youtube": {
+                "$ref": "#/components/schemas/PlatformAnalytics"
+              },
+              "instagram": {
+                "$ref": "#/components/schemas/PlatformAnalytics"
+              },
+              "twitter": {
+                "$ref": "#/components/schemas/PlatformAnalytics"
+              },
+              "linkedin": {
+                "$ref": "#/components/schemas/PlatformAnalytics"
+              },
+              "wordpress": {
+                "$ref": "#/components/schemas/PlatformAnalytics"
+              }
+            }
+          },
+          "topContent": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopContent"
+            }
+          }
+        }
+      },
+      "PlatformAnalytics": {
+        "type": "object",
+        "properties": {
+          "contentCount": {
+            "type": "integer",
+            "description": "Number of content items"
+          },
+          "totalViews": {
+            "type": "integer",
+            "description": "Total views"
+          },
+          "totalEngagement": {
+            "type": "integer",
+            "description": "Total engagement"
+          },
+          "engagementRate": {
+            "type": "number",
+            "format": "float",
+            "description": "Engagement rate"
+          }
+        }
+      },
+      "TopContent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "engagement": {
+            "type": "integer"
+          },
+          "views": {
+            "type": "integer"
+          }
+        }
+      },
+      "Pagination": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Items per page"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Items skipped"
+          },
+          "total": {
+            "type": "integer",
+            "description": "Total items available"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Error message"
+          },
+          "code": {
+            "type": "string",
+            "description": "Error code"
+          },
+          "details": {
+            "type": "object",
+            "description": "Additional error details"
+          }
+        },
+        "required": ["error"]
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Bad request",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Unauthorized - API key required or invalid",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Forbidden - Insufficient permissions",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Resource not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Rate limit exceeded",
+        "headers": {
+          "X-RateLimit-Limit": {
+            "description": "Request limit per hour",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          "X-RateLimit-Remaining": {
+            "description": "Remaining requests in current window",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          "X-RateLimit-Reset": {
+            "description": "Time when the rate limit resets",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Content",
+      "description": "Content management operations"
+    },
+    {
+      "name": "Analytics",
+      "description": "Analytics and reporting"
+    }
+  ]
+}
