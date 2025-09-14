@@ -15,6 +15,7 @@
   ],
   "env": {
     "production": {
+      "name": "content-engine-pro",
       "vars": {
         "NODE_ENV": "production"
       }
