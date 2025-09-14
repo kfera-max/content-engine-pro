@@ -45,6 +45,9 @@ jobs:
       actions: read
       contents: read
       security-events: write
+    with:
+      # Disable SARIF upload until Code Scanning is enabled in repository
+      upload-results: false
 
   dependency-check:
     name: Dependency Vulnerability Scan

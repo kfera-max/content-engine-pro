@@ -3,6 +3,13 @@ import { Env } from './_supabase';
 // Import all route handlers
 import * as middleware from './_middleware';
 
+// Import scheduled handlers
+import automation from './scheduled/automation';
+import mvRefresh from './scheduled/mv-refresh';
+import hourly from './scheduled/hourly';
+import daily from './scheduled/daily';
+import archiveOld from './scheduled/archive-old';
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -64,12 +71,20 @@ export default {
     };
 
     const handlerName = cronHandlers[event.cron];
-    if (handlerName) {
+
+    // Static handler mapping
+    const handlers: Record<string, (e: ScheduledEvent, env: Env, ctx: ExecutionContext) => Promise<void>> = {
+      'automation': automation,
+      'mv-refresh': mvRefresh,
+      'hourly': hourly,
+      'daily': daily,
+      'archive-old': archiveOld
+    };
+
+    const handler = handlerName && handlers[handlerName];
+    if (handler) {
       try {
-        const handler = await import(`./scheduled/${handlerName}.ts`);
-        if (handler.default) {
-          await handler.default(event, env, ctx);
-        }
+        await handler(event, env, ctx);
       } catch (error) {
         console.error(`Scheduled handler error for ${handlerName}:`, error);
       }

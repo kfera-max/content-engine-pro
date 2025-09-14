@@ -1,11 +1,33 @@
 import { createClient } from '@supabase/supabase-js';
+import type { Fetcher, KVNamespace } from '@cloudflare/workers-types';
 
 // Environment variables type definition
 export interface Env {
+  // Supabase configuration
   SUPABASE_URL: string;
   SUPABASE_ANON_KEY: string;
   SUPABASE_SERVICE_ROLE_KEY: string;
+
+  // API Keys
   GEMINI_API_KEY?: string;
+  VITE_GEMINI_API_KEY?: string;
+
+  // Workers bindings
+  ASSETS: Fetcher;                    // Static assets fetcher
+  ANALYTICS_KV?: KVNamespace;          // KV namespace for analytics
+
+  // Environment variables
+  BASE_URL?: string;                   // Base URL for internal calls
+  GH_PAT?: string;                     // GitHub Personal Access Token
+  CRON_SECRET?: string;                // Secret for cron job authentication
+  NODE_ENV?: string;                   // Environment (production/development)
+
+  // Optional configuration
+  RATE_LIMIT_PER_MINUTE?: string;
+  ALLOWED_ORIGINS?: string;
+  ENABLE_REQUEST_LOGGING?: string;
+  ENABLE_METRICS?: string;
+  ENVIRONMENT?: string;
 }
 
 /**
