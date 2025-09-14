@@ -10,19 +10,22 @@ interface RateLimitStore {
 // In-memory rate limit store (in production, use Cloudflare KV or Durable Objects)
 const rateLimitStore: RateLimitStore = {};
 
-// Clean up expired entries periodically
-setInterval(() => {
+// Clean up expired entries on each request (passive cleanup)
+function cleanupExpiredEntries() {
   const now = Date.now();
   Object.keys(rateLimitStore).forEach(key => {
     if (rateLimitStore[key].resetAt < now) {
       delete rateLimitStore[key];
     }
   });
-}, 60000); // Clean every minute
+}
 
 export const onRequest: PagesFunction<Env> = async (context) => {
   const { request, env, next } = context;
   const url = new URL(request.url);
+
+  // Clean up expired entries periodically (passive cleanup)
+  cleanupExpiredEntries();
 
   // Add security headers to all responses
   const securityHeaders = {
