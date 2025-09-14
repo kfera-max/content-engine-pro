@@ -1,0 +1,23 @@
+{
+  "name": "content-engine-pro",
+  "main": "functions/worker.ts",
+  "compatibility_date": "2025-01-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "dist"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "ANALYTICS_KV",
+      "id": "a97e487f71f34355a214bdf9a3913c79",
+      "preview_id": "2733658393f5479d87c95e98896ca901"
+    }
+  ],
+  "env": {
+    "production": {
+      "vars": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}
